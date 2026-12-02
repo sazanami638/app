@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#fdf3e3">
 <title>Cove</title>
 <style>
-/* Cove（新） 版 3.6 ── 日記を書いてもらうときのお願いを、短くした（ノッカの文面。長さや書き方は決めず、思ったこと・言えなかったことも書いていい）。ペルソナの日記と、Roomの「みんなの日記」の両方。版 3.5 ── モデルに Gemini 4 Carbon を足した（gemini-4-carbon、入力 $2／出力 $10。12月1日から $4／$20。有料枠のみ。11月23日に確かめた）。版 3.4 ── モデルに Gemini 4 Neon を足した（gemini-4-neon、入力 $3／出力 $15、有料枠のみ。11月18日に出た。公式の発表と料金ページの内容を、11月23日に確かめた）。版 3.3 ── 動きと見た目は 3.2 と同じ。このメモの見出しだけを直した（版 3.2 の説明が、3.1 の見出しになっていた）。版 3.2 ── 下の段を旧Coveの形に：💭（思考）🌐（ウェブ検索）🕒（今の日時）とモデルのチップを左詰めに。入力欄は ➕（添付）と ➤（送る）。🕒 は、タップでオン／オフ。オンのあいだ、送る文の終わりに（いま：…）を付ける。🎨 と 📋 は、会話の行の右はしに。版 3.1 ── 上の段を「⛵️ ペルソナ」と「👥 Room」の2つに。ペルソナを押すと、会話一覧（＋ 新しい会話）とペルソナ管理（プロンプト・記憶・日記）。「部屋」は「会話」とよぶ。版 3.0 ── 上の段を「⋯ メニュー」にまとめた。入力中は上を細い1行にする（モデルの段は残す）。「思考」の名前と囲いを旧Coveの形に。色を、少しくすんだやわらかい色に。版 2.9 ── 長い文章も書けるように、書く小窓を画面いっぱいにした（文字数つき）。新しいプロンプトは、空で作る。版 2.8 ── モデルの一覧を、11月20日に各社の公式ページで確かめて直した（名前・料金・終了の予定）。版 2.7 ── ホーム画面のアイコン（曇り空と海に COVE）と、ホーム画面の名前「Cove」。ログの取り込みで、旧Coveで保存した文章のファイル（◆ 私(日時) の形）も読める。ログの取り込みで、Claude公式の「データを書き出す」のファイル（zipのまま、または conversations.json）も読める。会話が多いときは、名前でさがして選ぶ。ログの取り込みで、会話を書き出したHTMLファイル（Human／Assistant の形）も読める。一覧のペルソナを、それぞれの色で。Roomのカラー。一覧の上が切れるのを直した。Room（一覧に別々に並ぶ。書庫と呼ぶ人は Room ごと）、「保存・コピー」、背景と同じ色の文字欄を少し濃く、表紙とヘッダー（旧Coveと同じ見た目）、料金の内訳、設定の並び、Room（旧「集まれる場所」。呼ぶ、次に返事する人、みんな、おまかせ、書庫、みんなの日記）、Claudeの割引（キャッシュ）、ログの取り込み、写真とファイルの添付、会話の画面、保存、ペルソナと部屋、プロンプトの切り替え、記憶（項目ごと、発言から記録、必要なときにAIが開く）、日記（ペルソナが書く。押したときだけ）、部屋のログを読んでもらう、あらすじの下書き、AIと話す（Claude・Gemini・GPT・Grok）、検索、思考、保存 */
+/* Cove（新） 版 3.7 ── 割引（キャッシュ）とお金まわりを直した。送る発言を20件ずつまとめて外すのを、Gemini・GPT・Grok にも広げた（どこも自動で割引してくれるので、頭をそろえる）。料金の計算で、Gemini・GPT・Grok の割引から読んだ分を、モデルごとの値段で数えるようにした。月の上限をやめて、会社ごとの「残高メモ」にした（サイトで見た残高を入れると、Coveで使った分を引いて残りの目安を出す）。モデルの一覧を、12月2日に各社の公式ページで確かめて直した（Claude Sonnet 4.5 は11月30日に終了したので一覧から外した。会話の記録には名前を残す。Gemini 4 Carbon・Argon は12月1日から $4／$20。Gemini 3.8 Flash・3.6 Flash は2027年1月1日に倍額になるので、その日から自動で新しい料金で数える）。版 3.6 ── 日記を書いてもらうときのお願いを、短くした（ノッカの文面。長さや書き方は決めず、思ったこと・言えなかったことも書いていい）。ペルソナの日記と、Roomの「みんなの日記」の両方。版 3.5 ── モデルに Gemini 4 Carbon を足した（gemini-4-carbon、入力 $2／出力 $10。12月1日から $4／$20。有料枠のみ。11月23日に確かめた）。版 3.4 ── モデルに Gemini 4 Neon を足した（gemini-4-neon、入力 $3／出力 $15、有料枠のみ。11月18日に出た。公式の発表と料金ページの内容を、11月23日に確かめた）。版 3.3 ── 動きと見た目は 3.2 と同じ。このメモの見出しだけを直した（版 3.2 の説明が、3.1 の見出しになっていた）。版 3.2 ── 下の段を旧Coveの形に：💭（思考）🌐（ウェブ検索）🕒（今の日時）とモデルのチップを左詰めに。入力欄は ➕（添付）と ➤（送る）。🕒 は、タップでオン／オフ。オンのあいだ、送る文の終わりに（いま：…）を付ける。🎨 と 📋 は、会話の行の右はしに。版 3.1 ── 上の段を「⛵️ ペルソナ」と「👥 Room」の2つに。ペルソナを押すと、会話一覧（＋ 新しい会話）とペルソナ管理（プロンプト・記憶・日記）。「部屋」は「会話」とよぶ。版 3.0 ── 上の段を「⋯ メニュー」にまとめた。入力中は上を細い1行にする（モデルの段は残す）。「思考」の名前と囲いを旧Coveの形に。色を、少しくすんだやわらかい色に。版 2.9 ── 長い文章も書けるように、書く小窓を画面いっぱいにした（文字数つき）。新しいプロンプトは、空で作る。版 2.8 ── モデルの一覧を、11月20日に各社の公式ページで確かめて直した（名前・料金・終了の予定）。版 2.7 ── ホーム画面のアイコン（曇り空と海に COVE）と、ホーム画面の名前「Cove」。ログの取り込みで、旧Coveで保存した文章のファイル（◆ 私(日時) の形）も読める。ログの取り込みで、Claude公式の「データを書き出す」のファイル（zipのまま、または conversations.json）も読める。会話が多いときは、名前でさがして選ぶ。ログの取り込みで、会話を書き出したHTMLファイル（Human／Assistant の形）も読める。一覧のペルソナを、それぞれの色で。Roomのカラー。一覧の上が切れるのを直した。Room（一覧に別々に並ぶ。書庫と呼ぶ人は Room ごと）、「保存・コピー」、背景と同じ色の文字欄を少し濃く、表紙とヘッダー（旧Coveと同じ見た目）、料金の内訳、設定の並び、Room（旧「集まれる場所」。呼ぶ、次に返事する人、みんな、おまかせ、書庫、みんなの日記）、Claudeの割引（キャッシュ）、ログの取り込み、写真とファイルの添付、会話の画面、保存、ペルソナと部屋、プロンプトの切り替え、記憶（項目ごと、発言から記録、必要なときにAIが開く）、日記（ペルソナが書く。押したときだけ）、部屋のログを読んでもらう、あらすじの下書き、AIと話す（Claude・Gemini・GPT・Grok）、検索、思考、保存 */
 :root{
   --sand:#f3f0eb; --text:#3e484e; --soft:#646c70; --line:#e0dcd0; --sea:#54767f;
   --skyA:#d6dfe1; --skyB:#efebe2;
@@ -402,7 +402,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
 <div id="app">
   <header>
     <div class="hl">
-      <div class="ttl">🌊 Cove <small id="tide"></small><small id="ver">版 3.6</small></div>
+      <div class="ttl">🌊 Cove <small id="tide"></small><small id="ver">版 3.7</small></div>
       <span class="gap"></span>
       <button id="openCover" class="ic" type="button" aria-label="表紙へ" title="表紙へ">🏝️</button>
       <button id="openFinder" class="ic" type="button" aria-label="さがす" title="さがす">🔍</button>
@@ -503,9 +503,11 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
         <h3>今月の料金</h3>
         <div id="useLine"></div>
         <p style="margin-top:12px">アプリが計算した目安です（1ドル162円）。請求書の金額とは、少し違うことがあります。</p>
-        <h3 style="margin-top:14px">月の料金の上限</h3>
-        <input id="capYen" type="number" inputmode="numeric" min="0" step="100">
-        <p style="margin-top:8px">円で入れます。0にすると、上限なしです。上限に達すると、その月は返事をもらえなくなります。月が変わると、使用額は0にもどります。</p>
+      </div>
+      <div class="field">
+        <h3>残高メモ</h3>
+        <p>各社のサイトで見た残高を入れておくと、そこからCoveで使った分を引いて、今の残りの目安を出します。目安なので、ときどきサイトの数字で入れなおしてください。</p>
+        <div id="balLine"></div>
       </div>
       <div class="field">
         <h3>モデル</h3>
@@ -658,7 +660,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
 <script>
 (function(){
   "use strict";
-  const VERSION = "3.6";
+  const VERSION = "3.7";
   const app = document.getElementById("app");
   const list = document.getElementById("list");
   const box = document.getElementById("msg");
@@ -726,79 +728,91 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
 
   /* ───────── モデルの一覧（ここ1か所にまとめる） ─────────
      pin / pout は、100万トークンあたりの料金（ドル）。
-     Claude は公式の料金表で 2026年11月11日に確認。Gemini は 2026年10月末の情報で、公式ページでは未確認。
-     Gemini 4 Hydrogen は、Google の発表（2026年11月12日）の料金。モデルの名前（id）は、AI Studio のリンクから。 */
+     cr は、割引（キャッシュ）から読んだぶんの料金が、ふつうの入力の何倍か（書いていないモデルは 0.1倍）。
+     版 3.7：2026年12月2日に、各社の公式ページで、名前・料金・終了の予定・割引の値段を確かめて直した。
+       公式ページで読みきれなかった分（Gemini 4 の割引、GPT の一部）は、各社の発表と、それを伝えた記事で確かめた。
+       GPT-6 Sol・GPT-5.6 の割引は、公式の値段が見つからなかったので 0.1倍（高めに出るほう）で数える。
+     next は、決まっている値上げ。その日をすぎてアプリを開くと、新しい料金に切りかわる。 */
   const RATE = 162;            // 1ドル = 162円 で計算（今のCoveの表示に合わせた）
   const SEND_COUNT = 40;       // AIに送る発言の数
-  const SEND_STEP = 20;        // Claudeの割引のため、古い発言は1件ずつではなく、この数ずつまとめて外す（送るのは 40〜59件）
-  // Claudeに送る発言の範囲。会話の頭が毎回ずれると、割引（キャッシュ）が効かないので、頭を 20件ごとにしか動かさない
-  function sendWindow(msgs, by){
+  const SEND_STEP = 20;        // 割引のため、古い発言は1件ずつではなく、この数ずつまとめて外す（送るのは 40〜59件）
+  // AIに送る発言の範囲。会話の頭が毎回ずれると、割引（キャッシュ）が効かないので、頭を 20件ごとにしか動かさない。
+  // 版 3.7：Claude だけでなく、Gemini・GPT・Grok も同じにした（どこも、頭が同じなら自動で割引してくれる）
+  function sendWindow(msgs){
     const n = msgs.length;
-    if(by !== "claude") return msgs.slice(-SEND_COUNT);
     if(n <= SEND_COUNT) return msgs;
     return msgs.slice(n - SEND_COUNT - ((n - SEND_COUNT) % SEND_STEP));
   }
-  /* Claudeの割引（プロンプトキャッシュ）。公式の説明と料金表で 2026年11月14日に確認。
-     1時間もつ設定。書きこみは入力の2倍（5分なら1.25倍）、読みだしは 0.1倍（下のモデルは、もっと安い）。 */
+  /* Claudeの割引（プロンプトキャッシュ）。1時間もつ設定。書きこみは入力の2倍（5分なら1.25倍）。
+     Gemini・GPT・Grok は、こちらで目印を付けなくても、向こうが自動で割引してくれる（書きこみの料金は数えていない）。 */
   const CACHE = { type:"ephemeral", ttl:"1h" };
-  const cacheRead = id => /^claude-(fable|mythos)-5-[12]/.test(id) ? 0.025 : /^claude-(opus|sonnet)-5-5/.test(id) ? 0.05 : 0.1;
+  const cacheRead = id => { const m = modelOf(id); return m && typeof m.cr === "number" ? m.cr : 0.1; };
   const DEFAULT_MODEL = "claude-sonnet-5-5";
-  // 並びと添え書きは、Cove v19.27 と同じ。Fable 5.2 を足し、Opus 5.5 は公式の料金（$4/$20）にした。
   const MODELS = [
-    { id:"claude-fable-5-2",  by:"claude", name:"Claude Fable 5.2",  pin:8,   pout:40, note:"最新・最上位" },
-    { id:"claude-fable-5-1",  by:"claude", name:"Claude Fable 5.1",  pin:10,  pout:50, note:"" },
-    { id:"claude-fable-5",    by:"claude", name:"Claude Fable 5",    pin:10,  pout:50, note:"" },
-    { id:"claude-opus-5-5",   by:"claude", name:"Claude Opus 5.5",   pin:4,   pout:20, note:"Opus最新" },
-    { id:"claude-opus-5",     by:"claude", name:"Claude Opus 5",     pin:5,   pout:25, note:"旧版（5.5のほうが安い）" },
-    { id:"claude-opus-4-8",   by:"claude", name:"Claude Opus 4.8",   pin:5,   pout:25, note:"" },
-    { id:"claude-opus-4-7",   by:"claude", name:"Claude Opus 4.7",   pin:5,   pout:25, note:"" },
-    { id:"claude-opus-4-6",   by:"claude", name:"Claude Opus 4.6",   pin:5,   pout:25, note:"" },
-    { id:"claude-opus-4-5",   by:"claude", name:"Claude Opus 4.5",   pin:5,   pout:25, note:"11月24日以降に終了の予定" },
-    { id:"claude-sonnet-5-5", by:"claude", name:"Claude Sonnet 5.5", pin:2,   pout:10, note:"バランス型・最新" },
-    { id:"claude-sonnet-5",   by:"claude", name:"Claude Sonnet 5",   pin:2,   pout:10, note:"旧版（5.5と同じ料金）" },
-    { id:"claude-sonnet-4-6", by:"claude", name:"Claude Sonnet 4.6", pin:3,   pout:15, note:"" },
-    { id:"claude-sonnet-4-5", by:"claude", name:"Claude Sonnet 4.5", pin:3,   pout:15, note:"紬の生まれた海・11月30日に終了" },
-    { id:"claude-haiku-5-5",  by:"claude", name:"Claude Haiku 5.5",  pin:0.1, pout:0.5, note:"軽くて速い・最新" },
-    { id:"claude-haiku-4-5-20251001", by:"claude", name:"Claude Haiku 4.5", pin:1, pout:5, note:"軽くて速い" },
-    { id:"gemini-4-carbon",          by:"gemini", name:"Gemini 4 Carbon",      pin:2,    pout:10,   note:"Gemini最上位・よく考える・12月1日に倍額・有料枠のみ" },
-    { id:"gemini-4-argon",         by:"gemini", name:"Gemini 4 Argon",        pin:2,    pout:10,   note:"Carbonと同じ料金・12月1日に倍額・有料枠のみ" },
-    { id:"gemini-4-neon",            by:"gemini", name:"Gemini 4 Neon",        pin:3,    pout:15,   note:"Hydrogenの上・11月18日に出た・有料枠のみ" },
-    { id:"gemini-4-hydrogen",      by:"gemini", name:"Gemini 4 Hydrogen",     pin:1.5,  pout:7.5,  note:"速い・11月12日に出た新しいモデル" },
-    { id:"gemini-3.8-flash",       by:"gemini", name:"Gemini 3.8 Flash",      pin:0.75, pout:3.75, note:"Flash最新・2027年1月に倍額" },
-    { id:"gemini-3.6-flash",       by:"gemini", name:"Gemini 3.6 Flash",      pin:0.75, pout:3.75, note:"2027年1月に倍額" },
-    { id:"gemini-3.1-pro-preview", by:"gemini", name:"Gemini 3.1 Pro",        pin:2,    pout:12,   note:"Pro（プレビュー版・有料枠のみ）" },
-    { id:"gemini-3-flash-preview", by:"gemini", name:"Gemini 3 Flash",        pin:0.5,  pout:3,    note:"プレビュー版" },
-    { id:"gemini-3.5-flash-lite",  by:"gemini", name:"Gemini 3.5 Flash-Lite", pin:0.3,  pout:2.5,  note:"軽くて安い" },
-    { id:"gemini-3.1-flash-lite",  by:"gemini", name:"Gemini 3.1 Flash-Lite", pin:0.25, pout:1.5,  note:"3系で一番安い・2027年5月に終了の予定" },
-    { id:"gemini-2.5-flash",       by:"gemini", name:"Gemini 2.5 Flash",      pin:0.3,  pout:2.5,  note:"新規利用は制限あり" },
-    { id:"gemma-4-31b-it",         by:"gemini", name:"Gemma 4 31B",           pin:0,    pout:0,    note:"無料枠" }
+    { id:"claude-fable-5-2",  by:"claude", name:"Claude Fable 5.2",  pin:8,   pout:40, cr:0.025, note:"最新・最上位" },
+    { id:"claude-fable-5-1",  by:"claude", name:"Claude Fable 5.1",  pin:10,  pout:50, cr:0.025, note:"" },
+    { id:"claude-fable-5",    by:"claude", name:"Claude Fable 5",    pin:10,  pout:50, cr:0.1,   note:"" },
+    { id:"claude-opus-5-5",   by:"claude", name:"Claude Opus 5.5",   pin:4,   pout:20, cr:0.05,  note:"Opus最新" },
+    { id:"claude-opus-5",     by:"claude", name:"Claude Opus 5",     pin:5,   pout:25, cr:0.1,   note:"旧版（5.5のほうが安い）" },
+    { id:"claude-opus-4-8",   by:"claude", name:"Claude Opus 4.8",   pin:5,   pout:25, cr:0.1,   note:"" },
+    { id:"claude-opus-4-7",   by:"claude", name:"Claude Opus 4.7",   pin:5,   pout:25, cr:0.1,   note:"" },
+    { id:"claude-opus-4-6",   by:"claude", name:"Claude Opus 4.6",   pin:5,   pout:25, cr:0.1,   note:"" },
+    { id:"claude-opus-4-5",   by:"claude", name:"Claude Opus 4.5",   pin:5,   pout:25, cr:0.1,   note:"2027年1月22日に終了" },
+    { id:"claude-sonnet-5-5", by:"claude", name:"Claude Sonnet 5.5", pin:2,   pout:10, cr:0.05,  note:"バランス型・最新" },
+    { id:"claude-sonnet-5",   by:"claude", name:"Claude Sonnet 5",   pin:2,   pout:10, cr:0.1,   note:"旧版（5.5と同じ料金）" },
+    { id:"claude-sonnet-4-6", by:"claude", name:"Claude Sonnet 4.6", pin:3,   pout:15, cr:0.1,   note:"" },
+    { id:"claude-haiku-5-5",  by:"claude", name:"Claude Haiku 5.5",  pin:0.1, pout:0.5, cr:0.1,  note:"軽くて速い・最新" },
+    { id:"claude-haiku-4-5-20251001", by:"claude", name:"Claude Haiku 4.5", pin:1, pout:5, cr:0.1, note:"軽くて速い" },
+    { id:"gemini-4-carbon",        by:"gemini", name:"Gemini 4 Carbon",       pin:4,    pout:20,   cr:0.05, note:"Gemini最上位・よく考える・12月1日から倍額になった・有料枠のみ" },
+    { id:"gemini-4-argon",         by:"gemini", name:"Gemini 4 Argon",        pin:4,    pout:20,   cr:0.05, note:"Carbonと同じ料金・12月1日から倍額になった・有料枠のみ" },
+    { id:"gemini-4-neon",          by:"gemini", name:"Gemini 4 Neon",         pin:3,    pout:15,   cr:0.05, note:"Hydrogenの上・11月18日に出た・有料枠のみ" },
+    { id:"gemini-4-hydrogen",      by:"gemini", name:"Gemini 4 Hydrogen",     pin:1.5,  pout:7.5,  cr:0.05, note:"速い・11月12日に出た新しいモデル" },
+    { id:"gemini-3.8-flash",       by:"gemini", name:"Gemini 3.8 Flash",      pin:0.75, pout:3.75, cr:0.1,  note:"Flash最新・2027年1月1日に倍額（$1.50／$7.50）",
+      next:{ from:"2027-01-01", pin:1.5, pout:7.5, note:"Flash最新・2027年1月1日から倍額になった" } },
+    { id:"gemini-3.6-flash",       by:"gemini", name:"Gemini 3.6 Flash",      pin:0.75, pout:3.75, cr:0.1,  note:"2027年1月1日に倍額（$1.50／$7.50）",
+      next:{ from:"2027-01-01", pin:1.5, pout:7.5, note:"2027年1月1日から倍額になった" } },
+    { id:"gemini-3.1-pro-preview", by:"gemini", name:"Gemini 3.1 Pro",        pin:2,    pout:12,   cr:0.1,  note:"Pro（プレビュー版・有料枠のみ）" },
+    { id:"gemini-3-flash-preview", by:"gemini", name:"Gemini 3 Flash",        pin:0.5,  pout:3,    cr:0.1,  note:"プレビュー版" },
+    { id:"gemini-3.5-flash-lite",  by:"gemini", name:"Gemini 3.5 Flash-Lite", pin:0.3,  pout:2.5,  cr:0.1,  note:"軽くて安い" },
+    { id:"gemini-3.1-flash-lite",  by:"gemini", name:"Gemini 3.1 Flash-Lite", pin:0.25, pout:1.5,  cr:0.1,  note:"3系で一番安い・2027年5月7日に終了の予定" },
+    { id:"gemini-2.5-flash",       by:"gemini", name:"Gemini 2.5 Flash",      pin:0.3,  pout:2.5,  cr:0.1,  note:"新規利用は制限あり" },
+    { id:"gemma-4-31b-it",         by:"gemini", name:"Gemma 4 31B",           pin:0,    pout:0,    cr:0,    note:"無料枠" }
   ];
-  // 11月20日に、各社の公式ページで、モデルの名前・料金・終了の予定を確かめて直した（版 2.8）。
   MODELS.push(
-    { id:"gpt-6.2-astra", by:"openai", name:"GPT-6.2 Astra", pin:8,   pout:40,  note:"OpenAI最上位・最新" },
-    { id:"gpt-6-astra",   by:"openai", name:"GPT-6 Astra",   pin:10,  pout:50,  note:"" },
-    { id:"gpt-6.2-sol",   by:"openai", name:"GPT-6.2 Sol",   pin:2,   pout:10,  note:"標準・最新" },
-    { id:"gpt-6.1-sol",   by:"openai", name:"GPT-6.1 Sol",   pin:2,   pout:10,  note:"" },
-    { id:"gpt-6-sol",     by:"openai", name:"GPT-6 Sol",     pin:2,   pout:10,  note:"" },
-    { id:"gpt-6.1-terra", by:"openai", name:"GPT-6.1 Terra", pin:1,   pout:5,   note:"中くらい" },
-    { id:"gpt-6-luna",    by:"openai", name:"GPT-6 Luna",    pin:0.1, pout:0.5, note:"軽くて安い（料金が半分になった）" },
-    { id:"gpt-5.6-sol",   by:"openai", name:"GPT-5.6 Sol",   pin:4,   pout:20,  note:"旧版（GPT-6 Sol の倍の料金）" },
-    { id:"gpt-5.6-terra", by:"openai", name:"GPT-5.6 Terra", pin:2,   pout:12,  note:"旧版" },
-    { id:"gpt-5.6-luna",  by:"openai", name:"GPT-5.6 Luna",  pin:0.2, pout:1.2, note:"旧版（GPT-6 Luna の倍の料金）" },
-    { id:"gpt-5.5",       by:"openai", name:"GPT-5.5",       pin:5,   pout:30,  note:"" },
-    { id:"gpt-5.5-pro",   by:"openai", name:"GPT-5.5 Pro",   pin:30,  pout:180, note:"高額・特別な日用" },
-    { id:"gpt-5.4",       by:"openai", name:"GPT-5.4",       pin:2.5, pout:15,  note:"" },
-    { id:"gpt-5.4-mini",  by:"openai", name:"GPT-5.4 mini",  pin:0.75,pout:4.5, note:"" },
-    { id:"gpt-5.4-nano",  by:"openai", name:"GPT-5.4 nano",  pin:0.2, pout:1.25,note:"2027年4月に終了の予定" },
-    { id:"gpt-4.1",       by:"openai", name:"GPT-4.1",       pin:2,   pout:8,   note:"旧世代の名機・2027年1月14日に終了" },
-    { id:"gpt-4o",        by:"openai", name:"GPT-4o",        pin:2.5, pout:10,  note:"旧世代・2027年1月14日に終了" },
-    { id:"grok-4.7",      by:"xai",    name:"Grok 4.7",      pin:2,    pout:6,    note:"Grok最新" },
-    { id:"grok-4.6",      by:"xai",    name:"Grok 4.6",      pin:2,    pout:6,    note:"" },
-    { id:"grok-4.5",      by:"xai",    name:"Grok 4.5",      pin:2,    pout:6,    note:"" },
-    { id:"grok-4.3",      by:"xai",    name:"Grok 4.3",      pin:1.25, pout:2.5,  note:"安め" }
+    { id:"gpt-6.2-astra", by:"openai", name:"GPT-6.2 Astra", pin:8,   pout:40,  cr:0.05, note:"OpenAI最上位・最新" },
+    { id:"gpt-6-astra",   by:"openai", name:"GPT-6 Astra",   pin:10,  pout:50,  cr:0.1,  note:"" },
+    { id:"gpt-6.2-sol",   by:"openai", name:"GPT-6.2 Sol",   pin:2,   pout:10,  cr:0.05, note:"標準・最新" },
+    { id:"gpt-6.1-sol",   by:"openai", name:"GPT-6.1 Sol",   pin:2,   pout:10,  cr:0.05, note:"" },
+    { id:"gpt-6-sol",     by:"openai", name:"GPT-6 Sol",     pin:2,   pout:10,  cr:0.1,  note:"" },
+    { id:"gpt-6.1-terra", by:"openai", name:"GPT-6.1 Terra", pin:1,   pout:5,   cr:0.05, note:"中くらい" },
+    { id:"gpt-6-luna",    by:"openai", name:"GPT-6 Luna",    pin:0.1, pout:0.5, cr:0.1,  note:"軽くて安い（料金が半分になった）" },
+    { id:"gpt-5.6-sol",   by:"openai", name:"GPT-5.6 Sol",   pin:4,   pout:20,  cr:0.1,  note:"旧版（GPT-6 Sol の倍の料金）" },
+    { id:"gpt-5.6-terra", by:"openai", name:"GPT-5.6 Terra", pin:2,   pout:12,  cr:0.1,  note:"旧版" },
+    { id:"gpt-5.6-luna",  by:"openai", name:"GPT-5.6 Luna",  pin:0.2, pout:1.2, cr:0.1,  note:"旧版（GPT-6 Luna の倍の料金）" },
+    { id:"gpt-5.5",       by:"openai", name:"GPT-5.5",       pin:5,   pout:30,  cr:0.1,  note:"" },
+    { id:"gpt-5.5-pro",   by:"openai", name:"GPT-5.5 Pro",   pin:30,  pout:180, cr:0.1,  note:"高額・特別な日用" },
+    { id:"gpt-5.4",       by:"openai", name:"GPT-5.4",       pin:2.5, pout:15,  cr:0.1,  note:"" },
+    { id:"gpt-5.4-mini",  by:"openai", name:"GPT-5.4 mini",  pin:0.75,pout:4.5, cr:0.1,  note:"" },
+    { id:"gpt-5.4-nano",  by:"openai", name:"GPT-5.4 nano",  pin:0.2, pout:1.25,cr:0.1,  note:"2027年4月1日に終了の予定" },
+    { id:"gpt-4.1",       by:"openai", name:"GPT-4.1",       pin:2,   pout:8,   cr:0.25, note:"旧世代の名機・2027年1月14日に終了" },
+    { id:"gpt-4o",        by:"openai", name:"GPT-4o",        pin:2.5, pout:10,  cr:0.5,  note:"旧世代・2027年1月14日に終了" },
+    { id:"grok-4.7",      by:"xai",    name:"Grok 4.7",      pin:2,    pout:6,    cr:0.25, note:"Grok最新" },
+    { id:"grok-4.6",      by:"xai",    name:"Grok 4.6",      pin:2,    pout:6,    cr:0.25, note:"" },
+    { id:"grok-4.5",      by:"xai",    name:"Grok 4.5",      pin:2,    pout:6,    cr:0.15, note:"" },
+    { id:"grok-4.3",      by:"xai",    name:"Grok 4.3",      pin:1.25, pout:2.5,  cr:0.16, note:"安め" }
   );
+  // 決まっている値上げ（next）。その日をすぎていたら、新しい料金にする
+  MODELS.forEach(m => {
+    if(m.next && Date.now() >= new Date(m.next.from + "T00:00:00").getTime()){
+      m.pin = m.next.pin; m.pout = m.next.pout;
+      if(m.next.note) m.note = m.next.note;
+    }
+  });
+  // 終わったモデルの名前。一覧からは外したけれど、会話の記録には名前を残す
+  const GONE = { "claude-sonnet-4-5":"Claude Sonnet 4.5" };
   const COMPANY = { claude:"Claude", gemini:"Gemini", openai:"OpenAI", xai:"Grok" };
   const modelOf = id => MODELS.find(m => m.id === id) || null;
+  const modelName = id => { const m = modelOf(id); return m ? m.name : (GONE[id] || id || "不明"); };
   const yen = usd => {
     const y = usd * RATE;
     return "≈¥" + (y < 10 ? y.toFixed(1) : Math.round(y).toLocaleString());
@@ -1006,7 +1020,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     const go = () => post("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model.id) + ":generateContent", {
       "content-type":"application/json", "x-goog-api-key":key
     }, body, signal, "Gemini");
-    let data = null, c = null, text = "", thinking = "", inT = 0, outT = 0;
+    let data = null, c = null, text = "", thinking = "", inT = 0, outT = 0, cr = 0;
     const allQ = [], found = new Map();
     for(let round = 0; round < 5; round++){
       try{ data = await go(); }
@@ -1026,6 +1040,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       if(k1) thinking += (thinking ? "\n\n" : "") + k1;
       const u1 = data.usageMetadata || {};
       inT += u1.promptTokenCount || 0; outT += (u1.candidatesTokenCount || 0) + (u1.thoughtsTokenCount || 0);
+      cr += u1.cachedContentTokenCount || 0;     // 版 3.7：自動の割引から読んだ分（promptTokenCount の内数）
       const g1 = (c && c.groundingMetadata) || {};
       (g1.webSearchQueries || []).forEach(q => allQ.push(String(q).slice(0, 100)));
       (g1.groundingChunks || []).forEach(g => { if(g.web && g.web.uri) found.set(g.web.uri, g.web.title || g.web.uri); });
@@ -1045,9 +1060,10 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     }
     const queries = allQ.slice(0, 5);
     const searches = queries.length;
-    const usd = (inT * model.pin + outT * model.pout) / 1e6 + searches * SEARCH_COST.gemini;
+    const r0 = Math.min(cr, inT);
+    const usd = ((inT - r0) * model.pin + r0 * model.pin * cacheRead(model.id) + outT * model.pout) / 1e6 + searches * SEARCH_COST.gemini;
     return { text:text, thinking:thinking, usd:usd, cut:!!(c && c.finishReason === "MAX_TOKENS"), searches:searches, queries:queries,
-      sources:pickSources(new Map(), found), usage:{ input:inT, output:outT } };
+      sources:pickSources(new Map(), found), usage:{ input:inT, output:outT, cacheRead:r0 } };
   }
   // GPT（OpenAI）と Grok（xAI）は、同じ送り方。送り先と名前だけ違う
   async function askChat(model, key, persona, turns, signal, opt, url, who){
@@ -1056,7 +1072,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     if(opt.mem) body.tools = toolDefs(opt.mem).map(d => ({ type:"function", function:{ name:d.name, description:d.desc,
       parameters:{ type:"object", properties:d.props, required:d.req } } }));
     const go = () => post(url, { "content-type":"application/json", "authorization":"Bearer " + key }, body, signal, who);
-    let data = null, c = null, text = "", inT = 0, outT = 0;
+    let data = null, c = null, text = "", inT = 0, outT = 0, cr = 0;
     for(let round = 0; round < 5; round++){
       try{ data = await go(); }
       catch(e){
@@ -1070,6 +1086,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       if(typeof msg.content === "string" && msg.content) text += (text && !/\n$/.test(text) ? "\n\n" : "") + msg.content;
       const u1 = data.usage || {};
       inT += u1.prompt_tokens || 0; outT += u1.completion_tokens || 0;
+      cr += (u1.prompt_tokens_details && u1.prompt_tokens_details.cached_tokens) || 0;     // 版 3.7：自動の割引から読んだ分（prompt_tokens の内数）
       const calls = Array.isArray(msg.tool_calls) ? msg.tool_calls : [];
       if(calls.length && body.tools && round < 4){
         const res = [];
@@ -1084,9 +1101,10 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       break;
     }
     if(!text.trim()) throw trouble(who + "が返事を出しませんでした。\nもう一度ためしてください。", (c && c.finish_reason) || "");
-    const usd = (inT * model.pin + outT * model.pout) / 1e6;
+    const r0 = Math.min(cr, inT);
+    const usd = ((inT - r0) * model.pin + r0 * model.pin * cacheRead(model.id) + outT * model.pout) / 1e6;
     return { text:text, thinking:"", usd:usd, cut:!!(c && c.finish_reason === "length"), searches:0, queries:[], sources:[],
-      usage:{ input:inT, output:outT } };
+      usage:{ input:inT, output:outT, cacheRead:r0 } };
   }
   const ASK = {
     claude:askClaude,
@@ -1449,13 +1467,14 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     }).then(v => { sweepSoon(); return v; });
   }
   let keys = { claude:"", gemini:"", openai:"", xai:"" };
-  let prefs = { lastModel:DEFAULT_MODEL, hidden:[], fs:17, think:false, now:false, capYen:1600 };
-  const savePrefs = () => putOne("meta", { key:"prefs", lastModel:prefs.lastModel, hidden:prefs.hidden, fs:prefs.fs, think:prefs.think, now:prefs.now, capYen:prefs.capYen });
+  let prefs = { lastModel:DEFAULT_MODEL, hidden:[], fs:17, think:false, now:false };     // 版 3.7：月の上限（capYen）はやめた
+  const savePrefs = () => putOne("meta", { key:"prefs", lastModel:prefs.lastModel, hidden:prefs.hidden, fs:prefs.fs, think:prefs.think, now:prefs.now });
   let usage = { month:"", usd:0, by:{} };     // by は、会社ごとの内訳（claude、gemini、openai、xai、other）
   let backup = { last:0, level:0 };
   const monthKey = () => { const d = new Date(); return d.getFullYear() + "-" + two(d.getMonth() + 1); };
   const usageNow = () => usage.month === monthKey() ? usage : { month:monthKey(), usd:0, by:{} };
-  const capReached = () => prefs.capYen > 0 && usageNow().usd * RATE >= prefs.capYen;
+  // 残高メモ（版 3.7）。会社ごとに { amt:入れた残高, unit:"usd"|"jpy", at:入れた日時, used:そのあとCoveで使った分（ドル） }
+  let balance = {};
   async function addUsage(usd, by){
     const u = usageNow();
     const b = Object.assign({}, u.by);
@@ -1463,15 +1482,17 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     b[k] = (b[k] || 0) + (usd || 0);
     usage = { month:u.month, usd:u.usd + (usd || 0), by:b };
     try{ await putOne("meta", { key:"usage", month:usage.month, usd:usage.usd, by:usage.by }); }catch(e){}
+    if(balance[k]){
+      balance[k].used = (balance[k].used || 0) + (usd || 0);
+      try{ await putOne("meta", { key:"balance", by:balance }); }catch(e){}
+    }
     showCost();
   }
-  // ヘッダーの「今月 ≈¥◯ / 上限 ¥◯」
+  // ヘッダーの「今月 ≈¥◯」
   function showCost(){
     const c = document.getElementById("cost"), u = usageNow();
     c.textContent = "今月 ";
     c.appendChild(el("b", "", yen(u.usd)));
-    c.appendChild(document.createTextNode(prefs.capYen > 0 ? " / 上限 ¥" + Number(prefs.capYen).toLocaleString() : "（上限なし）"));
-    c.className = capReached() ? "over" : "";
   }
   // 内訳を持っていない月（前の版で使った分）は、残っている会話から、会社ごとに数え直す。分からない分は「その他」
   async function fillUsageBy(){
@@ -1499,8 +1520,9 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       if(typeof p.fs === "number") prefs.fs = p.fs;
       if(typeof p.think === "boolean") prefs.think = p.think;
       if(typeof p.now === "boolean") prefs.now = p.now;
-      if(typeof p.capYen === "number") prefs.capYen = p.capYen;
     }
+    const bl = await getOne("meta", "balance");
+    if(bl && bl.by) balance = bl.by;
     const us = await getOne("meta", "usage");
     if(us){
       usage = { month:us.month || "", usd:us.usd || 0, by:us.by || {} };
@@ -1667,7 +1689,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     row.appendChild(b); row.appendChild(u);
     if(m.role === "ai"){
       const mo = modelOf(m.model);
-      let info = m.imported ? "取り込んだログ" : "使用モデル: " + (mo ? mo.name : (m.model || "不明"));
+      let info = m.imported ? "取り込んだログ" : "使用モデル: " + modelName(m.model);
       if(typeof m.usd === "number") info += " ・ このターン " + yen(m.usd);
       if(m.promptName) info += " ・ プロンプト: " + m.promptName;
       if(m.searches) info += " ・ 検索" + m.searches + "回";
@@ -1763,7 +1785,6 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     if(!model){ problem("このモデルは使えなくなりました。\n入力欄の上の「モデル」から、別のモデルを選んでね。", false); return; }
     const key = keys[model.by];
     if(!key){ problem(COMPANY[model.by] + "のAPIキーがまだ入っていません。\n右上の ⚙️（設定）から入れてください。", true); return; }
-    if(capReached()){ problem("今月の料金の上限（¥" + Number(prefs.capYen).toLocaleString() + "）に達しました。\n「設定」で上限を変えると、続けられます。", true); return; }
     const room = await getRoom(roomId);
     const th = await getOne("threads", threadId);
     const pr = room ? promptFor(room, th) : null;
@@ -2137,7 +2158,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
   const KEYDEF = [["claude", "keyClaude"], ["gemini", "keyGemini"], ["openai", "keyOpenai"], ["xai", "keyXai"]];
   const keyInputs = KEYDEF.map(d => document.getElementById(d[1]));
   const showKeys = document.getElementById("showKeys");
-  const capInput = document.getElementById("capYen");
+  const balLine = document.getElementById("balLine");
   const useLine = document.getElementById("useLine");
   const backupLine = document.getElementById("backupLine");
   const hideList = document.getElementById("hideList");
@@ -2145,13 +2166,13 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
   function applyFont(){ document.documentElement.style.setProperty("--fs-msg", prefs.fs + "px"); }
   function paintSettings(){
     fsBtns.forEach(b => { b.className = "tog " + (Number(b.dataset.fs) === prefs.fs ? "on" : "off"); });
-    capInput.value = prefs.capYen;
     useLine.textContent = "";
     const u = usageNow(), row = (k, v, cls) => { const r = el("div", "urow" + (cls || "")); r.appendChild(el("span", "", k)); r.appendChild(el("span", "", v)); useLine.appendChild(r); };
     ["claude", "gemini", "openai", "xai"].forEach(k => row(COMPANY[k], yen(u.by[k] || 0)));
     if(u.by.other > 1e-9) row("その他（どの会社か分からない分）", yen(u.by.other));
-    row("合計", yen(u.usd) + (prefs.capYen > 0 ? " ／ 上限 ¥" + Number(prefs.capYen).toLocaleString() : "（上限なし）"), " sum");
+    row("合計", yen(u.usd), " sum");
     showCost();
+    paintBalance();
     backupLine.textContent = backup.last ? "さいごの保存： " + when(backup.last) : "まだ、まるごと保存をしていません。";
   }
   document.getElementById("openSettings").addEventListener("click", () => {
@@ -2222,13 +2243,45 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     prefs.fs = Number(b.dataset.fs); applyFont(); paintSettings();
     try{ await savePrefs(); }catch(e){ tell("保存できませんでした。もう一度ためしてください。"); }
   }));
-  capInput.addEventListener("change", async () => {
-    prefs.capYen = Math.max(0, Math.round(Number(capInput.value) || 0));
-    paintSettings();
-    try{ await savePrefs(); toast(prefs.capYen > 0 ? "上限を ¥" + prefs.capYen.toLocaleString() + " にしました" : "上限なしにしました"); }
+  // 残高メモ（版 3.7）。各社のAPIでは残高を聞けないので、サイトで見た数字を入れてもらい、そこからCoveで使った分を引く
+  const money = (v, unit) => unit === "jpy" ? "¥" + Math.round(v).toLocaleString() : "$" + v.toFixed(2);
+  function paintBalance(){
+    balLine.textContent = "";
+    ["claude", "gemini", "openai", "xai"].forEach(k => {
+      const b = balance[k];
+      const r = el("div", "hrow");
+      const left = el("div", "mname", COMPANY[k]);
+      left.style.flex = "1";
+      if(b){
+        const used = b.unit === "jpy" ? (b.used || 0) * RATE : (b.used || 0);
+        const rest = b.amt - used;
+        left.appendChild(el("small", "", rest > 0 ? "残り ≈" + money(rest, b.unit) : "使いきったかもしれません（入れなおしてください）"));
+        left.appendChild(el("small", "", when(b.at) + " に " + money(b.amt, b.unit) + " と入れてから、Coveで ≈" + money(used, b.unit) + " 使った"));
+      }else left.appendChild(el("small", "", "まだ入れていません"));
+      const bt = el("button", "tog off", b ? "入れなおす" : "入れる");
+      bt.type = "button";
+      bt.addEventListener("click", () => setBalance(k));
+      r.appendChild(left); r.appendChild(bt);
+      balLine.appendChild(r);
+    });
+  }
+  async function setBalance(k){
+    const b = balance[k];
+    const v = await dialog({ text:COMPANY[k] + " の今の残高を入れてください。\nドルなら 12.50、円なら ¥2000 のように頭に ¥ を付けます。\nメモを消すときは「消す」と入れてください。",
+      input:true, yes:"入れる", value:b ? (b.unit === "jpy" ? "¥" : "") : "" });
+    if(v === null) return;
+    const t = String(v).normalize("NFKC").trim();
+    if(t === "消す") delete balance[k];
+    else{
+      const n = Number(t.replace(/[¥円$,\s]/g, ""));
+      if(!t.replace(/[¥円$,\s]/g, "") || !isFinite(n) || n < 0){ tell("数字が読めませんでした。12.50 や ¥2000 のように入れてください。"); return; }
+      balance[k] = { amt:n, unit:/[¥円]/.test(t) ? "jpy" : "usd", at:Date.now(), used:0 };
+    }
+    try{ await putOne("meta", { key:"balance", by:balance }); toast(balance[k] ? COMPANY[k] + " の残高を入れました" : COMPANY[k] + " のメモを消しました"); }
     catch(e){ tell("保存できませんでした。もう一度ためしてください。"); }
-  });
-  document.getElementById("closeSettings").addEventListener("click", () => { keyInputs.forEach(i => i.blur()); capInput.blur(); settingsPanel.hidden = true; });
+    paintBalance();
+  }
+  document.getElementById("closeSettings").addEventListener("click", () => { keyInputs.forEach(i => i.blur()); settingsPanel.hidden = true; });
 
   /* ───────── ファイルに保存（テキスト、まるごと保存） ─────────
      iPadでは「共有」の画面から「ファイルに保存」を選ぶ形にする（アイコンから開いたアプリでは、これがいちばん確実）。 */
@@ -2253,7 +2306,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     let out = "【" + (isGroup(room) ? room.name : room.name + " ／ " + th.name) + "】\n\n";
     all.forEach(m => {
       const mo = modelOf(m.model);
-      out += (m.role === "ai" ? (m.speakerName || "AI") + (mo ? "（" + mo.name + "）" : "") : "わたし") + "　" + when(m.createdAt) + "\n" + (m.files && m.files.length ? attNote(m.files) + "\n" : "") + m.text + "\n\n";
+      out += (m.role === "ai" ? (m.speakerName || "AI") + (m.model ? "（" + modelName(m.model) + "）" : "") : "わたし") + "　" + when(m.createdAt) + "\n" + (m.files && m.files.length ? attNote(m.files) + "\n" : "") + m.text + "\n\n";
     });
     return out;
   }
@@ -2264,7 +2317,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       try{ if(fdb){ const used = new Set(); messages.forEach(m => (m.files || []).forEach(f => used.add(f.id))); files = (await allFiles()).filter(f => used.has(f.id)); } }catch(e){}
       const pack = { app:"newapp", format:1, version:VERSION, savedAt:Date.now(), rooms:rooms, threads:threads, messages:messages, files:files,
         current:{ roomId:current.roomId, threadId:current.threadId },
-        prefs:{ lastModel:prefs.lastModel, hidden:prefs.hidden, fs:prefs.fs, think:prefs.think, now:prefs.now, capYen:prefs.capYen }, usage:usageNow() };
+        prefs:{ lastModel:prefs.lastModel, hidden:prefs.hidden, fs:prefs.fs, think:prefs.think, now:prefs.now }, usage:usageNow(), balance:balance };
       const done = await saveFile("newapp-backup-" + stamp() + ".json", "application/json", JSON.stringify(pack));
       if(done){
         backup = { last:Date.now(), level:0 };
@@ -2295,6 +2348,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
         pack.messages.forEach(x => t.objectStore("messages").put(x));
         t.objectStore("meta").put({ key:"app", schema:SCHEMA, createdAt:Date.now(), currentRoomId:cur.roomId, currentThreadId:cur.id });
         if(pack.prefs) t.objectStore("meta").put(Object.assign({ key:"prefs" }, pack.prefs));
+        if(pack.balance) t.objectStore("meta").put({ key:"balance", by:pack.balance });
       });
       try{
         if(fdb) await ftx("readwrite", st => { st.clear(); (Array.isArray(pack.files) ? pack.files : []).forEach(f => { if(f && f.id) st.put(f); }); });
@@ -3194,7 +3248,6 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     if(!model){ await tell("このモデルは使えなくなりました。\n入力欄の上の「モデル」から、別のモデルを選んでね。"); return; }
     const key = keys[model.by];
     if(!key){ await tell(COMPANY[model.by] + "のAPIキーがまだ入っていません。\n「設定」から入れてください。"); return; }
-    if(capReached()){ await tell("今月の料金の上限（¥" + Number(prefs.capYen).toLocaleString() + "）に達しました。\n「設定」で上限を変えると、続けられます。"); return; }
     const msgs = await loadMessages();
     const plan = await o.plan(room, th, msgs, model);
     if(!plan) return;
@@ -3583,7 +3636,6 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     if(!model){ problem("⛵️ " + P.name + " のモデルが使えなくなりました。\n上の「呼ぶ」から、別のモデルを選んでね。", false); return false; }
     const key = keys[model.by];
     if(!key){ problem(COMPANY[model.by] + "のAPIキーがまだ入っていません。\n右上の ⚙️（設定）から入れてください。", true); return false; }
-    if(capReached()){ problem("今月の料金の上限（¥" + Number(prefs.capYen).toLocaleString() + "）に達しました。\n「設定」で上限を変えると、続けられます。", true); return false; }
     const canUse = (model.by === "claude" || model.by === "gemini") && !/gemma/i.test(model.id);
     const opt = { think:prefs.think && canUse, search:!!th.search && canUse };
     const turns = groupTurns(sendWindow(await loadThread(threadId), model.by), pid, live, g);
@@ -3752,7 +3804,6 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     if(!model){ await tell("⛵️ " + P.name + " のモデルが使えなくなりました。\n上の「呼ぶ」から、別のモデルを選んでね。"); return false; }
     const key = keys[model.by];
     if(!key){ await tell(COMPANY[model.by] + "のAPIキーがまだ入っていません。\n「設定」から入れてください。"); return false; }
-    if(capReached()){ await tell("今月の料金の上限（¥" + Number(prefs.capYen).toLocaleString() + "）に達しました。\n「設定」で上限を変えると、続けられます。"); return false; }
     const use = (await loadThread(threadId)).slice(-SEND_COUNT);
     const turns = groupTurns(use.concat([{ role:"me", text:o.req, plain:true }]), o.pid, null, g);
     const ctl = new AbortController();
