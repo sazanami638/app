@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#fdf3e3">
 <title>Cove</title>
 <style>
-/* Cove（新） 版 3.8 ── ファイルの中のメモから、呼び名を消した（動きは 3.7 と同じ）。版 3.7 ── 割引（キャッシュ）とお金まわりを直した。送る発言を20件ずつまとめて外すのを、Gemini・GPT・Grok にも広げた（どこも自動で割引してくれるので、頭をそろえる）。料金の計算で、Gemini・GPT・Grok の割引から読んだ分を、モデルごとの値段で数えるようにした。月の上限をやめて、会社ごとの「残高メモ」にした（サイトで見た残高を入れると、Coveで使った分を引いて残りの目安を出す）。モデルの一覧を、12月2日に各社の公式ページで確かめて直した（Claude Sonnet 4.5 は11月30日に終了したので一覧から外した。会話の記録には名前を残す。Gemini 4 Carbon・Argon は12月1日から $4／$20。Gemini 3.8 Flash・3.6 Flash は2027年1月1日に倍額になるので、その日から自動で新しい料金で数える）。版 3.6 ── 日記を書いてもらうときのお願いを、短くした（使う人の文面。長さや書き方は決めず、思ったこと・言えなかったことも書いていい）。ペルソナの日記と、Roomの「みんなの日記」の両方。版 3.5 ── モデルに Gemini 4 Carbon を足した（gemini-4-carbon、入力 $2／出力 $10。12月1日から $4／$20。有料枠のみ。11月23日に確かめた）。版 3.4 ── モデルに Gemini 4 Neon を足した（gemini-4-neon、入力 $3／出力 $15、有料枠のみ。11月18日に出た。公式の発表と料金ページの内容を、11月23日に確かめた）。版 3.3 ── 動きと見た目は 3.2 と同じ。このメモの見出しだけを直した（版 3.2 の説明が、3.1 の見出しになっていた）。版 3.2 ── 下の段を旧Coveの形に：💭（思考）🌐（ウェブ検索）🕒（今の日時）とモデルのチップを左詰めに。入力欄は ➕（添付）と ➤（送る）。🕒 は、タップでオン／オフ。オンのあいだ、送る文の終わりに（いま：…）を付ける。🎨 と 📋 は、会話の行の右はしに。版 3.1 ── 上の段を「⛵️ ペルソナ」と「👥 Room」の2つに。ペルソナを押すと、会話一覧（＋ 新しい会話）とペルソナ管理（プロンプト・記憶・日記）。「部屋」は「会話」とよぶ。版 3.0 ── 上の段を「⋯ メニュー」にまとめた。入力中は上を細い1行にする（モデルの段は残す）。「思考」の名前と囲いを旧Coveの形に。色を、少しくすんだやわらかい色に。版 2.9 ── 長い文章も書けるように、書く小窓を画面いっぱいにした（文字数つき）。新しいプロンプトは、空で作る。版 2.8 ── モデルの一覧を、11月20日に各社の公式ページで確かめて直した（名前・料金・終了の予定）。版 2.7 ── ホーム画面のアイコン（曇り空と海に COVE）と、ホーム画面の名前「Cove」。ログの取り込みで、旧Coveで保存した文章のファイル（◆ 私(日時) の形）も読める。ログの取り込みで、Claude公式の「データを書き出す」のファイル（zipのまま、または conversations.json）も読める。会話が多いときは、名前でさがして選ぶ。ログの取り込みで、会話を書き出したHTMLファイル（Human／Assistant の形）も読める。一覧のペルソナを、それぞれの色で。Roomのカラー。一覧の上が切れるのを直した。Room（一覧に別々に並ぶ。書庫と呼ぶ人は Room ごと）、「保存・コピー」、背景と同じ色の文字欄を少し濃く、表紙とヘッダー（旧Coveと同じ見た目）、料金の内訳、設定の並び、Room（旧「集まれる場所」。呼ぶ、次に返事する人、みんな、おまかせ、書庫、みんなの日記）、Claudeの割引（キャッシュ）、ログの取り込み、写真とファイルの添付、会話の画面、保存、ペルソナと部屋、プロンプトの切り替え、記憶（項目ごと、発言から記録、必要なときにAIが開く）、日記（ペルソナが書く。押したときだけ）、部屋のログを読んでもらう、あらすじの下書き、AIと話す（Claude・Gemini・GPT・Grok）、検索、思考、保存 */
+/* Cove（新） 版 3.10 ── 会話の行のボタン（⚓️🎨📋）を、元の大きさにもどした。版 3.9 ── 会話の中で、使っているプロンプトが見えるようにした。入力欄の上に 📝 のチップ（「いつもの」なら「いつもの」、ほかはそのプロンプトの名前。押すとプロンプトの画面が開く）。上の「会話：◯◯」のとなりと、会話一覧の行にも出す。会話の行の右に ⚓️ を足した（ペルソナでは「ペルソナ管理」、Roomでは「呼ぶ・書庫・日記」を、1回で開く）。版 3.8 ── ファイルの中のメモから、呼び名を消した（動きは 3.7 と同じ）。版 3.7 ── 割引（キャッシュ）とお金まわりを直した。送る発言を20件ずつまとめて外すのを、Gemini・GPT・Grok にも広げた（どこも自動で割引してくれるので、頭をそろえる）。料金の計算で、Gemini・GPT・Grok の割引から読んだ分を、モデルごとの値段で数えるようにした。月の上限をやめて、会社ごとの「残高メモ」にした（サイトで見た残高を入れると、Coveで使った分を引いて残りの目安を出す）。モデルの一覧を、12月2日に各社の公式ページで確かめて直した（Claude Sonnet 4.5 は11月30日に終了したので一覧から外した。会話の記録には名前を残す。Gemini 4 Carbon・Argon は12月1日から $4／$20。Gemini 3.8 Flash・3.6 Flash は2027年1月1日に倍額になるので、その日から自動で新しい料金で数える）。版 3.6 ── 日記を書いてもらうときのお願いを、短くした（使う人の文面。長さや書き方は決めず、思ったこと・言えなかったことも書いていい）。ペルソナの日記と、Roomの「みんなの日記」の両方。版 3.5 ── モデルに Gemini 4 Carbon を足した（gemini-4-carbon、入力 $2／出力 $10。12月1日から $4／$20。有料枠のみ。11月23日に確かめた）。版 3.4 ── モデルに Gemini 4 Neon を足した（gemini-4-neon、入力 $3／出力 $15、有料枠のみ。11月18日に出た。公式の発表と料金ページの内容を、11月23日に確かめた）。版 3.3 ── 動きと見た目は 3.2 と同じ。このメモの見出しだけを直した（版 3.2 の説明が、3.1 の見出しになっていた）。版 3.2 ── 下の段を旧Coveの形に：💭（思考）🌐（ウェブ検索）🕒（今の日時）とモデルのチップを左詰めに。入力欄は ➕（添付）と ➤（送る）。🕒 は、タップでオン／オフ。オンのあいだ、送る文の終わりに（いま：…）を付ける。🎨 と 📋 は、会話の行の右はしに。版 3.1 ── 上の段を「⛵️ ペルソナ」と「👥 Room」の2つに。ペルソナを押すと、会話一覧（＋ 新しい会話）とペルソナ管理（プロンプト・記憶・日記）。「部屋」は「会話」とよぶ。版 3.0 ── 上の段を「⋯ メニュー」にまとめた。入力中は上を細い1行にする（モデルの段は残す）。「思考」の名前と囲いを旧Coveの形に。色を、少しくすんだやわらかい色に。版 2.9 ── 長い文章も書けるように、書く小窓を画面いっぱいにした（文字数つき）。新しいプロンプトは、空で作る。版 2.8 ── モデルの一覧を、11月20日に各社の公式ページで確かめて直した（名前・料金・終了の予定）。版 2.7 ── ホーム画面のアイコン（曇り空と海に COVE）と、ホーム画面の名前「Cove」。ログの取り込みで、旧Coveで保存した文章のファイル（◆ 私(日時) の形）も読める。ログの取り込みで、Claude公式の「データを書き出す」のファイル（zipのまま、または conversations.json）も読める。会話が多いときは、名前でさがして選ぶ。ログの取り込みで、会話を書き出したHTMLファイル（Human／Assistant の形）も読める。一覧のペルソナを、それぞれの色で。Roomのカラー。一覧の上が切れるのを直した。Room（一覧に別々に並ぶ。書庫と呼ぶ人は Room ごと）、「保存・コピー」、背景と同じ色の文字欄を少し濃く、表紙とヘッダー（旧Coveと同じ見た目）、料金の内訳、設定の並び、Room（旧「集まれる場所」。呼ぶ、次に返事する人、みんな、おまかせ、書庫、みんなの日記）、Claudeの割引（キャッシュ）、ログの取り込み、写真とファイルの添付、会話の画面、保存、ペルソナと部屋、プロンプトの切り替え、記憶（項目ごと、発言から記録、必要なときにAIが開く）、日記（ペルソナが書く。押したときだけ）、部屋のログを読んでもらう、あらすじの下書き、AIと話す（Claude・Gemini・GPT・Grok）、検索、思考、保存 */
 :root{
   --sand:#f3f0eb; --text:#3e484e; --soft:#646c70; --line:#e0dcd0; --sea:#54767f;
   --skyA:#d6dfe1; --skyB:#efebe2;
@@ -103,6 +103,10 @@ footer{
 .tgl.on{ background:#e4ebec; border-color:#88a9b2; opacity:1; }
 .mchip{ flex:0 1 auto; min-width:0; height:40px; padding:0 14px; border:1px solid var(--line); border-radius:20px; background:#ffffff; color:var(--text); font:inherit; font-size:14px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; box-shadow:0 1px 4px rgba(55,65,70,.06); }
 .mchip:active{ background:#eef3f4; border-color:#88a9b2; }
+/* 📝 プロンプトのチップ。「いつもの」以外のときは、色を付ける */
+.pchip{ flex:0 0 auto; max-width:40%; padding:0 12px; }     /* 名前が見えるように、こちらは縮めない（モデルのほうを縮める） */
+.pchip.on{ background:#dce7ea; border-color:#a9bfc4; }
+.pchip[hidden]{ display:none; }
 #openPrompts{ flex:0 1 auto; min-width:0; }
 .pill.on{ background:#e4ebec; border-color:#a9bfc4; font-weight:700; }
 .pill{
@@ -369,6 +373,10 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
 .conv{ display:flex; align-items:center; gap:6px; min-height:36px; max-width:100%; padding:0 6px; border:none; background:none; color:var(--text); font:inherit; font-size:15px; text-align:left; }
 .conv[hidden]{ display:none; }
 .conv .pt{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+/* 会話の名前のとなりの、使っているプロンプト（いつものでも、いつも出す） */
+.conv .pp{ flex:0 0 auto; max-width:50%; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px; color:var(--soft); }
+.conv .pp.on{ color:var(--sea); font-weight:700; }
+#openRoomList{ min-width:0; }     /* 幅が足りないときは、会話の名前のほうを「…」で短くする（プロンプトの名前は残す） */
 /* ペルソナの画面：会話一覧 ／ ペルソナ管理 */
 .tabs{ display:flex; gap:8px; margin:2px 0 14px; }
 .tabs button{ flex:1; min-height:46px; border:1px solid var(--line); border-radius:14px; background:#f1eee5; color:var(--soft); font:inherit; font-size:16px; }
@@ -402,7 +410,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
 <div id="app">
   <header>
     <div class="hl">
-      <div class="ttl">🌊 Cove <small id="tide"></small><small id="ver">版 3.8</small></div>
+      <div class="ttl">🌊 Cove <small id="tide"></small><small id="ver">版 3.10</small></div>
       <span class="gap"></span>
       <button id="openCover" class="ic" type="button" aria-label="表紙へ" title="表紙へ">🏝️</button>
       <button id="openFinder" class="ic" type="button" aria-label="さがす" title="さがす">🔍</button>
@@ -415,8 +423,9 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       <button id="openMenu" type="button" hidden></button>
     </div>
     <div class="hl" id="roomRow">
-      <button id="openRoomList" class="conv" type="button"><span id="rName" class="pt">会話：</span><span class="pa">▾</span></button>
+      <button id="openRoomList" class="conv" type="button"><span id="rName" class="pt">会話：</span><span id="rPrompt" class="pp"></span><span class="pa">▾</span></button>
       <span class="gap"></span>
+      <button id="btnManage" class="ic sm" type="button" aria-label="管理" title="管理">⚓️</button>
       <button id="btnColor" class="ic sm" type="button" aria-label="カラー" title="カラー">🎨</button>
       <button id="btnOut" class="ic sm" type="button" aria-label="保存・コピー" title="保存・コピー">📋</button>
     </div>
@@ -435,6 +444,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     <button id="toggleSearch" class="tgl" type="button" title="ウェブ検索（タップでオン・オフ）" aria-label="ウェブ検索">🌐</button>
     <button id="insertNow" class="tgl" type="button" title="今の日時を、送る文の終わりに付ける（タップでオン・オフ）" aria-label="今の日時">🕒</button>
     <button id="openModels" class="mchip" type="button">モデル ▾</button>
+    <button id="openPromptChip" class="mchip pchip" type="button" title="この会話のプロンプト（タップで切り替え）">📝 いつもの</button>
   </div>
   <div id="attRow" hidden></div>
   <footer>
@@ -660,7 +670,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
 <script>
 (function(){
   "use strict";
-  const VERSION = "3.8";
+  const VERSION = "3.10";
   const app = document.getElementById("app");
   const list = document.getElementById("list");
   const box = document.getElementById("msg");
@@ -1736,9 +1746,25 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
   }
   // 「いつもの」以外のプロンプトを使っている部屋では、上の「プロンプト」ボタンに色を付ける
   const promptTop = document.getElementById("openPersona");
+  // 画面に出すプロンプトの名前：「いつもの」なら「いつもの」、ほかはそのプロンプトの名前
+  const promptLabel = (room, th) => {
+    if(!room || !Array.isArray(room.prompts) || !room.prompts.length) return "いつもの";
+    const p = promptFor(room, th);
+    return p.id === room.mainPrompt ? "いつもの" : (p.name || "（名前なし）");
+  };
+  const promptChip = document.getElementById("openPromptChip");
+  const rPrompt = document.getElementById("rPrompt");
+  let promptNow = "いつもの";
   async function showPromptBtn(){
     const room = await getRoom(current.roomId), th = await getOne("threads", current.threadId);
-    promptTop.className = "plain" + (room && th && promptFor(room, th).id !== room.mainPrompt ? " on" : "");
+    const other = !!(room && th && promptFor(room, th).id !== room.mainPrompt);
+    promptNow = promptLabel(room, th);
+    promptTop.className = "plain" + (other ? " on" : "");
+    promptChip.textContent = "📝 " + promptNow;
+    promptChip.classList.toggle("on", other);
+    promptChip.setAttribute("aria-label", "この会話のプロンプト：" + promptNow);
+    rPrompt.textContent = "・ " + promptNow;
+    rPrompt.classList.toggle("on", other);
   }
   async function openCurrent(){
     const room0 = await getRoom(current.roomId);
@@ -2877,7 +2903,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     mine.forEach(th => {
       const now = th.id === current.threadId;
       const line = el("div", "crow");
-      line.appendChild(choice(th.name, (now ? "いま開いている ・ " : "") + "さいごに話した日 " + when(th.updatedAt), now, () => now ? closePick() : goThread(th, room)));
+      line.appendChild(choice(th.name, (now ? "いま開いている ・ " : "") + "📝 " + promptLabel(room, th) + " ・ さいごに話した日 " + when(th.updatedAt), now, () => now ? closePick() : goThread(th, room)));
       const acts = el("div", "cacts"); acts.hidden = true;
       const more = btn("more", "⋯", () => { acts.hidden = !acts.hidden; });
       more.setAttribute("aria-label", "「" + th.name + "」の名前を変える・保存・削除");
@@ -3058,6 +3084,25 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     catch(e){ tell("プロンプトを開けませんでした。もう一度ためしてください。"); }
   });
   document.getElementById("closePersona").addEventListener("click", () => { personaPanel.hidden = true; });
+  // 入力欄の上の 📝 を押すと、プロンプトの画面
+  promptChip.addEventListener("click", () => { if(grp) return; document.getElementById("openPersona").click(); });
+
+  // 会話の行の ⚓️：ペルソナでは「ペルソナ管理」、Roomでは「呼ぶ・書庫・日記」を、すぐ開く
+  function openGroupManage(g){
+    const box2 = openPick("👥 " + g.name + " の管理", "");
+    manageRow(box2, "呼ぶ", "ペルソナを呼ぶ・外す", "openCall");
+    manageRow(box2, "書庫", (g.memories || []).length + "項目", "openMemory");
+    manageRow(box2, "日記", "呼んだ人に、日記を書いてもらう", "openDiary");
+  }
+  document.getElementById("btnManage").addEventListener("click", async () => {
+    if(!db) return;
+    box.blur();
+    try{
+      if(grp){ openGroupManage(await getRoom(current.roomId) || grp); return; }
+      const room = await getRoom(current.roomId);
+      if(room) await openPersonaSheet(room, "manage");
+    }catch(e){ tell("管理を開けませんでした。もう一度ためしてください。"); }
+  });
 
   // 記憶（いま開いているペルソナの分。項目ごと）
   const memoryPanel = document.getElementById("memory");
@@ -3440,7 +3485,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
   }
   function setGroupUI(){
     const g = !!grp;
-    promptTop.hidden = g; modelBtn.hidden = g;
+    promptTop.hidden = g; modelBtn.hidden = g; promptChip.hidden = g;     // Room では、みんな「いつもの」で話すので、📝 は出さない
     callBtn.hidden = !g; whoRow.hidden = !g;
     document.getElementById("openRoomList").hidden = g;     // Room では、会話を分けない（カラーと保存・コピーは、そのまま出す）
     memBtn.textContent = g ? "書庫" : "記憶";
@@ -4016,7 +4061,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     const gap = list.scrollHeight - list.scrollTop - list.clientHeight;
     if(on){
       setMenu(false);
-      miniBar.textContent = grp ? gName.textContent : pName.textContent + "　・　" + current.threadName;
+      miniBar.textContent = grp ? gName.textContent : pName.textContent + "　・　" + current.threadName + "　・　📝 " + promptNow;
       miniBar.hidden = false;
     }else miniBar.hidden = true;
     app.classList.toggle("typing", on);
