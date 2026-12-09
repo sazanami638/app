@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#fdf3e3">
 <title>Cove</title>
 <style>
-/* Cove（新） 版 3.11 ── 「ファイルに保存」と「全文コピー」に、思考も入れるようにした（思考がある返事だけ。〔💭 思考〕のあとに〔返事〕）。版 3.10 ── 会話の行のボタン（⚓️🎨📋）を、元の大きさにもどした。版 3.9 ── 会話の中で、使っているプロンプトが見えるようにした。入力欄の上に 📝 のチップ（「いつもの」なら「いつもの」、ほかはそのプロンプトの名前。押すとプロンプトの画面が開く）。上の「会話：◯◯」のとなりと、会話一覧の行にも出す。会話の行の右に ⚓️ を足した（ペルソナでは「ペルソナ管理」、Roomでは「呼ぶ・書庫・日記」を、1回で開く）。版 3.8 ── ファイルの中のメモから、呼び名を消した（動きは 3.7 と同じ）。版 3.7 ── 割引（キャッシュ）とお金まわりを直した。送る発言を20件ずつまとめて外すのを、Gemini・GPT・Grok にも広げた（どこも自動で割引してくれるので、頭をそろえる）。料金の計算で、Gemini・GPT・Grok の割引から読んだ分を、モデルごとの値段で数えるようにした。月の上限をやめて、会社ごとの「残高メモ」にした（サイトで見た残高を入れると、Coveで使った分を引いて残りの目安を出す）。モデルの一覧を、12月2日に各社の公式ページで確かめて直した（Claude Sonnet 4.5 は11月30日に終了したので一覧から外した。会話の記録には名前を残す。Gemini 4 Carbon・Argon は12月1日から $4／$20。Gemini 3.8 Flash・3.6 Flash は2027年1月1日に倍額になるので、その日から自動で新しい料金で数える）。版 3.6 ── 日記を書いてもらうときのお願いを、短くした（使う人の文面。長さや書き方は決めず、思ったこと・言えなかったことも書いていい）。ペルソナの日記と、Roomの「みんなの日記」の両方。版 3.5 ── モデルに Gemini 4 Carbon を足した（gemini-4-carbon、入力 $2／出力 $10。12月1日から $4／$20。有料枠のみ。11月23日に確かめた）。版 3.4 ── モデルに Gemini 4 Neon を足した（gemini-4-neon、入力 $3／出力 $15、有料枠のみ。11月18日に出た。公式の発表と料金ページの内容を、11月23日に確かめた）。版 3.3 ── 動きと見た目は 3.2 と同じ。このメモの見出しだけを直した（版 3.2 の説明が、3.1 の見出しになっていた）。版 3.2 ── 下の段を旧Coveの形に：💭（思考）🌐（ウェブ検索）🕒（今の日時）とモデルのチップを左詰めに。入力欄は ➕（添付）と ➤（送る）。🕒 は、タップでオン／オフ。オンのあいだ、送る文の終わりに（いま：…）を付ける。🎨 と 📋 は、会話の行の右はしに。版 3.1 ── 上の段を「⛵️ ペルソナ」と「👥 Room」の2つに。ペルソナを押すと、会話一覧（＋ 新しい会話）とペルソナ管理（プロンプト・記憶・日記）。「部屋」は「会話」とよぶ。版 3.0 ── 上の段を「⋯ メニュー」にまとめた。入力中は上を細い1行にする（モデルの段は残す）。「思考」の名前と囲いを旧Coveの形に。色を、少しくすんだやわらかい色に。版 2.9 ── 長い文章も書けるように、書く小窓を画面いっぱいにした（文字数つき）。新しいプロンプトは、空で作る。版 2.8 ── モデルの一覧を、11月20日に各社の公式ページで確かめて直した（名前・料金・終了の予定）。版 2.7 ── ホーム画面のアイコン（曇り空と海に COVE）と、ホーム画面の名前「Cove」。ログの取り込みで、旧Coveで保存した文章のファイル（◆ 私(日時) の形）も読める。ログの取り込みで、Claude公式の「データを書き出す」のファイル（zipのまま、または conversations.json）も読める。会話が多いときは、名前でさがして選ぶ。ログの取り込みで、会話を書き出したHTMLファイル（Human／Assistant の形）も読める。一覧のペルソナを、それぞれの色で。Roomのカラー。一覧の上が切れるのを直した。Room（一覧に別々に並ぶ。書庫と呼ぶ人は Room ごと）、「保存・コピー」、背景と同じ色の文字欄を少し濃く、表紙とヘッダー（旧Coveと同じ見た目）、料金の内訳、設定の並び、Room（旧「集まれる場所」。呼ぶ、次に返事する人、みんな、おまかせ、書庫、みんなの日記）、Claudeの割引（キャッシュ）、ログの取り込み、写真とファイルの添付、会話の画面、保存、ペルソナと部屋、プロンプトの切り替え、記憶（項目ごと、発言から記録、必要なときにAIが開く）、日記（ペルソナが書く。押したときだけ）、部屋のログを読んでもらう、あらすじの下書き、AIと話す（Claude・Gemini・GPT・Grok）、検索、思考、保存 */
+/* Cove（新） 版 3.13 ── 思考の強さを、会話ごとに選べるようにした。モデルのチップのとなりに「思考：おまかせ」のチップ（押すと、おまかせ・低・中・高・最大から選ぶ）。Claude のときだけ出す。Room では出さない。おまかせのときは何も付けずに送る（モデルの初期値）。選べないモデルでは、おまかせでやり直す。版 3.12 ── 思考の上限を外した。Claude Opus 4.6・Sonnet 4.6 は、上限2000の思考（budget_tokens）をやめて adaptive で送る。adaptive の思考に使える余白を 2000 から 12000 に広げた（5系も同じ）。4.5 の世代は adaptive が使えないので、今までどおり上限2000。版 3.11 ── 「ファイルに保存」と「全文コピー」に、思考も入れるようにした（思考がある返事だけ。〔💭 思考〕のあとに〔返事〕）。版 3.10 ── 会話の行のボタン（⚓️🎨📋）を、元の大きさにもどした。版 3.9 ── 会話の中で、使っているプロンプトが見えるようにした。入力欄の上に 📝 のチップ（「いつもの」なら「いつもの」、ほかはそのプロンプトの名前。押すとプロンプトの画面が開く）。上の「会話：◯◯」のとなりと、会話一覧の行にも出す。会話の行の右に ⚓️ を足した（ペルソナでは「ペルソナ管理」、Roomでは「呼ぶ・書庫・日記」を、1回で開く）。版 3.8 ── ファイルの中のメモから、呼び名を消した（動きは 3.7 と同じ）。版 3.7 ── 割引（キャッシュ）とお金まわりを直した。送る発言を20件ずつまとめて外すのを、Gemini・GPT・Grok にも広げた（どこも自動で割引してくれるので、頭をそろえる）。料金の計算で、Gemini・GPT・Grok の割引から読んだ分を、モデルごとの値段で数えるようにした。月の上限をやめて、会社ごとの「残高メモ」にした（サイトで見た残高を入れると、Coveで使った分を引いて残りの目安を出す）。モデルの一覧を、12月2日に各社の公式ページで確かめて直した（Claude Sonnet 4.5 は11月30日に終了したので一覧から外した。会話の記録には名前を残す。Gemini 4 Carbon・Argon は12月1日から $4／$20。Gemini 3.8 Flash・3.6 Flash は2027年1月1日に倍額になるので、その日から自動で新しい料金で数える）。版 3.6 ── 日記を書いてもらうときのお願いを、短くした（使う人の文面。長さや書き方は決めず、思ったこと・言えなかったことも書いていい）。ペルソナの日記と、Roomの「みんなの日記」の両方。版 3.5 ── モデルに Gemini 4 Carbon を足した（gemini-4-carbon、入力 $2／出力 $10。12月1日から $4／$20。有料枠のみ。11月23日に確かめた）。版 3.4 ── モデルに Gemini 4 Neon を足した（gemini-4-neon、入力 $3／出力 $15、有料枠のみ。11月18日に出た。公式の発表と料金ページの内容を、11月23日に確かめた）。版 3.3 ── 動きと見た目は 3.2 と同じ。このメモの見出しだけを直した（版 3.2 の説明が、3.1 の見出しになっていた）。版 3.2 ── 下の段を旧Coveの形に：💭（思考）🌐（ウェブ検索）🕒（今の日時）とモデルのチップを左詰めに。入力欄は ➕（添付）と ➤（送る）。🕒 は、タップでオン／オフ。オンのあいだ、送る文の終わりに（いま：…）を付ける。🎨 と 📋 は、会話の行の右はしに。版 3.1 ── 上の段を「⛵️ ペルソナ」と「👥 Room」の2つに。ペルソナを押すと、会話一覧（＋ 新しい会話）とペルソナ管理（プロンプト・記憶・日記）。「部屋」は「会話」とよぶ。版 3.0 ── 上の段を「⋯ メニュー」にまとめた。入力中は上を細い1行にする（モデルの段は残す）。「思考」の名前と囲いを旧Coveの形に。色を、少しくすんだやわらかい色に。版 2.9 ── 長い文章も書けるように、書く小窓を画面いっぱいにした（文字数つき）。新しいプロンプトは、空で作る。版 2.8 ── モデルの一覧を、11月20日に各社の公式ページで確かめて直した（名前・料金・終了の予定）。版 2.7 ── ホーム画面のアイコン（曇り空と海に COVE）と、ホーム画面の名前「Cove」。ログの取り込みで、旧Coveで保存した文章のファイル（◆ 私(日時) の形）も読める。ログの取り込みで、Claude公式の「データを書き出す」のファイル（zipのまま、または conversations.json）も読める。会話が多いときは、名前でさがして選ぶ。ログの取り込みで、会話を書き出したHTMLファイル（Human／Assistant の形）も読める。一覧のペルソナを、それぞれの色で。Roomのカラー。一覧の上が切れるのを直した。Room（一覧に別々に並ぶ。書庫と呼ぶ人は Room ごと）、「保存・コピー」、背景と同じ色の文字欄を少し濃く、表紙とヘッダー（旧Coveと同じ見た目）、料金の内訳、設定の並び、Room（旧「集まれる場所」。呼ぶ、次に返事する人、みんな、おまかせ、書庫、みんなの日記）、Claudeの割引（キャッシュ）、ログの取り込み、写真とファイルの添付、会話の画面、保存、ペルソナと部屋、プロンプトの切り替え、記憶（項目ごと、発言から記録、必要なときにAIが開く）、日記（ペルソナが書く。押したときだけ）、部屋のログを読んでもらう、あらすじの下書き、AIと話す（Claude・Gemini・GPT・Grok）、検索、思考、保存 */
 :root{
   --sand:#f3f0eb; --text:#3e484e; --soft:#646c70; --line:#e0dcd0; --sea:#54767f;
   --skyA:#d6dfe1; --skyB:#efebe2;
@@ -107,6 +107,10 @@ footer{
 .pchip{ flex:0 0 auto; max-width:40%; padding:0 12px; }     /* 名前が見えるように、こちらは縮めない（モデルのほうを縮める） */
 .pchip.on{ background:#dce7ea; border-color:#a9bfc4; }
 .pchip[hidden]{ display:none; }
+/* 版 3.13：思考の強さのチップ。「おまかせ」以外のときは、色を付ける */
+.echip{ flex:0 0 auto; padding:0 12px; }
+.echip.on{ background:#dce7ea; border-color:#a9bfc4; }
+.echip[hidden]{ display:none; }
 #openPrompts{ flex:0 1 auto; min-width:0; }
 .pill.on{ background:#e4ebec; border-color:#a9bfc4; font-weight:700; }
 .pill{
@@ -410,7 +414,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
 <div id="app">
   <header>
     <div class="hl">
-      <div class="ttl">🌊 Cove <small id="tide"></small><small id="ver">版 3.11</small></div>
+      <div class="ttl">🌊 Cove <small id="tide"></small><small id="ver">版 3.13</small></div>
       <span class="gap"></span>
       <button id="openCover" class="ic" type="button" aria-label="表紙へ" title="表紙へ">🏝️</button>
       <button id="openFinder" class="ic" type="button" aria-label="さがす" title="さがす">🔍</button>
@@ -444,6 +448,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     <button id="toggleSearch" class="tgl" type="button" title="ウェブ検索（タップでオン・オフ）" aria-label="ウェブ検索">🌐</button>
     <button id="insertNow" class="tgl" type="button" title="今の日時を、送る文の終わりに付ける（タップでオン・オフ）" aria-label="今の日時">🕒</button>
     <button id="openModels" class="mchip" type="button">モデル ▾</button>
+    <button id="openEffort" class="mchip echip" type="button" title="この会話の思考の強さ（タップで選ぶ）" hidden>思考：おまかせ</button>
     <button id="openPromptChip" class="mchip pchip" type="button" title="この会話のプロンプト（タップで切り替え）">📝 いつもの</button>
   </div>
   <div id="attRow" hidden></div>
@@ -501,6 +506,19 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
         <div id="modelList" class="mlist"></div>
       </div>
       <div class="cf"><button id="closeModels" class="close2" type="button">閉じる</button></div>
+    </div>
+  </section>
+  <section id="effortSheet" class="sheet" hidden aria-label="この会話の思考">
+    <div class="card2">
+      <div class="ch">
+        <h2>この会話の思考</h2>
+        <button id="closeEffortX" class="x" type="button" aria-label="閉じる">✕</button>
+      </div>
+      <div class="cb">
+        <p class="hint">返事の前に、どれくらいじっくり考えるか。強いほど、思考も返事も丁寧になりやすいぶん、時間と料金が少し多くかかります。会話ごとに覚えます。Claude のときだけ使えます。</p>
+        <div id="effortList" class="mlist"></div>
+      </div>
+      <div class="cf"><button id="closeEffort" class="close2" type="button">閉じる</button></div>
     </div>
   </section>
   <section id="settings" class="panel" hidden aria-label="設定">
@@ -670,7 +688,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
 <script>
 (function(){
   "use strict";
-  const VERSION = "3.11";
+  const VERSION = "3.13";
   const app = document.getElementById("app");
   const list = document.getElementById("list");
   const box = document.getElementById("msg");
@@ -871,6 +889,8 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
   const SEARCH_MAX = 3;                                  // 1回の返事で調べる最大回数（Coveと同じ）
   const SEARCH_COST = { claude:0.01, gemini:0.014 };     // 1検索あたりのおおよその料金（ドル。Coveと同じ）
   const legacyClaude = id => /^claude-(haiku-4-5|sonnet-4-5|sonnet-4-6|opus-4-5|opus-4-6)/.test(id);
+  const budgetOnly = id => /^claude-(haiku-4-5|sonnet-4-5|opus-4-5)/.test(id);     // 版 3.12：思考に上限（budget_tokens）を付けないといけないのは 4.5 の世代だけ。4.6 は adaptive で送る
+  const THINK_ROOM = 12000;     // 版 3.12：adaptive の思考に使える余白（返事の 4096 とは別）
   const alwaysThink = id => /^claude-(fable|mythos)-/.test(id);
   const BETWEEN = new Set(["claude-sonnet-5-5"]);        // 思考オフに "disabled" が使えず "between_tools" が要るモデル
   const pickSources = (cited, found) => [...(cited.size ? cited : found).entries()].slice(0, 8).map(e => ({ url:e[0], title:String(e[1]).slice(0, 80) }));
@@ -901,9 +921,11 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
   async function askClaude(model, key, persona, turns, signal, opt){
     const body = { model:model.id, max_tokens:4096, messages:turns.map(t => ({ role:t.role, content:claudeContent(t) })) };
     let sys = persona || "";
+    if(opt.effort) body.output_config = { effort:opt.effort };     // 版 3.13：この会話で選んだ思考の強さ（おまかせなら付けない）
     if(opt.think){
-      body.thinking = legacyClaude(model.id) ? { type:"enabled", budget_tokens:2000 } : { type:"adaptive", display:"summarized" };
-      body.max_tokens = 4096 + 2000;
+      const manual = budgetOnly(model.id);
+      body.thinking = manual ? { type:"enabled", budget_tokens:2000 } : { type:"adaptive", display:"summarized" };
+      body.max_tokens = 4096 + (manual ? 2000 : THINK_ROOM);
       sys += (sys ? "\n\n" : "") + "(内部の思考プロセスもすべて日本語で行うこと)";
     }else if(alwaysThink(model.id)){
       body.max_tokens = 4096 + 4000;     // 思考を切れないモデル。思考の分の余裕を持たせる
@@ -942,6 +964,10 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       const d = (e && e.detail) || "";
       if(/^400/.test(d) && body.thinking && body.thinking.type === "disabled" && /between_tools/.test(d)){
         BETWEEN.add(model.id); body.thinking = { type:"between_tools" };
+        data = await go();
+      }else if(/^400/.test(d) && body.output_config && /effort|output_config/i.test(d)){     // 版 3.13：思考の強さを受け付けないモデルなら、おまかせでやり直す
+        delete body.output_config;
+        toast("このモデルは思考の強さを選べないので、おまかせで返事します");
         data = await go();
       }else if(/^400/.test(d) && cache && /cache_control|ttl/i.test(d)){     // 割引の目印を受け付けないときは、割引なしでやり直す
         cache = false; setSystem(); mark();
@@ -1775,7 +1801,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     showWhere();
     clearProblem();
     await showWho();
-    await showModel(); await showPromptBtn(); await showSearchBtn(); showThinkBtn(); showNowBtn(); await applyColors(); showDiaryBtn(false);
+    await showModel(); await showEffortBtn(); await showPromptBtn(); await showSearchBtn(); showThinkBtn(); showNowBtn(); await applyColors(); showDiaryBtn(false);
     list.textContent = ""; hint = null; drawn.clear();
     const msgs = await loadMessages();
     count = msgs.length;
@@ -1817,7 +1843,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     const canUse = (model.by === "claude" || model.by === "gemini") && !/gemma/i.test(model.id);
     const wantSearch = !!(th && th.search);
     if(wantSearch && !canUse) toast("このモデルはウェブ検索に未対応です。今回は検索なしで返事します");
-    const opt = { think:prefs.think && canUse, search:wantSearch && canUse };
+    const opt = { think:prefs.think && canUse, search:wantSearch && canUse, effort:(model.by === "claude" && th && th.effort) || "" };
     const turns = buildTurns(sendWindow(await loadMessages(), model.by));
     if(!turns.length || turns[turns.length - 1].role !== "user") return;
     let shown = { n:0, ids:[] };
@@ -1908,6 +1934,61 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       else toast("ウェブ検索をオフにしました");
     }catch(e){ tell("切り替えられませんでした。もう一度ためしてください。"); }
   });
+
+  /* ───────── 版 3.13：思考の強さ（会話ごと。新しい会話は「おまかせ」。Claude のときだけ出す。Room では出さない） ───────── */
+  const EFFORTS = [
+    { id:"",       name:"おまかせ", note:"モデルの初期値にまかせる（Opus 4.6 なら高、Opus 5.5 なら中）" },
+    { id:"low",    name:"低",       note:"あまり考えずに、さっと返す。速くて安い" },
+    { id:"medium", name:"中",       note:"ほどほどに考える" },
+    { id:"high",   name:"高",       note:"しっかり考える（公式アプリの「高」）" },
+    { id:"max",    name:"最大",     note:"いちばんじっくり考える。時間と料金が少し多くかかる" },
+  ];
+  const effortName = id => (EFFORTS.find(e => e.id === (id || "")) || EFFORTS[0]).name;
+  const effortBtn = document.getElementById("openEffort");
+  const effortPanel = document.getElementById("effortSheet");
+  const effortList = document.getElementById("effortList");
+  async function showEffortBtn(){
+    const th = await getOne("threads", current.threadId);
+    const mo = modelOf(await currentModelId());
+    const v = (th && th.effort) || "";
+    effortBtn.hidden = !!grp || !(mo && mo.by === "claude");
+    effortBtn.textContent = "思考：" + effortName(v);
+    effortBtn.classList.toggle("on", !!v);
+    effortBtn.setAttribute("aria-label", "この会話の思考：" + effortName(v));
+  }
+  async function drawEffort(){
+    const th = await getOne("threads", current.threadId);
+    const now = (th && th.effort) || "";
+    effortList.textContent = "";
+    EFFORTS.forEach(e => {
+      const b = el("button", "model" + (e.id === now ? " now" : ""));
+      b.type = "button";
+      const left = el("span", "mname", e.name);
+      left.appendChild(el("small", "", (e.id === now ? "いま選んでいる ・ " : "") + e.note));
+      b.appendChild(left);
+      b.addEventListener("click", async () => {
+        try{
+          const t = await getOne("threads", current.threadId);
+          if(e.id) t.effort = e.id; else delete t.effort;
+          await putOne("threads", t);
+          await showEffortBtn();
+          effortPanel.hidden = true;
+          toast("この会話の思考を「" + e.name + "」にしました");
+        }catch(err){ tell("切り替えられませんでした。もう一度ためしてください。"); }
+      });
+      effortList.appendChild(b);
+    });
+  }
+  effortBtn.addEventListener("click", async () => {
+    if(!db) return;
+    box.blur();
+    try{ await drawEffort(); effortPanel.hidden = false; }
+    catch(e){ tell("開けませんでした。もう一度ためしてください。"); }
+  });
+  const closeEffort = () => { effortPanel.hidden = true; };
+  document.getElementById("closeEffort").addEventListener("click", closeEffort);
+  document.getElementById("closeEffortX").addEventListener("click", closeEffort);
+  effortPanel.addEventListener("click", e => { if(e.target === effortPanel) closeEffort(); });
 
   /* ───────── 思考の表示のオン・オフ（入力欄の上） ───────── */
   const thinkTop = document.getElementById("toggleThink");
@@ -2154,7 +2235,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
             const th = await getOne("threads", current.threadId);
             th.model = m.id; await putOne("threads", th);
             prefs.lastModel = m.id; await savePrefs();
-            await showModel(); clearProblem();
+            await showModel(); await showEffortBtn(); clearProblem();
             modelsPanel.hidden = true;
             toast(m.name + " にしました");
           }catch(e){ tell("モデルを変えられませんでした。もう一度ためしてください。"); }
