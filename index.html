@@ -208,6 +208,11 @@ button:focus-visible{ outline:3px solid #a9bfc4; outline-offset:2px; }
 .hrow:first-child{ border-top:none; }
 .hrow .mname{ font-size:16px; }
 .hrow .mname small{ display:block; font-size:12px; color:var(--soft); }
+/* 版 3.14：残高メモ。残りの金額を、「入れなおす」ボタンのとなりに大きく出す */
+.hrow .balamt{ flex-shrink:0; text-align:right; line-height:1.15; }
+.hrow .balamt small{ display:block; font-size:12px; color:var(--soft); }
+.hrow .balamt b{ display:block; font-size:28px; font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:.01em; }
+.hrow .balamt.out b{ color:#b4533c; }
 .tog{ flex-shrink:0; min-height:44px; min-width:96px; border:1px solid var(--line); border-radius:14px; font:inherit; font-size:15px; }
 .tog.on{ background:#e4ebec; color:var(--text); }
 .tog.off{ background:#ffffff; color:var(--soft); }
@@ -414,7 +419,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
 <div id="app">
   <header>
     <div class="hl">
-      <div class="ttl">🌊 Cove <small id="tide"></small><small id="ver">版 3.13</small></div>
+      <div class="ttl">🌊 Cove <small id="tide"></small><small id="ver">版 3.15</small></div>
       <span class="gap"></span>
       <button id="openCover" class="ic" type="button" aria-label="表紙へ" title="表紙へ">🏝️</button>
       <button id="openFinder" class="ic" type="button" aria-label="さがす" title="さがす">🔍</button>
@@ -688,7 +693,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
 <script>
 (function(){
   "use strict";
-  const VERSION = "3.13";
+  const VERSION = "3.15";
   const app = document.getElementById("app");
   const list = document.getElementById("list");
   const box = document.getElementById("msg");
@@ -794,6 +799,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     { id:"gemini-4-carbon",        by:"gemini", name:"Gemini 4 Carbon",       pin:4,    pout:20,   cr:0.05, note:"Gemini最上位・よく考える・12月1日から倍額になった・有料枠のみ" },
     { id:"gemini-4-argon",         by:"gemini", name:"Gemini 4 Argon",        pin:4,    pout:20,   cr:0.05, note:"Carbonと同じ料金・12月1日から倍額になった・有料枠のみ" },
     { id:"gemini-4-neon",          by:"gemini", name:"Gemini 4 Neon",         pin:3,    pout:15,   cr:0.05, note:"Hydrogenの上・11月18日に出た・有料枠のみ" },
+    { id:"gemini-helium",            by:"gemini", name:"Gemini Helium",         pin:1.5,  pout:7.5,  cr:0.05, note:"Hydrogenの後継・12月18日に出た・同じ料金・無料枠もある" },
     { id:"gemini-4-hydrogen",      by:"gemini", name:"Gemini 4 Hydrogen",     pin:1.5,  pout:7.5,  cr:0.05, note:"速い・11月12日に出た新しいモデル" },
     { id:"gemini-3.8-flash",       by:"gemini", name:"Gemini 3.8 Flash",      pin:0.75, pout:3.75, cr:0.1,  note:"Flash最新・2027年1月1日に倍額（$1.50／$7.50）",
       next:{ from:"2027-01-01", pin:1.5, pout:7.5, note:"Flash最新・2027年1月1日から倍額になった" } },
@@ -2352,6 +2358,8 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
   }));
   // 残高メモ（版 3.7）。各社のAPIでは残高を聞けないので、サイトで見た数字を入れてもらい、そこからCoveで使った分を引く
   const money = (v, unit) => unit === "jpy" ? "¥" + Math.round(v).toLocaleString() : "$" + v.toFixed(2);
+  // 版 3.14：Gemini は、いつも円で入れて、円で出す（サイトの残高が円なので）。ほかの会社は、入れたときの単位のまま
+  const balUnit = (k, b) => k === "gemini" ? "jpy" : b.unit;
   function paintBalance(){
     balLine.textContent = "";
     ["claude", "gemini", "openai", "xai"].forEach(k => {
@@ -2359,30 +2367,36 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       const r = el("div", "hrow");
       const left = el("div", "mname", COMPANY[k]);
       left.style.flex = "1";
+      let amt = null;
       if(b){
-        const used = b.unit === "jpy" ? (b.used || 0) * RATE : (b.used || 0);
+        const unit = balUnit(k, b);
+        const used = unit === "jpy" ? (b.used || 0) * RATE : (b.used || 0);
         const rest = b.amt - used;
-        left.appendChild(el("small", "", rest > 0 ? "残り ≈" + money(rest, b.unit) : "使いきったかもしれません（入れなおしてください）"));
-        left.appendChild(el("small", "", when(b.at) + " に " + money(b.amt, b.unit) + " と入れてから、Coveで ≈" + money(used, b.unit) + " 使った"));
+        amt = el("div", "balamt" + (rest > 0 ? "" : " out"));
+        amt.appendChild(el("small", "", "残り"));
+        amt.appendChild(el("b", "", rest > 0 ? "≈" + money(rest, unit) : money(0, unit)));
+        if(!(rest > 0)) left.appendChild(el("small", "", "使いきったかもしれません（入れなおしてください）"));
+        left.appendChild(el("small", "", when(b.at) + " に " + money(b.amt, unit) + " と入れてから、Coveで ≈" + money(used, unit) + " 使った"));
       }else left.appendChild(el("small", "", "まだ入れていません"));
       const bt = el("button", "tog off", b ? "入れなおす" : "入れる");
       bt.type = "button";
       bt.addEventListener("click", () => setBalance(k));
-      r.appendChild(left); r.appendChild(bt);
+      r.appendChild(left); if(amt) r.appendChild(amt); r.appendChild(bt);
       balLine.appendChild(r);
     });
   }
   async function setBalance(k){
     const b = balance[k];
-    const v = await dialog({ text:COMPANY[k] + " の今の残高を入れてください。\nドルなら 12.50、円なら ¥2000 のように頭に ¥ を付けます。\nメモを消すときは「消す」と入れてください。",
-      input:true, yes:"入れる", value:b ? (b.unit === "jpy" ? "¥" : "") : "" });
+    const jpyOnly = k === "gemini";
+    const v = await dialog({ text:COMPANY[k] + " の今の残高を入れてください。\n" + (jpyOnly ? "Gemini は円です。726 や ¥726 のように入れてください。" : "ドルなら 12.50、円なら ¥2000 のように頭に ¥ を付けます。") + "\nメモを消すときは「消す」と入れてください。",
+      input:true, yes:"入れる", value:b ? (balUnit(k, b) === "jpy" ? "¥" : "") : "" });
     if(v === null) return;
     const t = String(v).normalize("NFKC").trim();
     if(t === "消す") delete balance[k];
     else{
       const n = Number(t.replace(/[¥円$,\s]/g, ""));
       if(!t.replace(/[¥円$,\s]/g, "") || !isFinite(n) || n < 0){ tell("数字が読めませんでした。12.50 や ¥2000 のように入れてください。"); return; }
-      balance[k] = { amt:n, unit:/[¥円]/.test(t) ? "jpy" : "usd", at:Date.now(), used:0 };
+      balance[k] = { amt:n, unit:(jpyOnly || /[¥円]/.test(t)) ? "jpy" : "usd", at:Date.now(), used:0 };
     }
     try{ await putOne("meta", { key:"balance", by:balance }); toast(balance[k] ? COMPANY[k] + " の残高を入れました" : COMPANY[k] + " のメモを消しました"); }
     catch(e){ tell("保存できませんでした。もう一度ためしてください。"); }
