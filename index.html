@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#fdf3e3">
 <title>Cove</title>
 <style>
-/* Cove（新） 版 3.17 ── 新しいモデルを足した（Claude Opus 5.6・Sonnet 5.6、GPT-6.3 Astra）。Gemini 4 Argon は12月15日に終わったので一覧から外した（会話の記録には名前が残る）。Meta の Muse（Wonder・Spark 1.3・Ember 1.1）を使えるようにした（設定に Muse のキーの欄。送り先は api.meta.ai の chat/completions。考える分の余裕として、返事の上限に +4000）。Claude Opus 5.5・5.6・Sonnet 5.6 は思考を切れないので、Fable と同じ送り方にした（思考オフの指定を断られたら、指定なしで1回やり直す）。版 3.14〜3.16 の中身は、ここには書かれていない（3.14 は残高メモの見た目と、Gemini を円で数える形。3.15〜3.16 で Gemini Helium が入った）。版 3.13 ── 思考の強さを、会話ごとに選べるようにした。モデルのチップのとなりに「思考：おまかせ」のチップ（押すと、おまかせ・低・中・高・最大から選ぶ）。Claude のときだけ出す。Room では出さない。おまかせのときは何も付けずに送る（モデルの初期値）。選べないモデルでは、おまかせでやり直す。版 3.12 ── 思考の上限を外した。Claude Opus 4.6・Sonnet 4.6 は、上限2000の思考（budget_tokens）をやめて adaptive で送る。adaptive の思考に使える余白を 2000 から 12000 に広げた（5系も同じ）。4.5 の世代は adaptive が使えないので、今までどおり上限2000。版 3.11 ── 「ファイルに保存」と「全文コピー」に、思考も入れるようにした（思考がある返事だけ。〔💭 思考〕のあとに〔返事〕）。版 3.10 ── 会話の行のボタン（⚓️🎨📋）を、元の大きさにもどした。版 3.9 ── 会話の中で、使っているプロンプトが見えるようにした。入力欄の上に 📝 のチップ（「いつもの」なら「いつもの」、ほかはそのプロンプトの名前。押すとプロンプトの画面が開く）。上の「会話：◯◯」のとなりと、会話一覧の行にも出す。会話の行の右に ⚓️ を足した（ペルソナでは「ペルソナ管理」、Roomでは「呼ぶ・書庫・日記」を、1回で開く）。版 3.8 ── ファイルの中のメモから、呼び名を消した（動きは 3.7 と同じ）。版 3.7 ── 割引（キャッシュ）とお金まわりを直した。送る発言を20件ずつまとめて外すのを、Gemini・GPT・Grok にも広げた（どこも自動で割引してくれるので、頭をそろえる）。料金の計算で、Gemini・GPT・Grok の割引から読んだ分を、モデルごとの値段で数えるようにした。月の上限をやめて、会社ごとの「残高メモ」にした（サイトで見た残高を入れると、Coveで使った分を引いて残りの目安を出す）。モデルの一覧を、12月2日に各社の公式ページで確かめて直した（Claude Sonnet 4.5 は11月30日に終了したので一覧から外した。会話の記録には名前を残す。Gemini 4 Carbon・Argon は12月1日から $4／$20。Gemini 3.8 Flash・3.6 Flash は2027年1月1日に倍額になるので、その日から自動で新しい料金で数える）。版 3.6 ── 日記を書いてもらうときのお願いを、短くした（使う人の文面。長さや書き方は決めず、思ったこと・言えなかったことも書いていい）。ペルソナの日記と、Roomの「みんなの日記」の両方。版 3.5 ── モデルに Gemini 4 Carbon を足した（gemini-4-carbon、入力 $2／出力 $10。12月1日から $4／$20。有料枠のみ。11月23日に確かめた）。版 3.4 ── モデルに Gemini 4 Neon を足した（gemini-4-neon、入力 $3／出力 $15、有料枠のみ。11月18日に出た。公式の発表と料金ページの内容を、11月23日に確かめた）。版 3.3 ── 動きと見た目は 3.2 と同じ。このメモの見出しだけを直した（版 3.2 の説明が、3.1 の見出しになっていた）。版 3.2 ── 下の段を旧Coveの形に：💭（思考）🌐（ウェブ検索）🕒（今の日時）とモデルのチップを左詰めに。入力欄は ➕（添付）と ➤（送る）。🕒 は、タップでオン／オフ。オンのあいだ、送る文の終わりに（いま：…）を付ける。🎨 と 📋 は、会話の行の右はしに。版 3.1 ── 上の段を「⛵️ ペルソナ」と「👥 Room」の2つに。ペルソナを押すと、会話一覧（＋ 新しい会話）とペルソナ管理（プロンプト・記憶・日記）。「部屋」は「会話」とよぶ。版 3.0 ── 上の段を「⋯ メニュー」にまとめた。入力中は上を細い1行にする（モデルの段は残す）。「思考」の名前と囲いを旧Coveの形に。色を、少しくすんだやわらかい色に。版 2.9 ── 長い文章も書けるように、書く小窓を画面いっぱいにした（文字数つき）。新しいプロンプトは、空で作る。版 2.8 ── モデルの一覧を、11月20日に各社の公式ページで確かめて直した（名前・料金・終了の予定）。版 2.7 ── ホーム画面のアイコン（曇り空と海に COVE）と、ホーム画面の名前「Cove」。ログの取り込みで、旧Coveで保存した文章のファイル（◆ 私(日時) の形）も読める。ログの取り込みで、Claude公式の「データを書き出す」のファイル（zipのまま、または conversations.json）も読める。会話が多いときは、名前でさがして選ぶ。ログの取り込みで、会話を書き出したHTMLファイル（Human／Assistant の形）も読める。一覧のペルソナを、それぞれの色で。Roomのカラー。一覧の上が切れるのを直した。Room（一覧に別々に並ぶ。書庫と呼ぶ人は Room ごと）、「保存・コピー」、背景と同じ色の文字欄を少し濃く、表紙とヘッダー（旧Coveと同じ見た目）、料金の内訳、設定の並び、Room（旧「集まれる場所」。呼ぶ、次に返事する人、みんな、おまかせ、書庫、みんなの日記）、Claudeの割引（キャッシュ）、ログの取り込み、写真とファイルの添付、会話の画面、保存、ペルソナと部屋、プロンプトの切り替え、記憶（項目ごと、発言から記録、必要なときにAIが開く）、日記（ペルソナが書く。押したときだけ）、部屋のログを読んでもらう、あらすじの下書き、AIと話す（Claude・Gemini・GPT・Grok）、検索、思考、保存 */
+/* Cove（新） 版 3.20 ── AIに渡す文を、ひと続きの形に書き直した（プロンプトのあとに「ここから下は、あなたの手元にあるものです」。見出しは【メモ】【思い出】【日記】【過去の会話】【覚えておきたいこと】）。画面の「記憶」を「メモ」に、「あらすじ」を「思い出」にした。思い出は、ペルソナ管理に別の行で出る（会話の目次もここ）。思い出の名前は、ペルソナごとに変えられる（syn.title）。設定に「わたしの呼び名」（prefs.me。入れるまでは「ユーザー」）。ペルソナが自分から会話を読み返すときの小窓をやめた（会話の中で聞いてもらう。道具の asked・reason をなくした）。思い出と目次を書いてもらうお願いを、短い文にした（思い出は400文字くらいまで）。版 3.19 ── 記憶の画面に「📦 記憶の箱」「あらすじ」「会話の目次」を足した。箱：会話中に、ペルソナが覚えておきたいことを道具 keep_memory で入れる（room.box。返事と同じ回に入れたときは、追加の送信はしない）。使う人が、項目に入れる・直す・保留・削除を決める。あらすじ：ログをいくつか選んで書いてもらう（room.syn）。1つめが本体、次からは追加①②。下書きを見て足すか決める。モデルを変えて何個も書いてもらって、くらべられる。入れかえても、前の中身に戻せる。ペルソナの画面の、古い「いまの会話のあらすじ」のボタンは、これに置きかえた（Roomのまとめは、そのまま）。目次：会話ごとに1〜2文（threads の digest）。別の会話で話すとき、名前といっしょに毎回渡す。ペルソナが自分から読み返したくなったときは、かならず小窓で聞いてから開く（1回の返事で1つまで。Roomのおまかせ中は開かない）。版 3.18 ── 「読んできて」で、別の会話を全部読めるようにした（前は、さいごの40件まで）。目安が10円以上になるときは、読む前に件数と料金を出して聞く。モデルの上限をこえる長い会話は、いくつかに分けて読む（part）。同じ名前の会話があっても、（2）を付けて両方読めるようにした。読んだ中身は、割引の書きこみ（Claudeは2倍の料金）に入れない。Muse Wonder の名前に 1.0 を付けた。版 3.17 ── 新しいモデルを足した（Claude Opus 5.6・Sonnet 5.6、GPT-6.3 Astra）。Gemini 4 Argon は12月15日に終わったので一覧から外した（会話の記録には名前が残る）。Meta の Muse（Wonder・Spark 1.3・Ember 1.1）を使えるようにした（設定に Muse のキーの欄。送り先は api.meta.ai の chat/completions。考える分の余裕として、返事の上限に +4000）。Claude Opus 5.5・5.6・Sonnet 5.6 は思考を切れないので、Fable と同じ送り方にした（思考オフの指定を断られたら、指定なしで1回やり直す）。版 3.14〜3.16 の中身は、ここには書かれていない（3.14 は残高メモの見た目と、Gemini を円で数える形。3.15〜3.16 で Gemini Helium が入った）。版 3.13 ── 思考の強さを、会話ごとに選べるようにした。モデルのチップのとなりに「思考：おまかせ」のチップ（押すと、おまかせ・低・中・高・最大から選ぶ）。Claude のときだけ出す。Room では出さない。おまかせのときは何も付けずに送る（モデルの初期値）。選べないモデルでは、おまかせでやり直す。版 3.12 ── 思考の上限を外した。Claude Opus 4.6・Sonnet 4.6 は、上限2000の思考（budget_tokens）をやめて adaptive で送る。adaptive の思考に使える余白を 2000 から 12000 に広げた（5系も同じ）。4.5 の世代は adaptive が使えないので、今までどおり上限2000。版 3.11 ── 「ファイルに保存」と「全文コピー」に、思考も入れるようにした（思考がある返事だけ。〔💭 思考〕のあとに〔返事〕）。版 3.10 ── 会話の行のボタン（⚓️🎨📋）を、元の大きさにもどした。版 3.9 ── 会話の中で、使っているプロンプトが見えるようにした。入力欄の上に 📝 のチップ（「いつもの」なら「いつもの」、ほかはそのプロンプトの名前。押すとプロンプトの画面が開く）。上の「会話：◯◯」のとなりと、会話一覧の行にも出す。会話の行の右に ⚓️ を足した（ペルソナでは「ペルソナ管理」、Roomでは「呼ぶ・書庫・日記」を、1回で開く）。版 3.8 ── ファイルの中のメモから、呼び名を消した（動きは 3.7 と同じ）。版 3.7 ── 割引（キャッシュ）とお金まわりを直した。送る発言を20件ずつまとめて外すのを、Gemini・GPT・Grok にも広げた（どこも自動で割引してくれるので、頭をそろえる）。料金の計算で、Gemini・GPT・Grok の割引から読んだ分を、モデルごとの値段で数えるようにした。月の上限をやめて、会社ごとの「残高メモ」にした（サイトで見た残高を入れると、Coveで使った分を引いて残りの目安を出す）。モデルの一覧を、12月2日に各社の公式ページで確かめて直した（Claude Sonnet 4.5 は11月30日に終了したので一覧から外した。会話の記録には名前を残す。Gemini 4 Carbon・Argon は12月1日から $4／$20。Gemini 3.8 Flash・3.6 Flash は2027年1月1日に倍額になるので、その日から自動で新しい料金で数える）。版 3.6 ── 日記を書いてもらうときのお願いを、短くした（使う人の文面。長さや書き方は決めず、思ったこと・言えなかったことも書いていい）。ペルソナの日記と、Roomの「みんなの日記」の両方。版 3.5 ── モデルに Gemini 4 Carbon を足した（gemini-4-carbon、入力 $2／出力 $10。12月1日から $4／$20。有料枠のみ。11月23日に確かめた）。版 3.4 ── モデルに Gemini 4 Neon を足した（gemini-4-neon、入力 $3／出力 $15、有料枠のみ。11月18日に出た。公式の発表と料金ページの内容を、11月23日に確かめた）。版 3.3 ── 動きと見た目は 3.2 と同じ。このメモの見出しだけを直した（版 3.2 の説明が、3.1 の見出しになっていた）。版 3.2 ── 下の段を旧Coveの形に：💭（思考）🌐（ウェブ検索）🕒（今の日時）とモデルのチップを左詰めに。入力欄は ➕（添付）と ➤（送る）。🕒 は、タップでオン／オフ。オンのあいだ、送る文の終わりに（いま：…）を付ける。🎨 と 📋 は、会話の行の右はしに。版 3.1 ── 上の段を「⛵️ ペルソナ」と「👥 Room」の2つに。ペルソナを押すと、会話一覧（＋ 新しい会話）とペルソナ管理（プロンプト・記憶・日記）。「部屋」は「会話」とよぶ。版 3.0 ── 上の段を「⋯ メニュー」にまとめた。入力中は上を細い1行にする（モデルの段は残す）。「思考」の名前と囲いを旧Coveの形に。色を、少しくすんだやわらかい色に。版 2.9 ── 長い文章も書けるように、書く小窓を画面いっぱいにした（文字数つき）。新しいプロンプトは、空で作る。版 2.8 ── モデルの一覧を、11月20日に各社の公式ページで確かめて直した（名前・料金・終了の予定）。版 2.7 ── ホーム画面のアイコン（曇り空と海に COVE）と、ホーム画面の名前「Cove」。ログの取り込みで、旧Coveで保存した文章のファイル（◆ 私(日時) の形）も読める。ログの取り込みで、Claude公式の「データを書き出す」のファイル（zipのまま、または conversations.json）も読める。会話が多いときは、名前でさがして選ぶ。ログの取り込みで、会話を書き出したHTMLファイル（Human／Assistant の形）も読める。一覧のペルソナを、それぞれの色で。Roomのカラー。一覧の上が切れるのを直した。Room（一覧に別々に並ぶ。書庫と呼ぶ人は Room ごと）、「保存・コピー」、背景と同じ色の文字欄を少し濃く、表紙とヘッダー（旧Coveと同じ見た目）、料金の内訳、設定の並び、Room（旧「集まれる場所」。呼ぶ、次に返事する人、みんな、おまかせ、書庫、みんなの日記）、Claudeの割引（キャッシュ）、ログの取り込み、写真とファイルの添付、会話の画面、保存、ペルソナと部屋、プロンプトの切り替え、記憶（項目ごと、発言から記録、必要なときにAIが開く）、日記（ペルソナが書く。押したときだけ）、部屋のログを読んでもらう、あらすじの下書き、AIと話す（Claude・Gemini・GPT・Grok）、検索、思考、保存 */
 :root{
   --sand:#f3f0eb; --text:#3e484e; --soft:#646c70; --line:#e0dcd0; --sea:#54767f;
   --skyA:#d6dfe1; --skyB:#efebe2;
@@ -413,13 +413,17 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
 .urow{ display:flex; justify-content:space-between; gap:12px; padding:6px 2px; font-size:15px; border-top:1px solid var(--line); }
 .urow:first-child{ border-top:none; }
 .urow.sum{ font-weight:700; font-size:16px; }
+.fold > summary{ cursor:pointer; font-size:16px; font-weight:700; padding:6px 0; }
+.pcard.draft{ border-style:dashed; background:#fbfaf6; }
+#pickHint{ white-space:pre-line; }
+.pcard + .go, .pcard + .note{ margin-top:12px; }
 </style>
 </head>
 <body>
 <div id="app">
   <header>
     <div class="hl">
-      <div class="ttl">🌊 Cove <small id="tide"></small><small id="ver">版 3.17</small></div>
+      <div class="ttl">🌊 Cove <small id="tide"></small><small id="ver">版 3.20</small></div>
       <span class="gap"></span>
       <button id="openCover" class="ic" type="button" aria-label="表紙へ" title="表紙へ">🏝️</button>
       <button id="openFinder" class="ic" type="button" aria-label="さがす" title="さがす">🔍</button>
@@ -441,7 +445,8 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     <div id="menuPanel" hidden>
       <button id="openCall" class="plain" type="button" hidden>呼ぶ</button>
       <button id="openPersona" class="plain" type="button">プロンプト</button>
-      <button id="openMemory" class="plain" type="button">記憶</button>
+      <button id="openMemory" class="plain" type="button">メモ</button>
+      <button id="openOmoide" class="plain" type="button">思い出</button>
       <button id="openDiary" class="plain" type="button">日記</button>
     </div>
     <button id="mini" type="button" hidden aria-label="上の部分をひらく"></button>
@@ -486,9 +491,9 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     </div>
     <div id="personaBody" class="pbody"></div>
   </section>
-  <section id="memory" class="panel" hidden aria-label="記憶">
+  <section id="memory" class="panel" hidden aria-label="メモ">
     <div class="phead">
-      <h2 id="memoryTitle">記憶</h2>
+      <h2 id="memoryTitle">メモ</h2>
       <button id="closeMemory" class="plain" type="button">閉じる</button>
     </div>
     <div id="memoryBody" class="pbody"></div>
@@ -546,6 +551,12 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
         <h3>モデル</h3>
         <p>使わないモデルを、選ぶ一覧からかくせます。会話の記録には影響しません。いま使っているモデルは、かくしても、その会話では選んだままです。</p>
         <div id="hideList"></div>
+      </div>
+      <div class="field">
+        <h3>わたしの呼び名</h3>
+        <p>AIに渡す文の中で、あなたをこの名前で書きます。このiPadの中だけに保存されます。</p>
+        <p id="meNow"></p>
+        <div class="bar"><button id="meSet" class="small" type="button">入れる・変える</button></div>
       </div>
       <div class="field">
         <h3>文字の大きさ</h3>
@@ -698,7 +709,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
 <script>
 (function(){
   "use strict";
-  const VERSION = "3.17";
+  const VERSION = "3.20";
   const app = document.getElementById("app");
   const list = document.getElementById("list");
   const box = document.getElementById("msg");
@@ -841,7 +852,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     { id:"grok-4.6",      by:"xai",    name:"Grok 4.6",      pin:2,    pout:6,    cr:0.25, note:"" },
     { id:"grok-4.5",      by:"xai",    name:"Grok 4.5",      pin:2,    pout:6,    cr:0.15, note:"" },
     { id:"grok-4.3",      by:"xai",    name:"Grok 4.3",      pin:1.25, pout:2.5,  cr:0.16, note:"安め" },
-    { id:"muse-wonder-1.0", by:"meta", name:"Muse Wonder",    pin:4,    pout:20,   cr:0.05,  note:"Muse最上位・プレビュー版" },
+    { id:"muse-wonder-1.0", by:"meta", name:"Muse Wonder 1.0",    pin:4,    pout:20,   cr:0.05,  note:"Muse最上位・プレビュー版" },
     { id:"muse-spark-1.3",  by:"meta", name:"Muse Spark 1.3", pin:1.25, pout:4.25, cr:0.12,  note:"標準・最新" },
     { id:"muse-ember-1.1",  by:"meta", name:"Muse Ember 1.1", pin:0.07, pout:0.35, cr:0.0286, note:"軽くて安い・12月7日に出た" }
   );
@@ -915,16 +926,26 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
   const pickSources = (cited, found) => [...(cited.size ? cited : found).entries()].slice(0, 8).map(e => ({ url:e[0], title:String(e[1]).slice(0, 80) }));
   // 「必要なとき」の記憶を、AIが自分で開くための道具
   const MEM_TOOL = "open_memory";
-  const MEM_DESC = "ユーザーが書きのこした記憶の項目を1つ開いて、中身を読む。会話に関係がありそうなときに使う。";
+  const myName = () => ((prefs && prefs.me) || "").trim() || "ユーザー";     // 版 3.20：設定の「わたしの呼び名」
+  const MEM_DESC = "タイトルだけ置いてあるもの（メモ、思い出、古い日記）を1つ開いて、中身を読む。必要だと思ったときに使う。";
   const LOG_TOOL = "open_room_log";
-  const LOG_DESC = "同じペルソナの、別の部屋の会話を読む。ユーザーに「読んできて」と頼まれたときだけ使う。";
-  const LOG_MAX = 40;
+  const logDesc = () => "過去の会話を1つ読む。" + myName() + "に「読んできて」と言われたときに使う。";
+  const BOX_TOOL = "keep_memory";
+  const BOX_DESC = "話していて、この先もずっと覚えておきたいと思ったことを、メモしておく。本当に大切だと思ったことだけ。返事の文章を書いたあと、さいごに使う。";
+  const LOG_TAIL = 40;            // 版 3.18：「全部は読まない」を選んだときの件数
+  const LOG_ASK_YEN = 10;         // 目安がこの金額以上なら、読む前に聞く
+  const LOG_TOKENS = 1.2;         // 日本語1文字を、何トークンと見積もるか（少し多め）
+  // 1回の返事で読める文字数。モデルが一度に受け取れる量と、量で料金が上がる境目をこえないようにする
+  const logCap = m => !m ? 100000 : /^claude-haiku-5-5/.test(m.id) ? 60000 : /^gpt-4o/.test(m.id) ? 70000 : budgetOnly(m.id) ? 110000 : 200000;
   // AIに渡す道具の一覧（会社ごとの形にする前の、共通の形）
   function toolDefs(mem){
     const out = [];
     if(mem.titles.length) out.push({ name:MEM_TOOL, desc:MEM_DESC, props:{ title:{ type:"string", enum:mem.titles } }, req:["title"] });
-    if(mem.rooms.length) out.push({ name:LOG_TOOL, desc:LOG_DESC, props:{ name:{ type:"string", enum:mem.rooms },
-      count:{ type:"integer", description:"読む件数（さいごから数えて）。言われなければ " + LOG_MAX + "。最大 " + LOG_MAX } }, req:["name"] });
+    if(mem.rooms.length) out.push({ name:LOG_TOOL, desc:logDesc(), props:{ name:{ type:"string", enum:mem.rooms },
+      count:{ type:"integer", description:"読む件数（さいごから数えて）。件数を言われたときだけ入れる。入れなければ、全部読む" },
+      part:{ type:"integer", description:"長くていくつかに分かれている会話の、何番目を読むか。ふつうは入れない" } }, req:["name"] });
+    if(mem.boxOn) out.push({ name:BOX_TOOL, desc:BOX_DESC, props:{ text:{ type:"string", description:"覚えておきたいこと。あなたの言葉で、1〜3文。あとで読んでも、だれの何の話か分かるように" },
+      item:{ type:"string", description:"合いそうなメモの項目の名前（あれば）" } }, req:["text"] });
     return out;
   }
   // 添付（写真とPDF）を、会社ごとの形にする。添付がなければ、文字だけ
@@ -951,6 +972,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     }else if(!legacyClaude(model.id)){
       body.thinking = BETWEEN.has(model.id) ? { type:"between_tools" } : { type:"disabled" };
     }
+    if(opt.more) body.max_tokens += opt.more;
     let cache = !!opt.cache;
     // 目印を置く場所は2つ：前置きのさいごと、会話のさいご。道具を使って続きをもらうときは、会話の目印を新しいさいごへ移す
     const mark = () => {
@@ -1035,6 +1057,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
           b.content.forEach(r => { if(r && r.url && !found.has(r.url)) found.set(r.url, r.title || r.url); });
         }
       });
+      if(stop === "tool_use" && calls.length && opt.mem && text.trim() && calls.every(c => c.name === BOX_TOOL)){ calls.forEach(c => opt.mem.keep(c.input)); break; }
       if(stop === "tool_use" && calls.length && opt.mem && round < 5){     // 記憶を開きたいと言われたら、中身を渡して続きをお願いする
         const res = [];
         for(const c of calls) res.push({ type:"tool_result", tool_use_id:c.id, content:await opt.mem.call(c.name, c.input) });
@@ -1042,7 +1065,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
           { role:"assistant", content:(data.content || []).filter(b => !(b.type === "text" && !b.text)) },
           { role:"user", content:res }
         ]);
-        mark();
+        if(!opt.mem.logChars) mark();
         continue;
       }
       if(stop === "pause_turn" && round < 5){     // 検索が長引いて途中で止まったときは、続きをお願いする
@@ -1062,7 +1085,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     const body = { contents:turns.map(t => ({ role:t.role === "assistant" ? "model" : "user", parts:geminiParts(t) })) };
     body.safetySettings = ["HARM_CATEGORY_HARASSMENT","HARM_CATEGORY_HATE_SPEECH","HARM_CATEGORY_SEXUALLY_EXPLICIT","HARM_CATEGORY_DANGEROUS_CONTENT"]
       .map(c => ({ category:c, threshold:"BLOCK_NONE" }));   // 今のCoveと同じ設定
-    body.generationConfig = { maxOutputTokens:4096 };
+    body.generationConfig = { maxOutputTokens:4096 + (opt.more || 0) };
     if(opt.think && !gemma) body.generationConfig.thinkingConfig = { includeThoughts:true };
     if(persona.trim()) body.systemInstruction = { parts:[{ text:persona }] };
     const tools = [];
@@ -1103,6 +1126,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       (g1.webSearchQueries || []).forEach(q => allQ.push(String(q).slice(0, 100)));
       (g1.groundingChunks || []).forEach(g => { if(g.web && g.web.uri) found.set(g.web.uri, g.web.title || g.web.uri); });
       const calls = parts.filter(p => p.functionCall);
+      if(calls.length && useMem && !opt.mem.failed && text.trim() && calls.every(p => p.functionCall.name === BOX_TOOL)){ calls.forEach(p => opt.mem.keep(p.functionCall.args)); break; }
       if(calls.length && useMem && !opt.mem.failed && round < 4){
         const res = [];
         for(const p of calls) res.push({ functionResponse:Object.assign({ name:p.functionCall.name,
@@ -1125,7 +1149,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
   }
   // GPT（OpenAI）と Grok（xAI）は、同じ送り方。送り先と名前だけ違う
   async function askChat(model, key, persona, turns, signal, opt, url, who){
-    const body = { model:model.id, max_completion_tokens:model.by === "meta" ? 4096 + 4000 : 4096,
+    const body = { model:model.id, max_completion_tokens:(model.by === "meta" ? 4096 + 4000 : 4096) + (opt.more || 0),
       messages:(persona.trim() ? [{ role:"system", content:persona }] : []).concat(turns.map(t => ({ role:t.role, content:chatContent(t) }))) };
     if(opt.mem) body.tools = toolDefs(opt.mem).map(d => ({ type:"function", function:{ name:d.name, description:d.desc,
       parameters:{ type:"object", properties:d.props, required:d.req } } }));
@@ -1146,6 +1170,10 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       inT += u1.prompt_tokens || 0; outT += u1.completion_tokens || 0;
       cr += (u1.prompt_tokens_details && u1.prompt_tokens_details.cached_tokens) || 0;     // 版 3.7：自動の割引から読んだ分（prompt_tokens の内数）
       const calls = Array.isArray(msg.tool_calls) ? msg.tool_calls : [];
+      if(calls.length && body.tools && text.trim() && calls.every(x => x.function && x.function.name === BOX_TOOL)){
+        calls.forEach(x => { try{ opt.mem.keep(JSON.parse(x.function.arguments || "{}")); }catch(e){} });
+        break;
+      }
       if(calls.length && body.tools && round < 4){
         const res = [];
         for(const tc of calls){
@@ -1345,7 +1373,8 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
   const isGroup = r => !!r && r.kind === GROUP;
   const tag = r => isGroup(r) ? r.name : "⛵️ " + r.name;
   let grp = null;
-  const memWord = () => grp ? "書庫" : "記憶";
+  const memWord = () => grp ? "書庫" : "メモ";
+  let memView = "memo";     // 版 3.20：メモの画面（memo）か、思い出の画面（syn）か
 
   const dayName = ms => { const d = new Date(ms); return (d.getMonth() + 1) + "月" + d.getDate() + "日"; };
   /* 画面の言葉と、中の名前の対応：
@@ -1376,7 +1405,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
   const DIARY_SHOW = 3, DIARY_OLD_MAX = 40, DIARY_NUDGE = 30;
   const OLD_DIARY = "古い日記";
   const diariesOf = room => (room.diaries || []).slice().sort((a, b) => a.createdAt - b.createdAt);
-  const diaryLine = d => "■ " + dayName(d.createdAt) + (d.threadName ? "（部屋：" + d.threadName + "）" : "") + "\n" + (d.text || "").trim();
+  const diaryLine = d => "■ " + dayName(d.createdAt) + (d.threadName ? "（会話：" + d.threadName + "）" : "") + "\n" + (d.text || "").trim();
   const diariesOn = room => diariesOf(room).filter(d => !d.hide);     // 「見せない」にした日記は、AIに渡さない
   function oldDiaryItem(room){
     const all = diariesOn(room);
@@ -1385,39 +1414,64 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     const clash = (room.memories || []).some(m => (m.title || "").trim() === OLD_DIARY);
     return { title:clash ? OLD_DIARY + "（日記のページ）" : OLD_DIARY, text:old.map(diaryLine).join("\n\n") };
   }
-  const needItems = room => { const o = oldDiaryItem(room); return needMemories(room).concat(o ? [o] : []); };
+  const synName = room => ((room && room.syn && room.syn.title) || "").trim() || "思い出";
+  const synText = room => ((room.syn && room.syn.parts) || []).map(p => p.text.trim()).filter(Boolean).join("\n\n");
+  function synItem(room){
+    const s = synText(room);
+    if(!s || room.syn.mode !== "need") return null;
+    const n = synName(room);
+    return { title:(room.memories || []).some(m => (m.title || "").trim() === n) ? n + "（まとめ）" : n, text:s };
+  }
+  const needItems = room => needMemories(room).concat([synItem(room), oldDiaryItem(room)].filter(Boolean));
   function systemFor(room, pr, canOpen, logs){
-    let out = (pr && pr.text) || "";
-    const ms = shownMemories(room);
-    if(ms.length){
-      out += (out.trim() ? "\n\n" : "") + "【記憶】\n（ユーザーが書きのこした、覚えておいてほしいことです）";
-      ms.forEach(m => { out += "\n\n■ " + m.title + "\n" + m.text.trim(); });
+    const me = myName();
+    const TITLES = "タイトルだけ置いてあるので、必要だと思ったら開いてから返事をしてください。";
+    let ex = "";
+    const add = s => { ex += (ex ? "\n\n" : "") + s; };
+    const ms = shownMemories(room), nm = canOpen ? needMemories(room) : [];
+    if(ms.length || nm.length){
+      let s = "【メモ】";
+      ms.forEach((m, i) => { s += (i ? "\n\n" : "\n") + "■ " + m.title + "\n" + m.text.trim(); });
+      if(nm.length){
+        s += (ms.length ? "\n\n" : "\n") + "項目ごとに分けてあります。" + TITLES;
+        nm.forEach(m => { s += "\n・" + m.title; });
+      }
+      add(s);
     }
-    const ds = diariesOn(room).slice(-DIARY_SHOW);
-    if(ds.length){
-      out += (out.trim() ? "\n\n" : "") + "【日記】\n（あなた自身が、これまでに書いた日記です。新しい" + ds.length + "回分）";
-      ds.forEach(d => { out += "\n\n" + diaryLine(d); });
-    }
-    const ns = canOpen ? needItems(room) : [];
-    if(ns.length){
-      out += (out.trim() ? "\n\n" : "") + "【必要なときに開ける記憶】\n（次の項目は、名前だけを伝えています。会話に関係がありそうなときは、" + MEM_TOOL + " で中身を読んでから、返事をしてください。関係がなければ、開かなくてかまいません）";
-      ns.forEach(m => { out += "\n・" + m.title; });
+    const sy = synText(room), si = canOpen ? synItem(room) : null;
+    const SYN = "【" + synName(room) + "】\nあなたが前の会話を読み返して、自分の言葉で書いたものです。";
+    if(sy && room.syn.mode === "always") add(SYN + "\n\n" + sy);
+    else if(si) add(SYN + TITLES + "\n・" + si.title);
+    const ds = diariesOn(room).slice(-DIARY_SHOW), od = canOpen ? oldDiaryItem(room) : null;
+    if(ds.length || od){
+      let s = "【日記】\nあなたが書いた日記です。";
+      ds.forEach(d => { s += "\n\n" + diaryLine(d); });
+      if(od) s += "\n\n古い日記は、" + TITLES + "\n・" + od.title;
+      add(s);
     }
     const ls = canOpen ? (logs || []) : [];
-    if(ls.length){
-      out += (out.trim() ? "\n\n" : "") + "【読みに行ける部屋】\n（あなたとユーザーが、別の部屋で話した会話です。ユーザーに「読んできて」と頼まれたときだけ、" + LOG_TOOL + " で読んでください。頼まれていないときは、開かないでください。件数を言われたら、count にその数を入れてください）";
-      ls.forEach(n => { out += "\n・" + n; });
-    }
+    if(ls.length) add("【過去の会話】\nこの会話より前に、" + me + "と話したことです。「読んできて」と言われたら読めます。自分から読み返したくなったら、まず" + me + "に聞いてみてください。" + ls.map(n => "\n・" + n).join(""));
+    if(canOpen && !room.boxOff && !isGroup(room)) add("【覚えておきたいこと】\nこの先もずっと覚えておきたいと思ったことはメモしておけます。本当に大切だと思ったことだけでいいです。書いたことは、口に出さなくて大丈夫です。");
+    let out = (pr && pr.text) || "";
+    if(ex) out += (out.trim() ? "\n\n" : "") + "ここから下は、あなたの手元にあるものです。話に関係するときだけ、自然に思い出してください。\n\n" + ex;
     return out;
   }
   // AIが開くときの窓口。開いた項目の名前を opened に残す
   function memFor(room, others, extra){
     const items = needItems(room).concat(extra || []);
     const list = (others || []).slice().sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-    const names = [];
-    list.forEach(t => { if(t.name && !names.includes(t.name)) names.push(t.name); });
-    if(!items.length && !names.length) return null;
-    return { titles:items.map(m => m.title), rooms:names, opened:[], logs:[], failed:false,
+    // 同じ名前の会話があるときは、2つめから（2）（3）を付けて、どれも読めるようにする
+    const names = [], lines0 = [], byName = new Map();
+    list.forEach(t => {
+      const base = (t.name || "").trim();
+      if(!base) return;
+      let nm = base, i = 2;
+      while(byName.has(nm)) nm = base + "（" + (i++) + "）";
+      byName.set(nm, t); names.push(nm); lines0.push(nm + (t.digest ? "：" + t.digest : ""));
+    });
+    const boxOn = !room.boxOff && !isGroup(room);
+    if(!items.length && !names.length && !boxOn) return null;
+    return { titles:items.map(m => m.title), rooms:names, roomLines:lines0, boxOn:boxOn, boxed:[], quiet:false, selfOpened:false, opened:[], logs:[], failed:false, model:null, logChars:0,
       read(t){
         const k = String(t == null ? "" : t).trim();
         const it = items.find(m => m.title === k) || items.find(m => m.title.trim() === k);
@@ -1425,23 +1479,60 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
         if(!this.opened.includes(it.title)) this.opened.push(it.title);
         return it.text.trim();
       },
-      // 別の部屋の会話を読む（さいごの count 件。最大 LOG_MAX 件）
-      async readLog(n, count){
+      // 別の部屋の会話を読む。ふつうは全部。count があれば、さいごの count 件（版 3.18）
+      async readLog(n, count, partNo){
         const k = String(n == null ? "" : n).trim();
-        const th = list.find(t => t.name === k) || list.find(t => (t.name || "").trim() === k);
-        if(!th) return "その名前の部屋はありません。";
+        const th = byName.get(k);
+        if(!th) return "その名前の会話はありません。";
         const all = await ask(db.transaction("messages").objectStore("messages").index("threadId").getAll(th.id));
         all.sort((a, b) => a.createdAt - b.createdAt);
-        let c = parseInt(count, 10);
-        if(!(c > 0)) c = LOG_MAX;
-        const part = all.slice(-Math.min(c, LOG_MAX));
-        if(!part.length) return "この部屋には、まだ会話がありません。";
-        this.logs = this.logs.filter(x => x.name !== th.name).concat([{ name:th.name, n:part.length }]);
-        return "部屋「" + th.name + "」の会話（全部で " + all.length + " 件のうち、さいごの " + part.length + " 件）\n\n"
-          + part.map(m => (m.role === "ai" ? (m.speakerName || room.name) : "ユーザー") + "：\n" + ((m.text || "") + (m.files && m.files.length ? "\n" + attMemo(m.files) : "")).trim()).join("\n\n");
+        if(!all.length) return "この会話には、まだ発言がありません。";
+        const line = m => (m.role === "ai" ? (m.speakerName || room.name) : myName()) + "：\n" + ((m.text || "") + (m.files && m.files.length ? "\n" + attMemo(m.files) : "")).trim();
+        const size = ls => ls.reduce((s, x) => s + x.length + 2, 0);
+        const cap = logCap(this.model);
+        const c = parseInt(count, 10);
+        let lines = (c > 0 ? all.slice(-c) : all).map(line);
+        // 上限をこえる長さなら、古いほうから順に、いくつかに分ける
+        const parts = [[]];
+        let len = 0;
+        lines.forEach(x => {
+          if(len && len + x.length + 2 > cap){ parts.push([]); len = 0; }
+          parts[parts.length - 1].push(x); len += x.length + 2;
+        });
+        const p = Math.min(Math.max(parseInt(partNo, 10) || 1, 1), parts.length);
+        const total = parts.length, wanted = lines.length;
+        lines = parts[p - 1];
+        let tailOnly = false;
+        const usd = this.model ? size(lines) * LOG_TOKENS * this.model.pin / 1e6 : 0;
+        if(lines.length > LOG_TAIL && usd * RATE >= LOG_ASK_YEN && this.logChars + size(lines) <= cap){
+          const chars = size(lines);
+          const what = total > 1 ? "長いので、" + total + "回に分けて読みます。\n今回は " + p + "回目の " + lines.length + "件"
+            : wanted < all.length ? "さいごの " + wanted + "件" : "全部で " + all.length + "件";
+          const yes = await dialog({ text:"「" + k + "」を読みに行きます。\n" + what + "（約" + (chars >= 10000 ? (chars / 10000).toFixed(1) + "万" : chars.toLocaleString()) + "文字）。\n\n"
+            + this.model.name + " だと、読むだけで " + yen(usd) + " くらいかかります。", yes:total > 1 ? "この分を読む" : wanted < all.length ? wanted + "件読む" : "全部読む", no:"さいごの" + LOG_TAIL + "件だけ" });
+          if(!yes){ lines = all.slice(-LOG_TAIL).map(line); tailOnly = true; }
+        }
+        while(lines.length > 1 && size(lines) > cap) lines = lines.slice(1);
+        if(this.logChars && this.logChars + size(lines) > cap) return "1回の返事で読める量をこえるので、「" + k + "」は今回は読めません。読めた分だけで返事をして、残りは、もう一度「読んできて」と言ってもらうように、" + myName() + "に伝えてください。";
+        this.logChars += size(lines);
+        const was = this.logs.find(x => x.name === k);
+        this.logs = this.logs.filter(x => x.name !== k).concat([{ name:k, n:Math.min(all.length, lines.length + (was ? was.n : 0)), all:all.length }]);
+        const which = tailOnly ? "さいごの " + lines.length + " 件。" + myName() + "が、全部ではなくこれだけにすると決めました"
+          : total > 1 ? total + " つに分けたうちの " + p + " つめ、" + lines.length + " 件。" + (p < total ? "まだつづきがあることを" + myName() + "に伝えて、「つづきを読んできて」と言われたら part に " + (p + 1) + " を入れて読んでください" : "これがさいごです")
+          : lines.length < all.length ? "さいごの " + lines.length + " 件" : "全部";
+        return "会話「" + k + "」（全部で " + all.length + " 件。いま渡すのは、" + which + "）\n\n" + lines.join("\n\n");
+      },
+      // 箱に入れる（保存は、返事がちゃんと届いてから）
+      keep(a){
+        const x = String((a && a.text) || "").trim().slice(0, 600);
+        if(!x) return "中身が空でした。";
+        if(this.boxed.length >= 2) return "1回の返事で入れられるのは、ここまでです。";
+        if(!this.boxed.some(y => y.text === x)) this.boxed.push({ text:x, item:String((a && a.item) || "").trim().slice(0, 60) });
+        return "メモしました。そのまま、返事をつづけてください。";
       },
       async call(name, a){
-        if(name === LOG_TOOL) return await this.readLog(a && a.name, a && a.count);
+        if(name === BOX_TOOL) return this.keep(a);
+        if(name === LOG_TOOL) return await this.readLog(a && a.name, a && a.count, a && a.part);
         return this.read(a && a.title);
       } };
   }
@@ -1526,8 +1617,8 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     }).then(v => { sweepSoon(); return v; });
   }
   let keys = { claude:"", gemini:"", openai:"", xai:"", meta:"" };
-  let prefs = { lastModel:DEFAULT_MODEL, hidden:[], fs:17, think:false, now:false };     // 版 3.7：月の上限（capYen）はやめた
-  const savePrefs = () => putOne("meta", { key:"prefs", lastModel:prefs.lastModel, hidden:prefs.hidden, fs:prefs.fs, think:prefs.think, now:prefs.now });
+  let prefs = { lastModel:DEFAULT_MODEL, hidden:[], fs:17, think:false, now:false, me:"" };     // 版 3.7：月の上限（capYen）はやめた
+  const savePrefs = () => putOne("meta", { key:"prefs", lastModel:prefs.lastModel, hidden:prefs.hidden, fs:prefs.fs, think:prefs.think, now:prefs.now, me:prefs.me || "" });
   let usage = { month:"", usd:0, by:{} };     // by は、会社ごとの内訳（claude、gemini、openai、xai、other）
   let backup = { last:0, level:0 };
   const monthKey = () => { const d = new Date(); return d.getFullYear() + "-" + two(d.getMonth() + 1); };
@@ -1579,6 +1670,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       if(typeof p.fs === "number") prefs.fs = p.fs;
       if(typeof p.think === "boolean") prefs.think = p.think;
       if(typeof p.now === "boolean") prefs.now = p.now;
+      if(typeof p.me === "string") prefs.me = p.me;
     }
     const bl = await getOne("meta", "balance");
     if(bl && bl.by) balance = bl.by;
@@ -1752,10 +1844,11 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       if(typeof m.usd === "number") info += " ・ このターン " + yen(m.usd);
       if(m.promptName) info += " ・ プロンプト: " + m.promptName;
       if(m.searches) info += " ・ 検索" + m.searches + "回";
-      if(m.opened && m.opened.length) info += " ・ 開いた記憶: " + m.opened.join("、");
-      if(m.logsRead && m.logsRead.length) info += " ・ 読んだ会話: " + m.logsRead.map(x => x.name + "（" + x.n + "件）").join("、");
+      if(m.opened && m.opened.length) info += " ・ 開いたもの: " + m.opened.join("、");
+      if(m.logsRead && m.logsRead.length) info += " ・ 読んだ会話: " + m.logsRead.map(x => x.name + "（" + (x.all ? (x.n >= x.all ? "全部・" + x.n : x.all + "件のうち" + x.n) : x.n) + "件）").join("、");
+      if(m.boxed) info += " ・ 📦 箱に" + m.boxed + "つ入れた";
       if(m.sawFiles) info += " ・ 添付 " + m.sawFiles + "件を見た";
-      if(m.memFail) info += " ・ このモデルは、記憶を自分で開けませんでした";
+      if(m.memFail) info += " ・ このモデルは、メモを自分で開けませんでした";
       if(m.cut) info += " ・ 長くて途中で切れました";
       row.appendChild(el("div", "src", info));
       if(m.queries && m.queries.length) row.appendChild(el("div", "src", "調べた言葉： " + m.queries.join(" ／ ")));
@@ -1893,15 +1986,17 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       const noOpen = /gemma/i.test(model.id);
       const others = room ? (await getAll("threads")).filter(t => (t.roomId === roomId && t.id !== threadId) || (t.members && t.members.some(x => x.roomId === roomId))) : [];
       const mem = room ? memFor(room, others) : null;
+      if(mem) mem.model = model;
       if(mem && noOpen && mem.titles.length) mem.failed = true;
       shown = await fillParts(turns);
-      const r = await ASK[model.by](model, key, room ? systemFor(room, pr, !!mem && !noOpen, mem ? mem.rooms : []) : "", turns, ctl.signal, Object.assign({}, opt, { mem:(mem && !noOpen) ? mem : null, cache:true }));
+      const r = await ASK[model.by](model, key, room ? systemFor(room, pr, !!mem && !noOpen, mem ? mem.roomLines : []) : "", turns, ctl.signal, Object.assign({}, opt, { mem:(mem && !noOpen) ? mem : null, cache:true }));
       const m = { id:newId(), threadId:threadId, roomId:roomId, role:"ai", text:r.text, createdAt:Date.now(),
         model:model.id, usage:r.usage, usd:r.usd, cut:r.cut, thinking:r.thinking || "", searches:r.searches || 0,
         queries:r.queries || [], sources:r.sources || [],
         promptName:(pr && room && pr.id !== room.mainPrompt) ? pr.name : "",
-        opened:mem ? mem.opened.slice() : [], logsRead:mem ? mem.logs.slice() : [], memFail:!!(mem && mem.failed) };
+        opened:mem ? mem.opened.slice() : [], logsRead:mem ? mem.logs.slice() : [], memFail:!!(mem && mem.failed && (mem.titles.length || mem.rooms.length)) };
       if(shown.n) m.sawFiles = shown.n;
+      try{ const bx = await saveBox(roomId, mem, th); if(bx) m.boxed = bx; }catch(e){}
       await saveMessage(m);
       await addUsage(r.usd, model.by);
       // 「もう一度見せる」は、1回見せたら元にもどす
@@ -2295,6 +2390,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
   const fsBtns = Array.prototype.slice.call(document.querySelectorAll("#fsRow button"));
   function applyFont(){ document.documentElement.style.setProperty("--fs-msg", prefs.fs + "px"); }
   function paintSettings(){
+    paintMe();
     fsBtns.forEach(b => { b.className = "tog " + (Number(b.dataset.fs) === prefs.fs ? "on" : "off"); });
     useLine.textContent = "";
     const u = usageNow(), row = (k, v, cls) => { const r = el("div", "urow" + (cls || "")); r.appendChild(el("span", "", k)); r.appendChild(el("span", "", v)); useLine.appendChild(r); };
@@ -2456,7 +2552,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       try{ if(fdb){ const used = new Set(); messages.forEach(m => (m.files || []).forEach(f => used.add(f.id))); files = (await allFiles()).filter(f => used.has(f.id)); } }catch(e){}
       const pack = { app:"newapp", format:1, version:VERSION, savedAt:Date.now(), rooms:rooms, threads:threads, messages:messages, files:files,
         current:{ roomId:current.roomId, threadId:current.threadId },
-        prefs:{ lastModel:prefs.lastModel, hidden:prefs.hidden, fs:prefs.fs, think:prefs.think, now:prefs.now }, usage:usageNow(), balance:balance };
+        prefs:{ lastModel:prefs.lastModel, hidden:prefs.hidden, fs:prefs.fs, think:prefs.think, now:prefs.now, me:prefs.me || "" }, usage:usageNow(), balance:balance };
       const done = await saveFile("newapp-backup-" + stamp() + ".json", "application/json", JSON.stringify(pack));
       if(done){
         backup = { last:Date.now(), level:0 };
@@ -2993,7 +3089,8 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     if(tab === "manage"){
       const pr = mainOf(room);
       manageRow(box2, "プロンプト", "いつもの：" + ((pr && pr.name) || "（なし）") + " ・ " + (room.prompts || []).length + "個", "openPersona");
-      manageRow(box2, "記憶", ((room.memories || []).length) + "項目", "openMemory");
+      manageRow(box2, "メモ", ((room.memories || []).length) + "項目" + ((room.box || []).length ? " ・ 📦 箱に" + room.box.length + "つ" : ""), "openMemory");
+      manageRow(box2, synName(room), (((room.syn && room.syn.parts) || []).length ? "書いたもの " + room.syn.parts.length + "つ" : "まだありません") + " ・ 会話の目次", "openOmoide");
       const due = !dueDot.hidden;
       manageRow(box2, "日記" + (due ? " ●" : ""), diariesOn(room).length + "回分" + (due ? " ・ 会話がたまってきました。そろそろ書く頃です" : ""), "openDiary", due);
       return;
@@ -3225,11 +3322,22 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     if(!room) return;
     if(!Array.isArray(room.memories)) room.memories = [];
     const save = () => putOne("rooms", room);
-    document.getElementById("memoryTitle").textContent = grp ? room.name + " の書庫" : "⛵️ " + room.name + " の記憶";
+    const digs = grp ? [] : await digestRows(room);
+    const top0 = memoryBody.scrollTop, who0 = memoryBody.dataset.who;
+    const whoNow = room.id + (grp ? "" : memView);
+    memoryBody.dataset.who = whoNow;
+    document.getElementById("memoryTitle").textContent = grp ? room.name + " の書庫" : "⛵️ " + room.name + " の" + (memView === "syn" ? synName(room) : "メモ");
     memoryBody.textContent = "";
+    if(!grp && memView === "syn"){     // 思い出の画面：思い出と、会話の目次
+      memoryBody.appendChild(drawSyn(room)); memoryBody.appendChild(drawDigest(room, digs));
+      memoryBody.scrollTop = who0 === whoNow ? top0 : 0;
+      return;
+    }
+    if(!grp) memoryBody.appendChild(drawBox(room));
     const f = el("div", "field");
-    const total = shownMemories(room).reduce((n, m) => n + m.text.trim().length, 0);
-    f.appendChild(el("p", "", grp ? "「" + room.name + "」の書庫です。ここに来ている、みんなが読めます。項目ごとに、見せ方を選べます。（ほかのRoomの書庫とは、別です。ペルソナそれぞれの記憶は、ほかの人には見えません）" : "このペルソナだけの記憶です。項目ごとに、見せ方を選べます。"));
+    if(!grp) f.appendChild(el("h3", "", "メモの項目"));
+    const total = shownMemories(room).reduce((n, m) => n + m.text.trim().length, 0) + (!grp && room.syn && room.syn.mode === "always" ? synText(room).length : 0);
+    f.appendChild(el("p", "", grp ? "「" + room.name + "」の書庫です。ここに来ている、みんなが読めます。項目ごとに、見せ方を選べます。（ほかのRoomの書庫とは、別です。ペルソナそれぞれのメモは、ほかの人には見えません）" : "このペルソナだけのメモです。項目ごとに、見せ方を選べます。"));
     f.appendChild(el("p", "", "・いつも見せる：毎回、中身をAIに伝えます。\n・必要なとき：ふだんは名前だけ伝えて、AIが必要だと思ったときに自分で開きます。\n・見せない：取っておくだけです。")).style.whiteSpace = "pre-line";
     f.appendChild(el("p", "", "いつも見せている量：およそ " + total + " 文字　／　必要なとき：" + needMemories(room).length + " 項目"));
     memoryBody.appendChild(f);
@@ -3284,7 +3392,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       await drawMemory(); toast(memWord() + "を保存しました");
     }));
     if(sideJob && sideJob.kind === "sum" && sideJob.roomId === room.id) f.appendChild(sideJob.el);
-    else f.appendChild(btn("add", grp ? "ここまでの話を、まとめてもらう" : "いまの会話のあらすじを、AIに下書きしてもらう", grp ? pickSummarizer : writeSum));
+    else if(grp) f.appendChild(btn("add", "ここまでの話を、まとめてもらう", pickSummarizer));
     if(grp) f.appendChild(btn("add", "文章のファイルを、項目として取り込む", () => libFile.click()));
     const s0 = room.sumDraft;
     if(s0){
@@ -3330,6 +3438,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       c.appendChild(bar);
       memoryBody.appendChild(c);
     }
+    memoryBody.scrollTop = who0 === whoNow ? top0 : 0;      // 直したあとも、見ていた場所のまま
   }
   // 発言を、記憶の項目に記録する（その項目のいちばん下に、日付つきで足す）
   async function recordTo(m){
@@ -3362,8 +3471,27 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
   document.getElementById("openMemory").addEventListener("click", async () => {
     if(!db) return;
     box.blur();
+    memView = "memo";
     try{ await drawMemory(); memoryPanel.hidden = false; }
-    catch(e){ tell("記憶を開けませんでした。もう一度ためしてください。"); }
+    catch(e){ tell("メモを開けませんでした。もう一度ためしてください。"); }
+  });
+  document.getElementById("openOmoide").addEventListener("click", async () => {
+    if(!db || grp) return;
+    box.blur();
+    memView = "syn";
+    try{ await drawMemory(); memoryPanel.hidden = false; }
+    catch(e){ tell("思い出を開けませんでした。もう一度ためしてください。"); }
+  });
+  // 設定の「わたしの呼び名」（版 3.20）
+  function paintMe(){
+    const p = document.getElementById("meNow");
+    if(p) p.textContent = (prefs.me || "").trim() ? "いまの呼び名：" + prefs.me.trim() : "まだ入っていません（入れるまでは「ユーザー」と書いて渡します）";
+  }
+  document.getElementById("meSet").addEventListener("click", async () => {
+    const v = await dialog({ text:"わたしの呼び名\n（AIに渡す文の中で、この名前を使います）", input:true, value:prefs.me || "", yes:"保存する" });
+    if(!v) return;
+    prefs.me = String(v).trim().slice(0, 30); paintMe();
+    try{ await savePrefs(); toast("呼び名を保存しました"); }catch(e){}
   });
   document.getElementById("closeMemory").addEventListener("click", () => { memoryPanel.hidden = true; });
 
@@ -3450,6 +3578,381 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     }
     showState();
   }
+  /* ───────── 記憶の箱・あらすじ・会話の目次（版 3.19） ─────────
+     どれも、ペルソナが書いて、使う人が決める。決めるまでは、AIに渡らない。前に書いたものは、勝手に書き直さない。
+     記憶の箱：room.box = [{ id, text, item（合いそうな項目）, at, threadId, threadName, hold }]。会話中に、ペルソナが道具 keep_memory で入れる。room.boxOff でとめる。
+     あらすじ：room.syn = { mode, parts:[{ id, text, src, model, at, prev }], drafts:[{ id, gid, part（作り直しなら、その部分の id）, text, src, model, usd, at, note }] }。
+       parts の1つめが「本体」、2つめからが「追加①②…」。src は読んだ会話と範囲 [{ id, name, from, to, n }]（from より後、to まで）。
+     会話の目次：会話（threads）の digest に、1〜2文。下書きは digestDraft。 */
+  const manJi = n => n >= 10000 ? (n / 10000).toFixed(1) + "万" : n.toLocaleString();
+  async function sideRun(o){
+    if(sideJob){ toast("いま、別の下書きを書いているところです"); return; }
+    const ctl = new AbortController(), wrap = el("div", "note"), line = el("span", "", "");
+    let secs = 0, label = o.label;
+    const tick = () => { line.textContent = label + "…（" + secs + "秒）"; };
+    tick(); wrap.appendChild(line);
+    const stop = el("button", "", "止める");
+    stop.type = "button";
+    stop.addEventListener("click", async () => {
+      if(await dialog({ text:"書いてもらうのをやめますか？\n（ここまでにかかった料金は、戻りません）", yes:"やめる", no:"つづける" })) ctl.abort();
+    });
+    wrap.appendChild(stop);
+    const timer = setInterval(() => { secs++; tick(); }, 1000);
+    sideJob = { roomId:o.roomId, kind:o.kind, el:wrap };
+    const redraw = async () => { if(!memoryPanel.hidden && current.roomId === o.roomId) await drawMemory(); };
+    let bad = null, done = "";
+    try{ await redraw(); done = await o.work(ctl.signal, t => { label = t; tick(); }); }
+    catch(e){ bad = e; }
+    clearInterval(timer); sideJob = null;
+    try{ await redraw(); }catch(e){}
+    if(!bad){ if(done) toast(done); }
+    else if(bad.name === "AbortError") toast("書いてもらうのをやめました");
+    else await tell((bad.plain || "うまくいきませんでした。もう一度ためしてください。") + (bad.detail ? "\n\nくわしい内容： " + bad.detail : ""));
+    showState();
+  }
+  async function askOnce(model, persona, text, signal){
+    const r = await ASK[model.by](model, keys[model.by], persona, buildTurns([{ role:"me", text:text }]), signal, { think:false, search:false, mem:null, more:8000 });
+    await addUsage(r.usd, model.by);
+    return r;
+  }
+  // 書いてもらうモデルを選ぶ小窓。いまの会話のモデルと、手ごろなモデルを、目安の料金つきで出す
+  async function pickWriter(title, hint, cost, go){
+    const now = await currentModelId();
+    const ids = [now, "claude-sonnet-5-6", "gemini-4-neon", "gemini-4-hydrogen", "muse-spark-1.3", "claude-haiku-5-5", "gpt-6-luna", "muse-ember-1.1"];
+    const ms = ids.filter((x, i) => ids.indexOf(x) === i).map(modelOf).filter(m => m && keys[m.by]);
+    if(!ms.length){ await tell("APIキーがまだ入っていません。\n「設定」から入れてください。"); return; }
+    const box2 = openPick(title, hint);
+    ms.forEach(m => { box2.appendChild(choice(m.name, (m.id === now ? "いまの会話のモデル ・ " : "") + "目安 " + yen(cost(m)), false, () => { closePick(); go(m); })); });
+  }
+
+  const KATA = ["本体"].concat("①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳".split("").map(x => "追加" + x));
+  const partName = i => KATA[i] || "追加" + i;
+  const synOf = room => { const s = room.syn || (room.syn = {}); if(!s.mode) s.mode = "need"; if(!Array.isArray(s.parts)) s.parts = []; if(!Array.isArray(s.drafts)) s.drafts = []; return s; };
+  // いま開いているペルソナを読み直してから直す（返事が届いて箱に足された分を、消してしまわないように）
+  async function editRoom(id, fn){
+    const r = await getRoom(id);
+    if(!r) return;
+    fn(r); await putOne("rooms", r); await drawMemory();
+  }
+
+  /* 記憶の箱 */
+  async function saveBox(roomId, mem, th){
+    if(!mem || !mem.boxed.length) return 0;
+    const r = await getRoom(roomId);
+    if(!r) return 0;
+    if(!Array.isArray(r.box)) r.box = [];
+    let n = 0;
+    mem.boxed.forEach(x => {
+      if(r.box.some(y => y.text === x.text)) return;
+      r.box.push({ id:newId(), text:x.text, item:x.item, at:Date.now(), threadId:th.id, threadName:th.name }); n++;
+    });
+    if(n){ await putOne("rooms", r); if(!memoryPanel.hidden && current.roomId === roomId) await drawMemory(); }
+    return n;
+  }
+  function drawBox(room){
+    const f = el("div", "field"), all = room.box || [];
+    f.appendChild(el("h3", "", "📦 記憶の箱（" + all.length + "）"));
+    f.appendChild(el("p", "", "会話中に ⛵️ " + room.name + " が「覚えておきたい」と思ったことが、ここに入ります。項目に入れるまでは、AIに伝わりません。いそがなくて大丈夫です。"));
+    const tg = el("div", "bar");
+    tg.appendChild(btn("small", room.boxOff ? "箱に入れてもらう：オフ" : "箱に入れてもらう：オン", () => editRoom(room.id, r => { if(r.boxOff) delete r.boxOff; else r.boxOff = true; })));
+    f.appendChild(tg);
+    if(!all.length) f.appendChild(el("p", "", "いまは、からっぽです。"));
+    const change = (x, fn) => editRoom(room.id, r => { const y = (r.box || []).find(z => z.id === x.id); if(y) fn(y, r); });
+    const drop = (y, r) => { r.box = r.box.filter(z => z !== y); };
+    const put = (x, id, title) => change(x, (y, r) => {
+      const now = Date.now();
+      if(!Array.isArray(r.memories)) r.memories = [];
+      let it = id ? r.memories.find(m => m.id === id) : null;
+      if(!it){ it = { id:newId(), title:title, text:"", show:false, mode:"need", createdAt:now, updatedAt:now }; r.memories.push(it); }
+      it.text = ((it.text || "").trim() ? it.text.replace(/\s+$/, "") + "\n\n" : "") + "（" + dayName(y.at) + " " + r.name + "）\n" + y.text;
+      it.updatedAt = now; drop(y, r);
+      toast("メモ「" + it.title + "」に入れました");
+    });
+    const card = x => {
+      const c = el("div", "pcard");
+      c.appendChild(el("p", "", dayTime(x.at) + (x.threadName ? " ・ 会話：" + x.threadName : "")));
+      c.appendChild(el("p", "dtext", x.text));
+      const bar = el("div", "bar");
+      bar.appendChild(btn("small", "項目に入れる", () => {
+        const box2 = openPick("どの項目に入れますか？", "選んだ項目のいちばん下に足します。あとで「編集」から直せます。");
+        const ms = (room.memories || []).slice().sort((a, b) => (b.title === x.item) - (a.title === x.item));
+        ms.forEach(m => box2.appendChild(choice(m.title, (m.title === x.item ? "⛵️ " + room.name + " のおすすめ ・ " : "") + MODE_NAME[memMode(m)], false, () => { closePick(); return put(x, m.id); })));
+        box2.appendChild(btn("add", "＋ 新しい項目", async () => {
+          const v = await dialog({ text:"新しい項目の名前\n（見せ方は「必要なとき」で作ります。あとで変えられます）", input:true, value:ms.some(m => m.title === x.item) ? "" : x.item || "", yes:"作って入れる" });
+          if(!v) return;
+          closePick(); await put(x, null, v);
+        }));
+      }));
+      bar.appendChild(btn("small", "直す", async () => {
+        const r = await dialog({ text:"箱の中身", area:true, value:x.text, yes:"直す" });
+        if(r && r.text.trim()) await change(x, y => { y.text = r.text.trim(); });
+      }));
+      bar.appendChild(btn("small", x.hold ? "保留をやめる" : "保留", () => change(x, y => { if(y.hold) delete y.hold; else y.hold = true; })));
+      bar.appendChild(btn("small danger", "削除", async () => {
+        if(await dialog({ text:"箱から、これを削除しますか？\n元に戻せません。\n\n" + x.text.slice(0, 120), yes:"削除する" })) await change(x, drop);
+      }));
+      c.appendChild(bar);
+      return c;
+    };
+    all.filter(x => !x.hold).slice().reverse().forEach(x => f.appendChild(card(x)));
+    const held = all.filter(x => x.hold);
+    if(held.length){
+      const d = el("details", "fold");
+      d.open = holdOpen; d.addEventListener("toggle", () => { holdOpen = d.open; });
+      d.appendChild(el("summary", "", "保留（" + held.length + "）"));
+      held.slice().reverse().forEach(x => d.appendChild(card(x)));
+      f.appendChild(d);
+    }
+    return f;
+  }
+  let holdOpen = false;
+
+  /* 思い出 */
+  const inRange = (ms, s) => ms.filter(m => m.createdAt > (s.from || 0) && m.createdAt <= s.to);
+  const srcLine = src => (src || []).map(s => s.name + "（" + s.n + "件）").join("、");
+  // ログを選ぶ小窓。押した順に ①② と番号が付く
+  async function pickLogs(){
+    const room = await getRoom(current.roomId);
+    if(!room || grp) return;
+    if(sideJob){ toast("いま、別の下書きを書いているところです"); return; }
+    const syn = synOf(room), rows = [];
+    for(const t of (await threadsOf(room.id)).sort((a, b) => a.createdAt - b.createdAt)){
+      const ms = await msgsOf(t.id);
+      if(!ms.length) continue;
+      const to = ms[ms.length - 1].createdAt;
+      const done = syn.parts.reduce((v, p) => (p.src || []).reduce((w, s) => s.id === t.id ? Math.max(w, s.to) : w, v), 0);
+      const rest = ms.filter(m => m.createdAt > done).length;
+      rows.push({ t:t, all:ms.length, done:done, src:{ id:t.id, name:t.name, from:rest ? done : 0, to:to, n:rest || ms.length }, rest:rest });
+    }
+    if(!rows.length){ await tell("まだ、読めるログがありません。"); return; }
+    const sel = [];
+    const box2 = openPick("どのログから、思い出を書いてもらう？", "いくつでも選べます。選んだ順番に書きます。" + (syn.parts.length ? "\n" + partName(syn.parts.length) + " の下書きになります。" : "\n「本体」の下書きになります。"));
+    const go = btn("go", "", async () => {
+      if(!sel.length){ toast("ログを選んでね"); return; }
+      closePick(); await askSyn(room.id, sel.map(r => r.src), "", "");
+    });
+    const cards = [];
+    const paint = () => {
+      cards.forEach(c => {
+        const i = sel.indexOf(c.r), b = c.b.querySelector(".mname");
+        b.firstChild.nodeValue = (i >= 0 ? "☑ " + (i + 1) + "．" : "☐ ") + c.r.t.name;
+        c.b.classList.toggle("now", i >= 0);
+      });
+      go.textContent = sel.length ? "この" + sel.length + "個で書いてもらう（モデルを選ぶ）" : "ログを選んでください";
+    };
+    rows.forEach(r => {
+      const sub = !r.done ? r.all + "件" : r.rest ? "思い出に入っています。そのあとの " + r.rest + "件だけ読みます" : "もう思い出に入っています（" + r.all + "件）";
+      const b = choice(r.t.name, sub, false, () => { const i = sel.indexOf(r); if(i >= 0) sel.splice(i, 1); else sel.push(r); paint(); });
+      cards.push({ r:r, b:b }); box2.appendChild(b);
+    });
+    box2.appendChild(go); paint();
+  }
+  const synReq = (name, before, title, log, k, total) => (before ? "＜前の思い出＞\n" + before + "\n\n" : "") + "＜過去の会話「" + title + "」" + (total > 1 ? "（長いので " + total + "つに分けたうちの " + k + "つめ）" : "") + "＞\n\n" + log
+    + "\n\n＜ここまで＞\n\n上の会話を読み返して、いつもの口調で思い出として書きとめてください。心に残った出来事、そのとき思ったこと、言えなかったことも含めて書いていいです。400文字くらいまでにしてください。会話になかったことは書かないでください。"
+    + (before ? "前の思い出に書いたことは、くり返さないでください。" : "") + "思い出の本文だけを書いてください。";
+  // src の会話を読んで、思い出の下書きを書いてもらう。partId があれば、その部分の作り直し
+  async function askSyn(roomId, src, partId, gid){
+    const room = await getRoom(roomId);
+    if(!room) return;
+    if(sideJob){ toast("いま、別の下書きを書いているところです"); return; }
+    const syn = synOf(room), at = partId ? syn.parts.findIndex(p => p.id === partId) : syn.parts.length;
+    const before = syn.parts.slice(0, at < 0 ? syn.parts.length : at).map(p => p.text).join("\n\n");
+    const jobs = [];
+    for(const s of src){
+      const ms = inRange(await msgsOf(s.id), s);
+      if(ms.length) jobs.push({ s:s, lines:ms.map(m => (m.role === "ai" ? room.name : myName()) + "：\n" + ((m.text || "") + (m.files && m.files.length ? "\n" + attMemo(m.files) : "")).trim()) });
+    }
+    if(!jobs.length){ await tell("元のログが見つかりませんでした。\n（会話を削除すると、そこからは作り直せません）"); return; }
+    if(jobs.length < src.length && !await dialog({ text:"元のログのうち、" + (src.length - jobs.length) + "個が見つかりません。\nのこっている分だけで書いてもらいますか？", yes:"書いてもらう" })) return;
+    const persona = mainOf(room).text || "";
+    const split = (lines, cap) => {
+      const out = [[]]; let n = 0;
+      lines.forEach(x => { if(n && n + x.length + 2 > cap){ out.push([]); n = 0; } out[out.length - 1].push(x); n += x.length + 2; });
+      return out.map(a => a.join("\n\n"));
+    };
+    const capOf = m => Math.floor(logCap(m) * .85);
+    const chars = jobs.reduce((n, j) => n + j.lines.reduce((a, x) => a + x.length + 2, 0), 0);
+    const label = partId ? partName(at) + " の作り直し" : partName(at);
+    await pickWriter("どのモデルに書いてもらう？", label + " ・ ログ" + jobs.length + "個（約" + manJi(chars) + "文字）。下書きとして出ます。口調は、いつも話しているモデルがいちばん近くなります。",
+      m => jobs.reduce((n, j) => n + split(j.lines, capOf(m)).reduce((a, x) => a + ((x.length + persona.length + before.length + 600) * LOG_TOKENS * m.pin + 1500 * m.pout) / 1e6, 0), 0),
+      m => sideRun({ kind:"syn", roomId:roomId, label:"思い出を書いています", work:async (signal, say) => {
+        const texts = [], used = [];
+        let usd = 0, note = "", err = null;
+        try{
+          for(let i = 0; i < jobs.length; i++){
+            const j = jobs[i], bits = split(j.lines, capOf(m)), got = [];
+            for(let k = 0; k < bits.length; k++){
+              say("思い出を書いています（" + (jobs.length > 1 ? (i + 1) + "／" + jobs.length : "") + "「" + j.s.name + "」" + (bits.length > 1 ? " " + (k + 1) + "／" + bits.length : "") + "）");
+              const r = await askOnce(m, persona, synReq(room.name, [before].concat(texts, got).filter(Boolean).join("\n\n"), j.s.name, bits[k], k + 1, bits.length), signal);
+              usd += r.usd || 0; got.push(r.text.trim());
+              if(r.cut) note = "長くて、途中で切れたところがあります。";
+            }
+            texts.push("■ " + j.s.name + "\n" + got.join("\n\n")); used.push(j.s);
+          }
+        }catch(e){ err = e; }
+        if(!texts.length) throw err || trouble("書いてもらえませんでした。もう一度ためしてください。");
+        if(err) note += "「" + jobs[used.length].s.name + "」の手前で止まったので、書けた分だけです。";
+        const now = await getRoom(roomId);
+        if(!now) return "";
+        synOf(now).drafts.push({ id:newId(), gid:gid || newId(), part:partId || "", text:texts.join("\n\n"), src:used, model:m.id, usd:usd, at:Date.now(), note:note });
+        await putOne("rooms", now);
+        return err ? "途中までの下書きができました" : "下書きができました";
+      } }));
+  }
+  function drawSyn(room){
+    const syn = synOf(room), f = el("div", "field");
+    const len = syn.parts.reduce((n, p) => n + p.text.length, 0);
+    const h = el("h3", "", synName(room));
+    f.appendChild(h);
+    f.appendChild(el("p", "", "ログを選んで、⛵️ " + room.name + " に書いてもらいます。1回目が「本体」、次からは「追加①②…」です。下書きを見て、足すかどうかを決めてください。"));
+    f.appendChild(el("p", "", "見せ方：" + MODE_NAME[syn.mode] + "　／　長さ：およそ " + len.toLocaleString() + " 文字"));
+    const top = el("div", "bar");
+    top.appendChild(btn("small", "見せ方を変える", () => {
+      const box2 = openPick("思い出の見せ方", "");
+      [["always", "毎回、全部をAIに伝える"], ["need", "ふだんは名前だけ。AIが必要なときに自分で開く"], ["off", "AIには伝えない。取っておくだけ"]].forEach(o => {
+        box2.appendChild(choice(MODE_NAME[o[0]], o[1], syn.mode === o[0], () => { closePick(); return editRoom(room.id, r => { synOf(r).mode = o[0]; }); }));
+      });
+    }));
+    top.appendChild(btn("small", syn.parts.length ? "自分で書いて足す" : "自分で書く", async () => {
+      const r = await dialog({ text:"思い出の " + partName(syn.parts.length), area:true, value:"", yes:"保存する" });
+      if(r && r.text.trim()) await editRoom(room.id, x => { synOf(x).parts.push({ id:newId(), text:r.text.trim(), src:[], model:"", at:Date.now() }); });
+    }));
+    top.appendChild(btn("small", "名前を変える", async () => {
+      const v = await dialog({ text:"この画面の名前\n（AIに渡す見出しも、この名前になります）", input:true, value:synName(room), yes:"変える" });
+      if(v && String(v).trim()) await editRoom(room.id, r => { synOf(r).title = String(v).trim().slice(0, 20); });
+    }));
+    f.appendChild(top);
+    syn.parts.forEach((p, i) => {
+      const c = el("div", "pcard" + (i ? "" : " main"));
+      c.appendChild(el("h4", "", partName(i)));
+      c.appendChild(el("p", "", dayName(p.at) + (p.model ? " ・ " + modelName(p.model) : " ・ 自分で書いた") + (p.src && p.src.length ? " ・ 読んだログ：" + srcLine(p.src) : "")));
+      c.appendChild(el("p", "dtext", p.text));
+      const one = fn => editRoom(room.id, r => { const q = synOf(r).parts.find(x => x.id === p.id); if(q) fn(q, r); });
+      const bar = el("div", "bar");
+      bar.appendChild(btn("small", "編集", async () => {
+        const r = await dialog({ text:"思い出の " + partName(i), area:true, value:p.text, yes:"保存する" });
+        if(r && r.text.trim()){ await one(q => { q.text = r.text.trim(); }); toast("保存しました"); }
+      }));
+      if(p.src && p.src.length) bar.appendChild(btn("small", "作り直す", () => askSyn(room.id, p.src, p.id, "")));
+      if(p.prev) bar.appendChild(btn("small", "前の中身に戻す", async () => {
+        if(await dialog({ text:partName(i) + " を、入れかえる前の中身に戻しますか？\n（もう一度押せば、いまの中身にもどります）\n\n" + p.prev.text.slice(0, 160) + (p.prev.text.length > 160 ? "…" : ""), yes:"戻す" }))
+          await one(q => { const o = q.prev; q.prev = { text:q.text, model:q.model, src:q.src, at:q.at }; q.text = o.text; q.model = o.model; q.src = o.src; q.at = o.at; });
+      }));
+      bar.appendChild(btn("small danger", "削除", async () => {
+        if(await dialog({ text:"思い出の " + partName(i) + " を削除しますか？\n元に戻せません。" + (i < syn.parts.length - 1 ? "\n（うしろの追加は、番号が1つずつ前にずれます）" : ""), yes:"削除する" }))
+          await one((q, r) => { const s = synOf(r); s.parts = s.parts.filter(x => x !== q); });
+      }));
+      c.appendChild(bar); f.appendChild(c);
+    });
+    syn.drafts.forEach(d => {
+      const mates = syn.drafts.filter(x => x.gid === d.gid), old = d.part ? syn.parts.findIndex(p => p.id === d.part) : -1;
+      const name = old >= 0 ? partName(old) : partName(syn.parts.length);
+      const c = el("div", "pcard main draft"), h4 = el("h4", "", name + (old >= 0 ? " の作り直し" : ""));
+      h4.appendChild(el("span", "off", "下書き" + (mates.length > 1 ? " " + (mates.indexOf(d) + 1) + "／" + mates.length : "")));
+      c.appendChild(h4);
+      c.appendChild(el("p", "", dayTime(d.at) + " ・ " + modelName(d.model) + (d.usd ? " ・ " + yen(d.usd) : "") + " ・ 読んだログ：" + srcLine(d.src)));
+      if(d.note) c.appendChild(el("p", "", "⚠️ " + d.note));
+      c.appendChild(el("p", "dtext", d.text));
+      const bar = el("div", "bar");
+      bar.appendChild(btn("small", old >= 0 ? "これに入れかえる" : syn.parts.length ? "追加する" : "本体にする", async () => {
+        if(mates.length > 1 && !await dialog({ text:"この下書きに決めますか？\n見くらべていた、ほかの下書き " + (mates.length - 1) + "個は消えます。", yes:"これに決める" })) return;
+        await editRoom(room.id, r => {
+          const s = synOf(r), p = old >= 0 ? s.parts.find(x => x.id === d.part) : null;
+          if(p){ p.prev = { text:p.text, model:p.model, src:p.src, at:p.at }; p.text = d.text; p.model = d.model; p.src = d.src; p.at = d.at; }
+          else s.parts.push({ id:newId(), text:d.text, src:d.src, model:d.model, at:d.at });
+          s.drafts = s.drafts.filter(x => x.gid !== d.gid);
+        });
+        toast("思い出に入れました");
+      }));
+      bar.appendChild(btn("small", "直す", async () => {
+        const r = await dialog({ text:"思い出の下書き", area:true, value:d.text, yes:"直す" });
+        if(r && r.text.trim()) await editRoom(room.id, x => { const q = synOf(x).drafts.find(y => y.id === d.id); if(q) q.text = r.text.trim(); });
+      }));
+      bar.appendChild(btn("small", "もう1つ書いてもらって、くらべる", () => askSyn(room.id, d.src, old >= 0 ? d.part : "", d.gid)));
+      bar.appendChild(btn("small danger", "いらない", async () => {
+        if(await dialog({ text:"この下書きを消しますか？\n元に戻せません。", yes:"消す", no:"のこす" })) await editRoom(room.id, x => { const s = synOf(x); s.drafts = s.drafts.filter(y => y.id !== d.id); });
+      }));
+      c.appendChild(bar); f.appendChild(c);
+    });
+    if(sideJob && sideJob.kind === "syn" && sideJob.roomId === room.id) f.appendChild(sideJob.el);
+    else f.appendChild(btn("go", "ログを選んで、書いてもらう", pickLogs));
+    return f;
+  }
+
+  const msgsOf = async id => (await ask(db.transaction("messages").objectStore("messages").index("threadId").getAll(id))).sort((a, b) => a.createdAt - b.createdAt);
+  const countOf = id => ask(db.transaction("messages").objectStore("messages").index("threadId").count(id));
+  async function digestRows(room){
+    const out = [];
+    for(const t of await threadsOf(room.id)) out.push({ t:t, n:await countOf(t.id) });
+    return out;
+  }
+  async function askDigest(ids){
+    const room = await getRoom(current.roomId);
+    if(!room || grp || !ids.length) return;
+    if(sideJob){ toast("いま、別の下書きを書いているところです"); return; }
+    const jobs = [];
+    for(const id of ids){
+      const t = await getOne("threads", id), ms = t ? await msgsOf(id) : [];
+      if(!ms.length) continue;
+      jobs.push({ id:id, name:t.name, n:ms.length, log:ms.map(m => (m.role === "ai" ? room.name : myName()) + "：\n" + ((m.text || "") + (m.files && m.files.length ? "\n" + attMemo(m.files) : "")).trim()).join("\n\n") });
+    }
+    if(!jobs.length){ await tell("まだ発言のない会話です。"); return; }
+    const persona = mainOf(room).text || "";
+    const chars = jobs.reduce((s, j) => s + j.log.length, 0);
+    await pickWriter("どのモデルに、目次を書いてもらう？", (jobs.length === 1 ? "会話「" + jobs[0].name + "」" : "会話 " + jobs.length + "個") + "（合わせて約" + manJi(chars) + "文字）を読んで、1〜2文の目次を下書きします。短い文なので、安いモデルでもだいじょうぶだと思います。",
+      m => jobs.reduce((s, j) => s + ((Math.min(j.log.length, logCap(m)) + persona.length + 400) * LOG_TOKENS * m.pin + 700 * m.pout) / 1e6, 0),
+      m => sideRun({ kind:"digest", roomId:room.id, label:"目次を書いています", work:async (signal, say) => {
+        for(let i = 0; i < jobs.length; i++){
+          const j = jobs[i], cap = logCap(m);
+          if(jobs.length > 1) say("目次を書いています（" + (i + 1) + "／" + jobs.length + "「" + j.name + "」）");
+          const log = j.log.length <= cap ? j.log : j.log.slice(0, cap / 2) + "\n\n（中略）\n\n" + j.log.slice(-cap / 2);
+          const r = await askOnce(m, persona, "＜過去の会話「" + j.name + "」＞\n\n" + log + "\n\n＜ここまで＞\n\n上の会話に、あとで見つけるための短い目次を付けてください。思い出す手がかりになる言葉を入れて、いつもの言い方で、1〜2文で書いてください。目次の文だけを書いてください。", signal);
+          const t = await getOne("threads", j.id);
+          if(!t) continue;
+          t.digestDraft = { text:r.text.replace(/\s+/g, " ").trim().slice(0, 300), n:j.n };
+          await putOne("threads", t);
+        }
+        return "目次の下書きができました";
+      } }));
+  }
+  let digOpen = false;
+  function drawDigest(room, rows){
+    const f = el("details", "field fold");
+    f.open = digOpen; f.addEventListener("toggle", () => { digOpen = f.open; });
+    f.appendChild(el("summary", "", "会話の目次（" + rows.filter(r => r.t.digest).length + "／" + rows.length + "）" + (rows.some(r => r.t.digestDraft) ? " ・ 下書きあり" : "")));
+    f.appendChild(el("p", "", "会話ごとの、短い「どんな話だったか」です。別の会話で話しているとき、名前といっしょに毎回伝えます。⛵️ " + room.name + " が気になったら、自分から読み返したいと言います（開く前に、かならず聞きます）。"));
+    if(sideJob && sideJob.kind === "digest" && sideJob.roomId === room.id) f.appendChild(sideJob.el);
+    const put = async (id, fn) => { const t = await getOne("threads", id); if(t){ fn(t); await putOne("threads", t); } };
+    const accept = t => { t.digest = t.digestDraft.text; t.digestN = t.digestDraft.n; delete t.digestDraft; };
+    const none = rows.filter(r => r.n && !r.t.digest && !r.t.digestDraft), drafts = rows.filter(r => r.t.digestDraft);
+    const top = el("div", "bar");
+    if(drafts.length > 1) top.appendChild(btn("small", "下書きを全部これにする（" + drafts.length + "）", async () => { for(const r of drafts) await put(r.t.id, accept); await drawMemory(); toast("目次に入れました"); }));
+    if(none.length > 1 && !(sideJob && sideJob.kind === "digest")) top.appendChild(btn("small", "まだの分を、まとめて書いてもらう（" + none.length + "）", () => askDigest(none.map(r => r.t.id))));
+    if(top.childNodes.length) f.appendChild(top);
+    rows.forEach(r => {
+      const t = r.t, dr = t.digestDraft, c = el("div", "pcard" + (dr ? " main" : ""));
+      const h = el("h4", "", t.name);
+      h.appendChild(el("span", dr || !t.digest ? "off" : "", dr ? "下書き" : t.digest ? "目次あり" : "まだ"));
+      c.appendChild(h);
+      const more = t.digest && !dr ? r.n - (t.digestN || 0) : 0;
+      c.appendChild(el("p", "", r.n + "件" + (more >= 20 ? "（目次を書いたあと、" + more + "件ふえています）" : "")));
+      if(dr || t.digest) c.appendChild(el("p", "dtext", dr ? dr.text : t.digest));
+      const bar = el("div", "bar");
+      if(dr) bar.appendChild(btn("small", "これにする", async () => { await put(t.id, accept); await drawMemory(); }));
+      bar.appendChild(btn("small", dr || t.digest ? "直す" : "自分で書く", async () => {
+        const v = await dialog({ text:"会話「" + t.name + "」の目次\n（1〜2文くらい。空にして保存すると、目次を消します）", area:true, value:dr ? dr.text : t.digest || "", yes:"保存する" });
+        if(!v) return;
+        const s = v.text.replace(/\s+/g, " ").trim();
+        await put(t.id, x => { delete x.digestDraft; if(s){ x.digest = s; x.digestN = r.n; }else{ delete x.digest; delete x.digestN; } });
+        await drawMemory();
+      }));
+      if(r.n) bar.appendChild(btn("small", dr || t.digest ? "もう一度書いてもらう" : "書いてもらう", () => askDigest([t.id])));
+      if(dr) bar.appendChild(btn("small danger", "いらない", async () => { await put(t.id, x => { delete x.digestDraft; }); await drawMemory(); }));
+      c.appendChild(bar); f.appendChild(c);
+    });
+    return f;
+  }
+
   // 日記のお願いの文（ふつうの部屋と、集まりの部屋で、同じものを使う）
   // 日記のお願い（版 3.6）。使う人の文面。決まりは増やさない。気持ちや書き方は、ペルソナにまかせる。
   const diaryReq = (name, mark) => "ここまでの会話を、いつもの口調で日記に書きとめてください。心に残った出来事、思ったこと、言えなかったことも含めて書いていいです。"
@@ -3580,7 +4083,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
   const memBtn = document.getElementById("openMemory");
   const libFile = document.getElementById("libFile");
   const ALL = "all", LIB = "書庫：";
-  const meOf = g => ((g && g.me) || "").trim() || "ユーザー";
+  const meOf = g => ((g && g.me) || "").trim() || myName();
   const freshGroup = async () => { if(grp){ const g = await getRoom(grp.id); if(g) grp = g; } return grp; };
   async function loadThread(id){
     const all = await ask(db.transaction("messages").objectStore("messages").index("threadId").getAll(id));
@@ -3601,7 +4104,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     promptTop.hidden = g; modelBtn.hidden = g; promptChip.hidden = g;     // Room では、みんな「いつもの」で話すので、📝 は出さない
     callBtn.hidden = !g; whoRow.hidden = !g;
     document.getElementById("openRoomList").hidden = g;     // Room では、会話を分けない（カラーと保存・コピーは、そのまま出す）
-    memBtn.textContent = g ? "書庫" : "記憶";
+    memBtn.textContent = g ? "書庫" : "メモ";
   }
   // 入力欄の上の「次に返事する人」
   async function showWho(){
@@ -3827,17 +4330,20 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       const noOpen = /gemma/i.test(model.id);
       const others = (await getAll("threads")).filter(t => t.id !== threadId && (t.roomId === pid || (t.members && t.members.some(x => x.roomId === pid))));
       const mem = memFor(P, others, needMemories(g).map(m => ({ title:LIB + m.title, text:m.text })));
+      if(mem && run && run.auto) mem.quiet = true;
+      if(mem) mem.model = model;
       if(mem && noOpen && mem.titles.length) mem.failed = true;
       shown = await fillParts(turns);
       const names = (await membersOf(th)).map(x => x.room.name);
-      const r = await ASK[model.by](model, key, groupSystem(P, th, g, names, !!mem && !noOpen, mem ? mem.rooms : []), turns, ctl.signal,
+      const r = await ASK[model.by](model, key, groupSystem(P, th, g, names, !!mem && !noOpen, mem ? mem.roomLines : []), turns, ctl.signal,
         Object.assign({}, opt, { mem:(mem && !noOpen) ? mem : null, cache:true }));
       const m = { id:newId(), threadId:threadId, roomId:groupId, role:"ai", text:dropName(r.text, P.name), createdAt:Date.now(),
         speaker:pid, speakerName:P.name,
         model:model.id, usage:r.usage, usd:r.usd, cut:r.cut, thinking:r.thinking || "", searches:r.searches || 0,
         queries:r.queries || [], sources:r.sources || [], promptName:"",
-        opened:mem ? mem.opened.slice() : [], logsRead:mem ? mem.logs.slice() : [], memFail:!!(mem && mem.failed) };
+        opened:mem ? mem.opened.slice() : [], logsRead:mem ? mem.logs.slice() : [], memFail:!!(mem && mem.failed && (mem.titles.length || mem.rooms.length)) };
       if(shown.n) m.sawFiles = shown.n;
+      try{ const bx = await saveBox(pid, mem, th); if(bx) m.boxed = bx; }catch(e){}
       await saveMessage(m);
       await addUsage(r.usd, model.by);
       for(const id of shown.ids){
