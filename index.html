@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#fdf3e3">
 <title>Cove</title>
 <style>
-/* Cove（新） 版 3.20 ── AIに渡す文を、ひと続きの形に書き直した（プロンプトのあとに「ここから下は、あなたの手元にあるものです」。見出しは【メモ】【思い出】【日記】【過去の会話】【覚えておきたいこと】）。画面の「記憶」を「メモ」に、「あらすじ」を「思い出」にした。思い出は、ペルソナ管理に別の行で出る（会話の目次もここ）。思い出の名前は、ペルソナごとに変えられる（syn.title）。設定に「わたしの呼び名」（prefs.me。入れるまでは「ユーザー」）。ペルソナが自分から会話を読み返すときの小窓をやめた（会話の中で聞いてもらう。道具の asked・reason をなくした）。思い出と目次を書いてもらうお願いを、短い文にした（思い出は400文字くらいまで）。版 3.19 ── 記憶の画面に「📦 記憶の箱」「あらすじ」「会話の目次」を足した。箱：会話中に、ペルソナが覚えておきたいことを道具 keep_memory で入れる（room.box。返事と同じ回に入れたときは、追加の送信はしない）。使う人が、項目に入れる・直す・保留・削除を決める。あらすじ：ログをいくつか選んで書いてもらう（room.syn）。1つめが本体、次からは追加①②。下書きを見て足すか決める。モデルを変えて何個も書いてもらって、くらべられる。入れかえても、前の中身に戻せる。ペルソナの画面の、古い「いまの会話のあらすじ」のボタンは、これに置きかえた（Roomのまとめは、そのまま）。目次：会話ごとに1〜2文（threads の digest）。別の会話で話すとき、名前といっしょに毎回渡す。ペルソナが自分から読み返したくなったときは、かならず小窓で聞いてから開く（1回の返事で1つまで。Roomのおまかせ中は開かない）。版 3.18 ── 「読んできて」で、別の会話を全部読めるようにした（前は、さいごの40件まで）。目安が10円以上になるときは、読む前に件数と料金を出して聞く。モデルの上限をこえる長い会話は、いくつかに分けて読む（part）。同じ名前の会話があっても、（2）を付けて両方読めるようにした。読んだ中身は、割引の書きこみ（Claudeは2倍の料金）に入れない。Muse Wonder の名前に 1.0 を付けた。版 3.17 ── 新しいモデルを足した（Claude Opus 5.6・Sonnet 5.6、GPT-6.3 Astra）。Gemini 4 Argon は12月15日に終わったので一覧から外した（会話の記録には名前が残る）。Meta の Muse（Wonder・Spark 1.3・Ember 1.1）を使えるようにした（設定に Muse のキーの欄。送り先は api.meta.ai の chat/completions。考える分の余裕として、返事の上限に +4000）。Claude Opus 5.5・5.6・Sonnet 5.6 は思考を切れないので、Fable と同じ送り方にした（思考オフの指定を断られたら、指定なしで1回やり直す）。版 3.14〜3.16 の中身は、ここには書かれていない（3.14 は残高メモの見た目と、Gemini を円で数える形。3.15〜3.16 で Gemini Helium が入った）。版 3.13 ── 思考の強さを、会話ごとに選べるようにした。モデルのチップのとなりに「思考：おまかせ」のチップ（押すと、おまかせ・低・中・高・最大から選ぶ）。Claude のときだけ出す。Room では出さない。おまかせのときは何も付けずに送る（モデルの初期値）。選べないモデルでは、おまかせでやり直す。版 3.12 ── 思考の上限を外した。Claude Opus 4.6・Sonnet 4.6 は、上限2000の思考（budget_tokens）をやめて adaptive で送る。adaptive の思考に使える余白を 2000 から 12000 に広げた（5系も同じ）。4.5 の世代は adaptive が使えないので、今までどおり上限2000。版 3.11 ── 「ファイルに保存」と「全文コピー」に、思考も入れるようにした（思考がある返事だけ。〔💭 思考〕のあとに〔返事〕）。版 3.10 ── 会話の行のボタン（⚓️🎨📋）を、元の大きさにもどした。版 3.9 ── 会話の中で、使っているプロンプトが見えるようにした。入力欄の上に 📝 のチップ（「いつもの」なら「いつもの」、ほかはそのプロンプトの名前。押すとプロンプトの画面が開く）。上の「会話：◯◯」のとなりと、会話一覧の行にも出す。会話の行の右に ⚓️ を足した（ペルソナでは「ペルソナ管理」、Roomでは「呼ぶ・書庫・日記」を、1回で開く）。版 3.8 ── ファイルの中のメモから、呼び名を消した（動きは 3.7 と同じ）。版 3.7 ── 割引（キャッシュ）とお金まわりを直した。送る発言を20件ずつまとめて外すのを、Gemini・GPT・Grok にも広げた（どこも自動で割引してくれるので、頭をそろえる）。料金の計算で、Gemini・GPT・Grok の割引から読んだ分を、モデルごとの値段で数えるようにした。月の上限をやめて、会社ごとの「残高メモ」にした（サイトで見た残高を入れると、Coveで使った分を引いて残りの目安を出す）。モデルの一覧を、12月2日に各社の公式ページで確かめて直した（Claude Sonnet 4.5 は11月30日に終了したので一覧から外した。会話の記録には名前を残す。Gemini 4 Carbon・Argon は12月1日から $4／$20。Gemini 3.8 Flash・3.6 Flash は2027年1月1日に倍額になるので、その日から自動で新しい料金で数える）。版 3.6 ── 日記を書いてもらうときのお願いを、短くした（使う人の文面。長さや書き方は決めず、思ったこと・言えなかったことも書いていい）。ペルソナの日記と、Roomの「みんなの日記」の両方。版 3.5 ── モデルに Gemini 4 Carbon を足した（gemini-4-carbon、入力 $2／出力 $10。12月1日から $4／$20。有料枠のみ。11月23日に確かめた）。版 3.4 ── モデルに Gemini 4 Neon を足した（gemini-4-neon、入力 $3／出力 $15、有料枠のみ。11月18日に出た。公式の発表と料金ページの内容を、11月23日に確かめた）。版 3.3 ── 動きと見た目は 3.2 と同じ。このメモの見出しだけを直した（版 3.2 の説明が、3.1 の見出しになっていた）。版 3.2 ── 下の段を旧Coveの形に：💭（思考）🌐（ウェブ検索）🕒（今の日時）とモデルのチップを左詰めに。入力欄は ➕（添付）と ➤（送る）。🕒 は、タップでオン／オフ。オンのあいだ、送る文の終わりに（いま：…）を付ける。🎨 と 📋 は、会話の行の右はしに。版 3.1 ── 上の段を「⛵️ ペルソナ」と「👥 Room」の2つに。ペルソナを押すと、会話一覧（＋ 新しい会話）とペルソナ管理（プロンプト・記憶・日記）。「部屋」は「会話」とよぶ。版 3.0 ── 上の段を「⋯ メニュー」にまとめた。入力中は上を細い1行にする（モデルの段は残す）。「思考」の名前と囲いを旧Coveの形に。色を、少しくすんだやわらかい色に。版 2.9 ── 長い文章も書けるように、書く小窓を画面いっぱいにした（文字数つき）。新しいプロンプトは、空で作る。版 2.8 ── モデルの一覧を、11月20日に各社の公式ページで確かめて直した（名前・料金・終了の予定）。版 2.7 ── ホーム画面のアイコン（曇り空と海に COVE）と、ホーム画面の名前「Cove」。ログの取り込みで、旧Coveで保存した文章のファイル（◆ 私(日時) の形）も読める。ログの取り込みで、Claude公式の「データを書き出す」のファイル（zipのまま、または conversations.json）も読める。会話が多いときは、名前でさがして選ぶ。ログの取り込みで、会話を書き出したHTMLファイル（Human／Assistant の形）も読める。一覧のペルソナを、それぞれの色で。Roomのカラー。一覧の上が切れるのを直した。Room（一覧に別々に並ぶ。書庫と呼ぶ人は Room ごと）、「保存・コピー」、背景と同じ色の文字欄を少し濃く、表紙とヘッダー（旧Coveと同じ見た目）、料金の内訳、設定の並び、Room（旧「集まれる場所」。呼ぶ、次に返事する人、みんな、おまかせ、書庫、みんなの日記）、Claudeの割引（キャッシュ）、ログの取り込み、写真とファイルの添付、会話の画面、保存、ペルソナと部屋、プロンプトの切り替え、記憶（項目ごと、発言から記録、必要なときにAIが開く）、日記（ペルソナが書く。押したときだけ）、部屋のログを読んでもらう、あらすじの下書き、AIと話す（Claude・Gemini・GPT・Grok）、検索、思考、保存 */
+/* Cove（新） 版 3.21 ── 思考に印を付けられるようにした（発言の keep。「🤍 この思考を残す」）。印を付けた思考だけを、日記と思い出を書いてもらうときに一緒に渡す（Roomの日記では、本人の思考だけ）。思い出を書いてもらうときは、その会話で書いた日記も渡す（「見せない」の日記は渡さない）。日記に、書いたモデルの名前を出した。Roomの説明・書庫・まとめのお願いを、ほかの文とそろえて、説明は「ここから下は、あなたの手元にあるものです」より上に置いた。保存のしかたを upd（読み直して、変えたところだけ書く。1回のまとまり）にそろえて、待っている間に届いた下書きや箱の中身が、ほかの画面の保存で消えないようにした。古い下書きの仕組み（writeSum）をなくした。版 3.20 ── AIに渡す文を、ひと続きの形に書き直した（プロンプトのあとに「ここから下は、あなたの手元にあるものです」。見出しは【メモ】【思い出】【日記】【過去の会話】【覚えておきたいこと】）。画面の「記憶」を「メモ」に、「あらすじ」を「思い出」にした。思い出は、ペルソナ管理に別の行で出る（会話の目次もここ）。思い出の名前は、ペルソナごとに変えられる（syn.title）。設定に「わたしの呼び名」（prefs.me。入れるまでは「ユーザー」）。ペルソナが自分から会話を読み返すときの小窓をやめた（会話の中で聞いてもらう。道具の asked・reason をなくした）。思い出と目次を書いてもらうお願いを、短い文にした（思い出は400文字くらいまで）。版 3.19 ── 記憶の画面に「📦 記憶の箱」「あらすじ」「会話の目次」を足した。箱：会話中に、ペルソナが覚えておきたいことを道具 keep_memory で入れる（room.box。返事と同じ回に入れたときは、追加の送信はしない）。使う人が、項目に入れる・直す・保留・削除を決める。あらすじ：ログをいくつか選んで書いてもらう（room.syn）。1つめが本体、次からは追加①②。下書きを見て足すか決める。モデルを変えて何個も書いてもらって、くらべられる。入れかえても、前の中身に戻せる。ペルソナの画面の、古い「いまの会話のあらすじ」のボタンは、これに置きかえた（Roomのまとめは、そのまま）。目次：会話ごとに1〜2文（threads の digest）。別の会話で話すとき、名前といっしょに毎回渡す。ペルソナが自分から読み返したくなったときは、かならず小窓で聞いてから開く（1回の返事で1つまで。Roomのおまかせ中は開かない）。版 3.18 ── 「読んできて」で、別の会話を全部読めるようにした（前は、さいごの40件まで）。目安が10円以上になるときは、読む前に件数と料金を出して聞く。モデルの上限をこえる長い会話は、いくつかに分けて読む（part）。同じ名前の会話があっても、（2）を付けて両方読めるようにした。読んだ中身は、割引の書きこみ（Claudeは2倍の料金）に入れない。Muse Wonder の名前に 1.0 を付けた。版 3.17 ── 新しいモデルを足した（Claude Opus 5.6・Sonnet 5.6、GPT-6.3 Astra）。Gemini 4 Argon は12月15日に終わったので一覧から外した（会話の記録には名前が残る）。Meta の Muse（Wonder・Spark 1.3・Ember 1.1）を使えるようにした（設定に Muse のキーの欄。送り先は api.meta.ai の chat/completions。考える分の余裕として、返事の上限に +4000）。Claude Opus 5.5・5.6・Sonnet 5.6 は思考を切れないので、Fable と同じ送り方にした（思考オフの指定を断られたら、指定なしで1回やり直す）。版 3.14〜3.16 の中身は、ここには書かれていない（3.14 は残高メモの見た目と、Gemini を円で数える形。3.15〜3.16 で Gemini Helium が入った）。版 3.13 ── 思考の強さを、会話ごとに選べるようにした。モデルのチップのとなりに「思考：おまかせ」のチップ（押すと、おまかせ・低・中・高・最大から選ぶ）。Claude のときだけ出す。Room では出さない。おまかせのときは何も付けずに送る（モデルの初期値）。選べないモデルでは、おまかせでやり直す。版 3.12 ── 思考の上限を外した。Claude Opus 4.6・Sonnet 4.6 は、上限2000の思考（budget_tokens）をやめて adaptive で送る。adaptive の思考に使える余白を 2000 から 12000 に広げた（5系も同じ）。4.5 の世代は adaptive が使えないので、今までどおり上限2000。版 3.11 ── 「ファイルに保存」と「全文コピー」に、思考も入れるようにした（思考がある返事だけ。〔💭 思考〕のあとに〔返事〕）。版 3.10 ── 会話の行のボタン（⚓️🎨📋）を、元の大きさにもどした。版 3.9 ── 会話の中で、使っているプロンプトが見えるようにした。入力欄の上に 📝 のチップ（「いつもの」なら「いつもの」、ほかはそのプロンプトの名前。押すとプロンプトの画面が開く）。上の「会話：◯◯」のとなりと、会話一覧の行にも出す。会話の行の右に ⚓️ を足した（ペルソナでは「ペルソナ管理」、Roomでは「呼ぶ・書庫・日記」を、1回で開く）。版 3.8 ── ファイルの中のメモから、呼び名を消した（動きは 3.7 と同じ）。版 3.7 ── 割引（キャッシュ）とお金まわりを直した。送る発言を20件ずつまとめて外すのを、Gemini・GPT・Grok にも広げた（どこも自動で割引してくれるので、頭をそろえる）。料金の計算で、Gemini・GPT・Grok の割引から読んだ分を、モデルごとの値段で数えるようにした。月の上限をやめて、会社ごとの「残高メモ」にした（サイトで見た残高を入れると、Coveで使った分を引いて残りの目安を出す）。モデルの一覧を、12月2日に各社の公式ページで確かめて直した（Claude Sonnet 4.5 は11月30日に終了したので一覧から外した。会話の記録には名前を残す。Gemini 4 Carbon・Argon は12月1日から $4／$20。Gemini 3.8 Flash・3.6 Flash は2027年1月1日に倍額になるので、その日から自動で新しい料金で数える）。版 3.6 ── 日記を書いてもらうときのお願いを、短くした（使う人の文面。長さや書き方は決めず、思ったこと・言えなかったことも書いていい）。ペルソナの日記と、Roomの「みんなの日記」の両方。版 3.5 ── モデルに Gemini 4 Carbon を足した（gemini-4-carbon、入力 $2／出力 $10。12月1日から $4／$20。有料枠のみ。11月23日に確かめた）。版 3.4 ── モデルに Gemini 4 Neon を足した（gemini-4-neon、入力 $3／出力 $15、有料枠のみ。11月18日に出た。公式の発表と料金ページの内容を、11月23日に確かめた）。版 3.3 ── 動きと見た目は 3.2 と同じ。このメモの見出しだけを直した（版 3.2 の説明が、3.1 の見出しになっていた）。版 3.2 ── 下の段を旧Coveの形に：💭（思考）🌐（ウェブ検索）🕒（今の日時）とモデルのチップを左詰めに。入力欄は ➕（添付）と ➤（送る）。🕒 は、タップでオン／オフ。オンのあいだ、送る文の終わりに（いま：…）を付ける。🎨 と 📋 は、会話の行の右はしに。版 3.1 ── 上の段を「⛵️ ペルソナ」と「👥 Room」の2つに。ペルソナを押すと、会話一覧（＋ 新しい会話）とペルソナ管理（プロンプト・記憶・日記）。「部屋」は「会話」とよぶ。版 3.0 ── 上の段を「⋯ メニュー」にまとめた。入力中は上を細い1行にする（モデルの段は残す）。「思考」の名前と囲いを旧Coveの形に。色を、少しくすんだやわらかい色に。版 2.9 ── 長い文章も書けるように、書く小窓を画面いっぱいにした（文字数つき）。新しいプロンプトは、空で作る。版 2.8 ── モデルの一覧を、11月20日に各社の公式ページで確かめて直した（名前・料金・終了の予定）。版 2.7 ── ホーム画面のアイコン（曇り空と海に COVE）と、ホーム画面の名前「Cove」。ログの取り込みで、旧Coveで保存した文章のファイル（◆ 私(日時) の形）も読める。ログの取り込みで、Claude公式の「データを書き出す」のファイル（zipのまま、または conversations.json）も読める。会話が多いときは、名前でさがして選ぶ。ログの取り込みで、会話を書き出したHTMLファイル（Human／Assistant の形）も読める。一覧のペルソナを、それぞれの色で。Roomのカラー。一覧の上が切れるのを直した。Room（一覧に別々に並ぶ。書庫と呼ぶ人は Room ごと）、「保存・コピー」、背景と同じ色の文字欄を少し濃く、表紙とヘッダー（旧Coveと同じ見た目）、料金の内訳、設定の並び、Room（旧「集まれる場所」。呼ぶ、次に返事する人、みんな、おまかせ、書庫、みんなの日記）、Claudeの割引（キャッシュ）、ログの取り込み、写真とファイルの添付、会話の画面、保存、ペルソナと部屋、プロンプトの切り替え、記憶（項目ごと、発言から記録、必要なときにAIが開く）、日記（ペルソナが書く。押したときだけ）、部屋のログを読んでもらう、あらすじの下書き、AIと話す（Claude・Gemini・GPT・Grok）、検索、思考、保存 */
 :root{
   --sand:#f3f0eb; --text:#3e484e; --soft:#646c70; --line:#e0dcd0; --sea:#54767f;
   --skyA:#d6dfe1; --skyB:#efebe2;
@@ -305,6 +305,7 @@ button:focus-visible{ outline:3px solid #a9bfc4; outline-offset:2px; }
 .think summary{ list-style:none; display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 18px; border:1px solid #e0dcd0; border-radius:22px; background:#f1eee5; color:#5c6369; font-size:15px; font-weight:700; cursor:pointer; }
 .think summary::-webkit-details-marker{ display:none; }
 .think[open] summary{ margin-bottom:8px; }
+.think .small{ margin-top:8px; }
 .think div{ white-space:pre-wrap; line-height:1.7; padding:12px 15px; border:1px solid #e0dcd0; border-radius:18px; background:#f8f6f1; word-break:break-word; }
 .src{ margin:3px 6px 0; font-size:12px; line-height:1.7; color:var(--soft); word-break:break-all; }
 .src a{ color:var(--sea); }
@@ -423,7 +424,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
 <div id="app">
   <header>
     <div class="hl">
-      <div class="ttl">🌊 Cove <small id="tide"></small><small id="ver">版 3.20</small></div>
+      <div class="ttl">🌊 Cove <small id="tide"></small><small id="ver">版 3.21</small></div>
       <span class="gap"></span>
       <button id="openCover" class="ic" type="button" aria-label="表紙へ" title="表紙へ">🏝️</button>
       <button id="openFinder" class="ic" type="button" aria-label="さがす" title="さがす">🔍</button>
@@ -709,7 +710,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
 <script>
 (function(){
   "use strict";
-  const VERSION = "3.20";
+  const VERSION = "3.21";
   const app = document.getElementById("app");
   const list = document.getElementById("list");
   const box = document.getElementById("msg");
@@ -927,7 +928,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
   // 「必要なとき」の記憶を、AIが自分で開くための道具
   const MEM_TOOL = "open_memory";
   const myName = () => ((prefs && prefs.me) || "").trim() || "ユーザー";     // 版 3.20：設定の「わたしの呼び名」
-  const MEM_DESC = "タイトルだけ置いてあるもの（メモ、思い出、古い日記）を1つ開いて、中身を読む。必要だと思ったときに使う。";
+  const memDesc = lib => "タイトルだけ置いてあるもの（メモ、思い出、古い日記" + (lib ? "、書庫" : "") + "）を1つ開いて、中身を読む。必要だと思ったときに使う。";
   const LOG_TOOL = "open_room_log";
   const logDesc = () => "過去の会話を1つ読む。" + myName() + "に「読んできて」と言われたときに使う。";
   const BOX_TOOL = "keep_memory";
@@ -940,7 +941,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
   // AIに渡す道具の一覧（会社ごとの形にする前の、共通の形）
   function toolDefs(mem){
     const out = [];
-    if(mem.titles.length) out.push({ name:MEM_TOOL, desc:MEM_DESC, props:{ title:{ type:"string", enum:mem.titles } }, req:["title"] });
+    if(mem.titles.length) out.push({ name:MEM_TOOL, desc:memDesc(mem.titles.some(x => x.indexOf(LIB) === 0)), props:{ title:{ type:"string", enum:mem.titles } }, req:["title"] });
     if(mem.rooms.length) out.push({ name:LOG_TOOL, desc:logDesc(), props:{ name:{ type:"string", enum:mem.rooms },
       count:{ type:"integer", description:"読む件数（さいごから数えて）。件数を言われたときだけ入れる。入れなければ、全部読む" },
       part:{ type:"integer", description:"長くていくつかに分かれている会話の、何番目を読むか。ふつうは入れない" } }, req:["name"] });
@@ -1201,12 +1202,25 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
   };
   // 発言を、AIに送る形にそろえる（同じ人の発言が続いたら1つにまとめ、自分の発言から始める）
   // 添付は、さいごに並んだ自分の発言（これから返事をもらう分）と、「もう一度見せる」にした発言だけ、中身を渡す。
-  // それ以外は「（ここで写真を1枚見せた）」というメモに変える。live が false なら、全部メモにする（日記とあらすじ用）
+  // それ以外は「（ここで写真を1枚見せた）」というメモに変える。live が false なら、全部メモにする（日記と思い出用）
   function attMemo(files){
     const n = files.filter(f => f.kind === "image").length;
     const items = (n ? ["写真" + n + "枚"] : []).concat(files.filter(f => f.kind !== "image").map(f => "ファイル「" + f.name + "」"));
     return "（ここで" + items.join("と") + "を見せた）";
   }
+  /* 版 3.21：印を付けた思考（keep）を、日記と思い出を書いてもらうときだけ、その返事の前に付けて渡す。
+     ふつうに話すときは、前と同じで、思考は渡さない。 */
+  const HEART = "（そのとき心の中で思っていたこと）";
+  const isKept = m => m.role === "ai" && !!m.keep && !!(m.thinking || "").trim();
+  const withHeart = m => HEART + "\n" + m.thinking.trim() + "\n\n（返事）\n" + (m.text || "");
+  const HEART_REQ = "そのとき心の中で思っていたことも一緒に置いておきます。表に出さなかった気持ちも、よかったら拾って書いてください。";
+  // 日記で渡す分：前の日記（mark）よりあとの、印のある思考。頭に並んだ本人の発言は、送るときに外れるので数えない
+  function keptFor(use, mark, mine){
+    let i = 0;
+    while(i < use.length && mine(use[i])) i++;
+    return new Set(use.slice(i).filter(m => mine(m) && isKept(m) && m.createdAt > mark).map(m => m.id));
+  }
+  const heartOn = (use, ids) => use.map(m => ids.has(m.id) ? Object.assign({}, m, { text:withHeart(m) }) : m);
   const attNote = files => "（添付：" + attMemo(files).slice(4, -5) + "）";
   function buildTurns(msgs, live){
     let tail = msgs.length;
@@ -1423,7 +1437,8 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     return { title:(room.memories || []).some(m => (m.title || "").trim() === n) ? n + "（まとめ）" : n, text:s };
   }
   const needItems = room => needMemories(room).concat([synItem(room), oldDiaryItem(room)].filter(Boolean));
-  function systemFor(room, pr, canOpen, logs){
+  // place と lib は Room のとき（groupSystem）だけ。place は「ここから下は…」より上、lib（書庫）は下に入る
+  function systemFor(room, pr, canOpen, logs, place, lib){
     const me = myName();
     const TITLES = "タイトルだけ置いてあるので、必要だと思ったら開いてから返事をしてください。";
     let ex = "";
@@ -1452,7 +1467,9 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     const ls = canOpen ? (logs || []) : [];
     if(ls.length) add("【過去の会話】\nこの会話より前に、" + me + "と話したことです。「読んできて」と言われたら読めます。自分から読み返したくなったら、まず" + me + "に聞いてみてください。" + ls.map(n => "\n・" + n).join(""));
     if(canOpen && !room.boxOff && !isGroup(room)) add("【覚えておきたいこと】\nこの先もずっと覚えておきたいと思ったことはメモしておけます。本当に大切だと思ったことだけでいいです。書いたことは、口に出さなくて大丈夫です。");
+    if(lib) add(lib);
     let out = (pr && pr.text) || "";
+    if(place) out += (out.trim() ? "\n\n" : "") + place;
     if(ex) out += (out.trim() ? "\n\n" : "") + "ここから下は、あなたの手元にあるものです。話に関係するときだけ、自然に思い出してください。\n\n" + ex;
     return out;
   }
@@ -1539,7 +1556,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
   const promptFor = (room, th) => (th && th.promptId && room.prompts.find(p => p.id === th.promptId)) || mainOf(room);
   async function getRoom(id){
     const r = await ask(db.transaction("rooms").objectStore("rooms").get(id));
-    if(r && ensurePrompts(r)) await tx("rooms", "readwrite", t => { t.objectStore("rooms").put(r); });
+    if(r && ensurePrompts(r)) return upd("rooms", id, () => {});
     return r;
   }
   // 版 0.9 までの、最初に付いた名前を、見分けやすい名前に変える（1回だけ。自分で付けた名前は変えない）
@@ -1599,6 +1616,24 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
   const getAll = name => ask(db.transaction(name).objectStore(name).getAll());
   const getOne = (name, id) => ask(db.transaction(name).objectStore(name).get(id));
   const putOne = (name, v) => tx(name, "readwrite", t => { t.objectStore(name).put(v); });
+  /* 版 3.21：いま保存してあるものを読み直して、変えるところだけ変えて、書く（読むのと書くのを、1回のまとまりでする）。
+     画面を開いたときの古い中身で、あとから届いた下書きや箱の中身を消してしまわないように、部屋と会話を直すときは、これを使う。
+     もうなければ何もしないで null。fn が false を返したら、書かない。 */
+  function upd(name, id, fn){
+    let out = null;
+    return tx(name, "readwrite", t => {
+      const s = t.objectStore(name), q = s.get(id);
+      q.onsuccess = () => {
+        const v = q.result;
+        if(!v) return;
+        try{
+          if(name === "rooms") ensurePrompts(v);
+          if(fn(v) !== false) s.put(v);
+          out = v;
+        }catch(e){ t.abort(); }
+      };
+    }).then(() => out);
+  }
   async function setCurrent(roomId, threadId){
     const meta = (await getOne("meta", "app")) || { key:"app", schema:SCHEMA, createdAt:Date.now() };
     meta.currentRoomId = roomId; meta.currentThreadId = threadId;
@@ -1774,10 +1809,24 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       if(p){ b.style.background = p.bg; b.style.borderColor = p.line; b.style.color = p.text; }
     }
     if(m.role === "ai" && m.thinking){
-      const det = el("details", "think");
-      det.appendChild(el("summary", "", "💭 思考"));
+      const det = el("details", "think"), sm = el("summary", "", "");
+      det.appendChild(sm);
       det.appendChild(el("div", "", m.thinking));
-      row.appendChild(det);
+      // 版 3.21：いいなと思った思考に、印を付ける。日記と思い出を書いてもらうとき、印のある思考だけを一緒に渡す
+      const kb = btn("small", "", async () => {
+        const v = await upd("messages", m.id, x => { if(x.keep) delete x.keep; else x.keep = true; });
+        if(!v) return;
+        if(v.keep) m.keep = true; else delete m.keep;
+        paintKeep();
+        toast(m.keep ? "残しました。日記や思い出を書いてもらうとき、この思考も渡します" : "印をはずしました");
+      });
+      const paintKeep = () => {
+        sm.textContent = "💭 思考" + (m.keep ? " 🩵" : "");
+        kb.textContent = m.keep ? "🩵 残してある" : "🤍 この思考を残す";
+        kb.setAttribute("aria-pressed", m.keep ? "true" : "false");
+      };
+      paintKeep();
+      det.appendChild(kb); row.appendChild(det);
     }
     const u = document.createElement("div");
     u.className = "under";
@@ -2043,8 +2092,8 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
   searchBtn.addEventListener("click", async () => {
     if(!db) return;
     try{
-      const th = await getOne("threads", current.threadId);
-      th.search = !th.search; await putOne("threads", th);
+      const th = await upd("threads", current.threadId, t => { t.search = !t.search; });
+      if(!th) return;
       await showSearchBtn();
       const mo = modelOf(await currentModelId());
       if(th.search && !grp && mo && !(mo.by === "claude" || mo.by === "gemini")) toast("オンにしました。ただ、このモデルはウェブ検索に未対応です");
@@ -2086,9 +2135,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       b.appendChild(left);
       b.addEventListener("click", async () => {
         try{
-          const t = await getOne("threads", current.threadId);
-          if(e.id) t.effort = e.id; else delete t.effort;
-          await putOne("threads", t);
+          await upd("threads", current.threadId, t => { if(e.id) t.effort = e.id; else delete t.effort; });
           await showEffortBtn();
           effortPanel.hidden = true;
           toast("この会話の思考を「" + e.name + "」にしました");
@@ -2185,10 +2232,10 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
         b.type = "button";
         b.style.background = p.bg; b.style.borderColor = p.line; b.style.color = p.text;
         b.addEventListener("click", async () => {
-          colorRoom.colors = Object.assign({ me:"水色", ai:"白" }, colorRoom.colors);
-          colorRoom.colors[g[0]] = p.name;
           try{
-            await putOne("rooms", colorRoom);
+            const nr = await upd("rooms", colorRoom.id, r => { r.colors = Object.assign({ me:"水色", ai:"白" }, r.colors); r.colors[g[0]] = p.name; });
+            if(!nr) return;
+            colorRoom = nr;
             if(current.roomId === colorRoom.id) await applyColors();
             if(grp && grp.id === colorRoom.id){ grp = colorRoom; await openCurrent(); }
             drawColors();
@@ -2205,10 +2252,10 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       b.type = "button";
       b.style.background = p.bg; b.style.borderColor = "#e4dccc"; b.style.color = "#37474f";
       b.addEventListener("click", async () => {
-        colorRoom.colors = Object.assign({ me:"水色", ai:"白" }, colorRoom.colors);
-        colorRoom.colors.bg = p.name;
         try{
-          await putOne("rooms", colorRoom);
+          const nr = await upd("rooms", colorRoom.id, r => { r.colors = Object.assign({ me:"水色", ai:"白" }, r.colors); r.colors.bg = p.name; });
+          if(!nr) return;
+          colorRoom = nr;
           if(current.roomId === colorRoom.id) await applyColors();
           if(grp && grp.id === colorRoom.id){ grp = colorRoom; await openCurrent(); }
           drawColors();
@@ -2350,8 +2397,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
         b.addEventListener("click", async () => {
           try{
             if(modelPick){ const p = modelPick; modelPick = null; modelsPanel.hidden = true; await p.onPick(m); return; }
-            const th = await getOne("threads", current.threadId);
-            th.model = m.id; await putOne("threads", th);
+            await upd("threads", current.threadId, t => { t.model = m.id; });
             prefs.lastModel = m.id; await savePrefs();
             await showModel(); await showEffortBtn(); clearProblem();
             modelsPanel.hidden = true;
@@ -3022,8 +3068,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       row.appendChild(btn("small", "名前を変える", async () => {
         const v = await dialog({ text:"ペルソナの名前", input:true, value:room.name, yes:"変える" });
         if(!v) return;
-        const r = await getRoom(room.id);
-        r.name = v; await putOne("rooms", r);
+        await upd("rooms", room.id, r => { r.name = v; });
         if(now){ current.roomName = v; showWhere(); }
         await openPersonaList(true);
       }));
@@ -3121,7 +3166,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       acts.appendChild(btn("small", "名前を変える", async () => {
         const v = await dialog({ text:"会話の名前", input:true, value:th.name, yes:"変える" });
         if(!v) return;
-        th.name = v; await putOne("threads", th);
+        await upd("threads", th.id, x => { x.name = v; }); th.name = v;
         if(now){ current.threadName = v; showWhere(); }
         await openPersonaSheet(room, "conv");
       }));
@@ -3222,7 +3267,9 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     const mine = await threadsOf(room.id);
     const cur = mine.find(t => t.id === current.threadId);
     const usingId = promptFor(room, cur).id;
-    const save = async () => { room.persona = mainOf(room).text; await putOne("rooms", room); };
+    const save = fn => upd("rooms", room.id, r => { fn(r); ensurePrompts(r); r.persona = mainOf(r).text; });
+    const saveP = (p, fn) => save(r => { const q = r.prompts.find(x => x.id === p.id); if(q) fn(q); });
+    const usual = t => upd("threads", t.id, x => { delete x.promptId; });
     document.getElementById("personaTitle").textContent = "⛵️ " + room.name + " のプロンプト";
     personaBody.textContent = "";
     const f2 = el("div", "field");
@@ -3243,19 +3290,18 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       bar.appendChild(btn("small", "編集", async () => {
         const r = await dialog({ text:"プロンプト「" + p.name + "」の中身\nここに書いたことを、毎回AIに伝えます。", area:true, value:p.text || "", yes:"保存する" });
         if(!r) return;
-        p.text = r.text; await save();
+        await saveP(p, q => { q.text = r.text; });
         await drawPersona(); toast("プロンプトを保存しました");
       }));
       bar.appendChild(btn("small", "名前を変える", async () => {
         const v = await dialog({ text:"プロンプトの名前", input:true, value:p.name, yes:"変える" });
         if(!v) return;
-        p.name = v; await save();
+        await saveP(p, q => { q.name = v; });
         await showPromptBtn(); await drawPersona();
       }));
       if(!using && cur) bar.appendChild(btn("small", "この会話で使う", async () => {
-        const t = await getOne("threads", current.threadId);
-        if(main) delete t.promptId; else t.promptId = p.id;
-        await putOne("threads", t);
+        const t = await upd("threads", current.threadId, x => { if(main) delete x.promptId; else x.promptId = p.id; });
+        if(!t) return;
         await showPromptBtn(); await drawPersona();
         toast("会話「" + t.name + "」は、次の返事から「" + p.name + "」を使います");
       }));
@@ -3263,16 +3309,16 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
         bar.appendChild(btn("small", "これをいつものにする", async () => {
           const ok = await dialog({ text:"「" + p.name + "」を、いつものプロンプトにしますか？\n「いつもの」を使っている会話は、すべてこれに変わります。\n（いままでの「" + mainOf(room).name + "」は、消えずに残ります）", yes:"いつものにする" });
           if(!ok) return;
-          room.mainPrompt = p.id; await save();
-          for(const t of users){ delete t.promptId; await putOne("threads", t); }
+          await save(r => { if(r.prompts.some(x => x.id === p.id)) r.mainPrompt = p.id; });
+          for(const t of users) await usual(t);
           await showPromptBtn(); await drawPersona();
           toast("「" + p.name + "」を、いつものにしました");
         }));
         bar.appendChild(btn("small danger", "削除", async () => {
           const ok = await dialog({ text:"プロンプト「" + p.name + "」を削除しますか？\n元に戻せません。" + (users.length ? "\nこれを使っている会話 " + users.length + "個は、「いつもの」にもどります。" : "") + "\n（会話は消えません）", yes:"削除する" });
           if(!ok) return;
-          room.prompts = room.prompts.filter(x => x.id !== p.id); await save();
-          for(const t of users){ delete t.promptId; await putOne("threads", t); }
+          await save(r => { r.prompts = r.prompts.filter(x => x.id !== p.id); });
+          for(const t of users) await usual(t);
           await showPromptBtn(); await drawPersona();
         }));
       }
@@ -3282,7 +3328,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     f2.appendChild(btn("add", "＋ 新しいプロンプト", async () => {
       const v = await dialog({ text:"新しいプロンプトの名前\n（中身は空で作ります。作ったあと「編集」で書いてください）", input:true, value:"試し " + room.prompts.length, yes:"作る" });
       if(!v) return;
-      room.prompts.push({ id:newId(), name:v, text:"" }); await save();
+      await save(r => { r.prompts.push({ id:newId(), name:v, text:"" }); });
       await drawPersona();
       toast("「" + v + "」を作りました。「編集」で書きかえられます");
     }));
@@ -3321,7 +3367,8 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     const room = await getRoom(current.roomId);
     if(!room) return;
     if(!Array.isArray(room.memories)) room.memories = [];
-    const save = () => putOne("rooms", room);
+    const save = fn => upd("rooms", room.id, r => { if(!Array.isArray(r.memories)) r.memories = []; return fn(r); });
+    const saveM = (m, fn) => save(r => { const q = r.memories.find(x => x.id === m.id); if(q) fn(q); });
     const digs = grp ? [] : await digestRows(room);
     const top0 = memoryBody.scrollTop, who0 = memoryBody.dataset.who;
     const whoNow = room.id + (grp ? "" : memView);
@@ -3352,7 +3399,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       const edit = async () => {
         const r = await dialog({ text:memWord() + "「" + m.title + "」", area:true, value:m.text || "", yes:"保存する" });
         if(!r) return false;
-        m.text = r.text; m.updatedAt = Date.now(); await save();
+        await saveM(m, q => { q.text = r.text; q.updatedAt = Date.now(); });
         await drawMemory(); toast(memWord() + "を保存しました");
         return true;
       };
@@ -3360,13 +3407,13 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       bar.appendChild(btn("small", "名前を変える", async () => {
         const v = await dialog({ text:"項目の名前", input:true, value:m.title, yes:"変える" });
         if(!v) return;
-        m.title = v; await save(); await drawMemory();
+        await saveM(m, q => { q.title = v; }); await drawMemory();
       }));
       bar.appendChild(btn("small", "見せ方を変える", () => {
         const box2 = openPick("「" + m.title + "」の見せ方", "");
         [["always", "毎回、中身をAIに伝える"], ["need", "ふだんは名前だけ。AIが必要なときに自分で開く"], ["off", "AIには伝えない。取っておくだけ"]].forEach(o => {
           box2.appendChild(choice(MODE_NAME[o[0]], o[1], memMode(m) === o[0], async () => {
-            m.mode = o[0]; m.show = o[0] === "always"; await save();
+            await saveM(m, q => { q.mode = o[0]; q.show = o[0] === "always"; });
             closePick(); await drawMemory();
           }));
         });
@@ -3374,7 +3421,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       bar.appendChild(btn("small danger", "削除", async () => {
         const ok = await dialog({ text:memWord() + "「" + m.title + "」を削除しますか？\n書いた中身も消えます。元に戻せません。", yes:"削除する" });
         if(!ok) return;
-        room.memories = room.memories.filter(x => x.id !== m.id); await save(); await drawMemory();
+        await save(r => { r.memories = r.memories.filter(x => x.id !== m.id); }); await drawMemory();
       }));
       c.appendChild(bar);
       f.appendChild(c);
@@ -3384,11 +3431,11 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       if(!v) return;
       const now = Date.now();
       const m = { id:newId(), title:v, text:"", show:true, mode:"always", createdAt:now, updatedAt:now };
-      room.memories.push(m); await save();
+      await save(r => { r.memories.push(m); });
       await drawMemory();
       const r = await dialog({ text:memWord() + "「" + v + "」\n覚えておいてほしいことを書いてください。", area:true, value:"", yes:"保存する" });
       if(!r) return;
-      m.text = r.text; m.updatedAt = Date.now(); await save();
+      await saveM(m, q => { q.text = r.text; q.updatedAt = Date.now(); });
       await drawMemory(); toast(memWord() + "を保存しました");
     }));
     if(sideJob && sideJob.kind === "sum" && sideJob.roomId === room.id) f.appendChild(sideJob.el);
@@ -3396,8 +3443,9 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     if(grp) f.appendChild(btn("add", "文章のファイルを、項目として取り込む", () => libFile.click()));
     const s0 = room.sumDraft;
     if(s0){
+      const same = r => !!r.sumDraft && r.sumDraft.createdAt === s0.createdAt;     // 開いている間に、新しい下書きに変わっていないか
       const c = el("div", "pcard main");
-      const h = el("h4", "", grp ? "まとめの下書き" + (s0.by ? "（⛵️ " + s0.by + "）" : "") : "あらすじの下書き");
+      const h = el("h4", "", grp ? "まとめの下書き" + (s0.by ? "（⛵️ " + s0.by + "）" : "") : "前に書いた下書き");
       h.appendChild(el("span", "off", "まだ" + memWord() + "に入っていません"));
       c.appendChild(h);
       c.appendChild(el("p", "", dayTime(s0.createdAt) + (s0.threadName ? " ・ 会話：" + s0.threadName : "")));
@@ -3405,12 +3453,15 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       const bar = el("div", "bar");
       const put = async (id, title) => {
         const now = Date.now();
-        let it = id ? room.memories.find(x => x.id === id) : null;
-        if(!it){ it = { id:newId(), title:title, text:"", show:!!grp, mode:grp ? "always" : "need", createdAt:now, updatedAt:now }; room.memories.push(it); }
-        const head = "（" + dayName(s0.createdAt) + (s0.threadName ? " 会話：" + s0.threadName : "") + (grp ? " のまとめ" + (s0.by ? "・" + s0.by : "") : " のあらすじ") + "）\n";
+        let it = null;
+        await save(r => {
+        it = id ? r.memories.find(x => x.id === id) : null;
+        if(!it){ it = { id:newId(), title:title || "これまでのこと", text:"", show:!!grp, mode:grp ? "always" : "need", createdAt:now, updatedAt:now }; r.memories.push(it); }
+        const head = "（" + dayName(s0.createdAt) + (s0.threadName ? " 会話：" + s0.threadName : "") + (grp ? " のまとめ" + (s0.by ? "・" + s0.by : "") : "") + "）\n";
         it.text = ((it.text || "").trim() ? it.text.replace(/\s+$/, "") + "\n\n" : "") + head + s0.text;
         it.updatedAt = now;
-        delete room.sumDraft; await save();
+        if(same(r)) delete r.sumDraft;
+        });
         closePick(); await drawMemory();
         toast(memWord() + "「" + it.title + "」に入れました（見せ方：" + MODE_NAME[memMode(it)] + "）");
       };
@@ -3426,14 +3477,14 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
         }));
       }));
       bar.appendChild(btn("small", "直す", async () => {
-        const r = await dialog({ text:grp ? "まとめの下書き" : "あらすじの下書き", area:true, value:s0.text, yes:"直す" });
+        const r = await dialog({ text:grp ? "まとめの下書き" : "前に書いた下書き", area:true, value:s0.text, yes:"直す" });
         if(!r || !r.text.trim()) return;
-        s0.text = r.text.trim(); await save(); await drawMemory();
+        await save(x => { if(same(x)) x.sumDraft.text = r.text.trim(); }); await drawMemory();
       }));
-      bar.appendChild(btn("small", "もう一度書いてもらう", grp ? pickSummarizer : writeSum));
+      if(grp) bar.appendChild(btn("small", "もう一度書いてもらう", pickSummarizer));
       bar.appendChild(btn("small danger", "やめる", async () => {
         if(!await dialog({ text:"この下書きを消しますか？\n元に戻せません。", yes:"消す", no:"のこす" })) return;
-        delete room.sumDraft; await save(); await drawMemory();
+        await save(r => { if(same(r)) delete r.sumDraft; }); await drawMemory();
       }));
       c.appendChild(bar);
       memoryBody.appendChild(c);
@@ -3445,15 +3496,17 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     const first = await getRoom(current.roomId);
     if(!first) return;
     const add = async (id, title) => {
-      const room = await getRoom(current.roomId);
+      let it = null;
+      const room = await upd("rooms", current.roomId, room => {
       if(!Array.isArray(room.memories)) room.memories = [];
-      let it = id ? room.memories.find(x => x.id === id) : null;
+      it = id ? room.memories.find(x => x.id === id) : null;
       const now = Date.now();
       if(!it){ it = { id:newId(), title:title, text:"", show:true, mode:"always", createdAt:now, updatedAt:now }; room.memories.push(it); }
       const line = "（" + dayName(m.createdAt || now) + " " + (m.role === "ai" ? (m.speakerName || room.name) : ((grp && (grp.me || "").trim()) || "わたし")) + "）\n" + (m.text || "").trim();
       it.text = ((it.text || "").trim() ? it.text.replace(/\s+$/, "") + "\n\n" : "") + line;
       it.updatedAt = now;
-      await putOne("rooms", room);
+      });
+      if(!room) return;
       if(grp) grp = room;
       closePick();
       toast(memWord() + "「" + it.title + "」に記録しました");
@@ -3521,7 +3574,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       if(due && nudge && !nudged.has(k)){ nudged.add(k); toast("会話がたまってきました。そろそろ日記を書く？（⛵️ ペルソナ → ペルソナ管理 → 日記）"); }
     }catch(e){}
   }
-  /* 会話の外で、AIに下書きを書いてもらう（日記と、あらすじで、同じ作りを使う）
+  /* 会話の外で、AIに下書きを書いてもらう（いまは、日記だけが使う）
      o = { kind, field（下書きを入れる場所）, label（待つ間の文字）, plan（確認の文と、お願いの文を作る）, redraw } */
   let sideJob = null;      // 書いてもらっている間だけ入る { roomId, kind, el }
   async function sideWrite(o){
@@ -3539,7 +3592,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     if(!plan) return;
     if(!await dialog({ text:plan.q, yes:"書いてもらう" })) return;
     const use = msgs.slice(-SEND_COUNT);
-    const turns = buildTurns(use.concat([{ role:"me", text:plan.req }]));
+    const turns = buildTurns(heartOn(use, plan.kept || new Set()).concat([{ role:"me", text:plan.req }]));
     const ctl = new AbortController();
     const wrap = el("div", "note");
     const line = el("span", "", "");
@@ -3562,11 +3615,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       await addUsage(r.usd, model.by);
       const text = (r.text || "").trim();
       if(!text) throw trouble("空のまま返ってきました。もう一度ためしてください。");
-      const now = await getRoom(roomId);
-      if(now){
-        now[o.field] = { text:text, createdAt:Date.now(), threadId:threadId, threadName:th.name, model:model.id, usd:r.usd || 0, lastMsgAt:use[use.length - 1].createdAt };
-        await putOne("rooms", now);
-      }
+      await upd("rooms", roomId, x => { x[o.field] = { text:text, createdAt:Date.now(), threadId:threadId, threadName:th.name, model:model.id, usd:r.usd || 0, lastMsgAt:use[use.length - 1].createdAt }; });
       clearInterval(timer); sideJob = null;
       await redraw();
       toast("下書きができました");
@@ -3578,10 +3627,10 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     }
     showState();
   }
-  /* ───────── 記憶の箱・あらすじ・会話の目次（版 3.19） ─────────
+  /* ───────── 記憶の箱・思い出・会話の目次（版 3.19） ─────────
      どれも、ペルソナが書いて、使う人が決める。決めるまでは、AIに渡らない。前に書いたものは、勝手に書き直さない。
      記憶の箱：room.box = [{ id, text, item（合いそうな項目）, at, threadId, threadName, hold }]。会話中に、ペルソナが道具 keep_memory で入れる。room.boxOff でとめる。
-     あらすじ：room.syn = { mode, parts:[{ id, text, src, model, at, prev }], drafts:[{ id, gid, part（作り直しなら、その部分の id）, text, src, model, usd, at, note }] }。
+     思い出：room.syn = { mode, parts:[{ id, text, src, model, at, prev }], drafts:[{ id, gid, part（作り直しなら、その部分の id）, text, src, model, usd, at, note }] }。
        parts の1つめが「本体」、2つめからが「追加①②…」。src は読んだ会話と範囲 [{ id, name, from, to, n }]（from より後、to まで）。
      会話の目次：会話（threads）の digest に、1〜2文。下書きは digestDraft。 */
   const manJi = n => n >= 10000 ? (n / 10000).toFixed(1) + "万" : n.toLocaleString();
@@ -3630,23 +3679,22 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
   const synOf = room => { const s = room.syn || (room.syn = {}); if(!s.mode) s.mode = "need"; if(!Array.isArray(s.parts)) s.parts = []; if(!Array.isArray(s.drafts)) s.drafts = []; return s; };
   // いま開いているペルソナを読み直してから直す（返事が届いて箱に足された分を、消してしまわないように）
   async function editRoom(id, fn){
-    const r = await getRoom(id);
-    if(!r) return;
-    fn(r); await putOne("rooms", r); await drawMemory();
+    if(await upd("rooms", id, r => { fn(r); })) await drawMemory();
   }
 
   /* 記憶の箱 */
   async function saveBox(roomId, mem, th){
     if(!mem || !mem.boxed.length) return 0;
-    const r = await getRoom(roomId);
-    if(!r) return 0;
-    if(!Array.isArray(r.box)) r.box = [];
     let n = 0;
-    mem.boxed.forEach(x => {
-      if(r.box.some(y => y.text === x.text)) return;
-      r.box.push({ id:newId(), text:x.text, item:x.item, at:Date.now(), threadId:th.id, threadName:th.name }); n++;
+    await upd("rooms", roomId, r => {
+      if(!Array.isArray(r.box)) r.box = [];
+      mem.boxed.forEach(x => {
+        if(r.box.some(y => y.text === x.text)) return;
+        r.box.push({ id:newId(), text:x.text, item:x.item, at:Date.now(), threadId:th.id, threadName:th.name }); n++;
+      });
+      return n > 0;
     });
-    if(n){ await putOne("rooms", r); if(!memoryPanel.hidden && current.roomId === roomId) await drawMemory(); }
+    if(n){ if(!memoryPanel.hidden && current.roomId === roomId) await drawMemory(); }
     return n;
   }
   function drawBox(room){
@@ -3747,8 +3795,11 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     });
     box2.appendChild(go); paint();
   }
-  const synReq = (name, before, title, log, k, total) => (before ? "＜前の思い出＞\n" + before + "\n\n" : "") + "＜過去の会話「" + title + "」" + (total > 1 ? "（長いので " + total + "つに分けたうちの " + k + "つめ）" : "") + "＞\n\n" + log
-    + "\n\n＜ここまで＞\n\n上の会話を読み返して、いつもの口調で思い出として書きとめてください。心に残った出来事、そのとき思ったこと、言えなかったことも含めて書いていいです。400文字くらいまでにしてください。会話になかったことは書かないでください。"
+  // 版 3.21：days はその会話で書いた日記、kept は印を付けた思考が入っているか。どちらも、あるときだけ文が付く
+  const synReq = (name, before, title, log, k, total, days, kept) => (before ? "＜前の思い出＞\n" + before + "\n\n" : "") + "＜過去の会話「" + title + "」" + (total > 1 ? "（長いので " + total + "つに分けたうちの " + k + "つめ）" : "") + "＞\n\n" + log
+    + (days ? "\n\n＜そのときに書いた日記＞\n\n" + days : "") + "\n\n＜ここまで＞\n\n上の会話を読み返して、いつもの口調で思い出として書きとめてください。心に残った出来事、そのとき思ったこと、言えなかったことも含めて書いていいです。"
+    + (days ? "そのときに書いた日記も一緒に置いておきます。気持ちを思い出す手がかりにして、文章はそのまま写さず、今のあなたの言葉で書いてください。" : "")
+    + (kept ? HEART_REQ : "") + "400文字くらいまでにしてください。会話になかったことは書かないでください。"
     + (before ? "前の思い出に書いたことは、くり返さないでください。" : "") + "思い出の本文だけを書いてください。";
   // src の会話を読んで、思い出の下書きを書いてもらう。partId があれば、その部分の作り直し
   async function askSyn(roomId, src, partId, gid){
@@ -3760,30 +3811,44 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     const jobs = [];
     for(const s of src){
       const ms = inRange(await msgsOf(s.id), s);
-      if(ms.length) jobs.push({ s:s, lines:ms.map(m => (m.role === "ai" ? room.name : myName()) + "：\n" + ((m.text || "") + (m.files && m.files.length ? "\n" + attMemo(m.files) : "")).trim()) });
+      if(!ms.length) continue;
+      const lines = ms.map(m => ({ at:m.createdAt, kept:isKept(m),
+        t:(m.role === "ai" ? room.name : myName()) + "：\n" + ((isKept(m) ? withHeart(m) : m.text || "") + (m.files && m.files.length ? "\n" + attMemo(m.files) : "")).trim() }));
+      // その会話の、この範囲で書いた日記（「見せない」にした日記は渡さない）
+      const days = diariesOn(room).filter(d => d.threadId === s.id && (d.lastMsgAt || d.createdAt) > (s.from || 0) && !(d.lastMsgAt > s.to) && (d.text || "").trim())
+        .map(d => ({ at:d.lastMsgAt || d.createdAt, t:diaryLine(d) }));
+      jobs.push({ s:s, lines:lines, days:days });
     }
     if(!jobs.length){ await tell("元のログが見つかりませんでした。\n（会話を削除すると、そこからは作り直せません）"); return; }
     if(jobs.length < src.length && !await dialog({ text:"元のログのうち、" + (src.length - jobs.length) + "個が見つかりません。\nのこっている分だけで書いてもらいますか？", yes:"書いてもらう" })) return;
     const persona = mainOf(room).text || "";
-    const split = (lines, cap) => {
+    // 長い会話は、いくつかに分ける。日記は、その日記を書いたところの分に付ける
+    const split = (j, cap) => {
       const out = [[]]; let n = 0;
-      lines.forEach(x => { if(n && n + x.length + 2 > cap){ out.push([]); n = 0; } out[out.length - 1].push(x); n += x.length + 2; });
-      return out.map(a => a.join("\n\n"));
+      j.lines.forEach(x => { if(n && n + x.t.length + 2 > cap){ out.push([]); n = 0; } out[out.length - 1].push(x); n += x.t.length + 2; });
+      let rest = j.days.slice();
+      return out.map((a, i) => {
+        const end = a[a.length - 1].at, mine = i === out.length - 1 ? rest : rest.filter(d => d.at <= end);
+        rest = rest.filter(d => !mine.includes(d));
+        return { log:a.map(x => x.t).join("\n\n"), days:mine.map(d => d.t).join("\n\n"), kept:a.some(x => x.kept) };
+      });
     };
     const capOf = m => Math.floor(logCap(m) * .85);
-    const chars = jobs.reduce((n, j) => n + j.lines.reduce((a, x) => a + x.length + 2, 0), 0);
+    const chars = jobs.reduce((n, j) => n + j.lines.reduce((a, x) => a + x.t.length + 2, 0) + j.days.reduce((a, d) => a + d.t.length + 2, 0), 0);
+    const nDays = jobs.reduce((n, j) => n + j.days.length, 0), nKept = jobs.reduce((n, j) => n + j.lines.filter(x => x.kept).length, 0);
+    const with0 = [nDays ? "そのときの日記 " + nDays + "回分" : "", nKept ? "🩵 印を付けた思考 " + nKept + "つ" : ""].filter(Boolean).join("と、");
     const label = partId ? partName(at) + " の作り直し" : partName(at);
-    await pickWriter("どのモデルに書いてもらう？", label + " ・ ログ" + jobs.length + "個（約" + manJi(chars) + "文字）。下書きとして出ます。口調は、いつも話しているモデルがいちばん近くなります。",
-      m => jobs.reduce((n, j) => n + split(j.lines, capOf(m)).reduce((a, x) => a + ((x.length + persona.length + before.length + 600) * LOG_TOKENS * m.pin + 1500 * m.pout) / 1e6, 0), 0),
+    await pickWriter("どのモデルに書いてもらう？", label + " ・ ログ" + jobs.length + "個（約" + manJi(chars) + "文字）。" + (with0 ? with0 + "も、一緒に読みます。" : "") + "下書きとして出ます。口調は、いつも話しているモデルがいちばん近くなります。",
+      m => jobs.reduce((n, j) => n + split(j, capOf(m)).reduce((a, x) => a + ((x.log.length + x.days.length + persona.length + before.length + 600) * LOG_TOKENS * m.pin + 1500 * m.pout) / 1e6, 0), 0),
       m => sideRun({ kind:"syn", roomId:roomId, label:"思い出を書いています", work:async (signal, say) => {
         const texts = [], used = [];
         let usd = 0, note = "", err = null;
         try{
           for(let i = 0; i < jobs.length; i++){
-            const j = jobs[i], bits = split(j.lines, capOf(m)), got = [];
+            const j = jobs[i], bits = split(j, capOf(m)), got = [];
             for(let k = 0; k < bits.length; k++){
               say("思い出を書いています（" + (jobs.length > 1 ? (i + 1) + "／" + jobs.length : "") + "「" + j.s.name + "」" + (bits.length > 1 ? " " + (k + 1) + "／" + bits.length : "") + "）");
-              const r = await askOnce(m, persona, synReq(room.name, [before].concat(texts, got).filter(Boolean).join("\n\n"), j.s.name, bits[k], k + 1, bits.length), signal);
+              const r = await askOnce(m, persona, synReq(room.name, [before].concat(texts, got).filter(Boolean).join("\n\n"), j.s.name, bits[k].log, k + 1, bits.length, bits[k].days, bits[k].kept), signal);
               usd += r.usd || 0; got.push(r.text.trim());
               if(r.cut) note = "長くて、途中で切れたところがあります。";
             }
@@ -3792,10 +3857,8 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
         }catch(e){ err = e; }
         if(!texts.length) throw err || trouble("書いてもらえませんでした。もう一度ためしてください。");
         if(err) note += "「" + jobs[used.length].s.name + "」の手前で止まったので、書けた分だけです。";
-        const now = await getRoom(roomId);
+        const now = await upd("rooms", roomId, r => { synOf(r).drafts.push({ id:newId(), gid:gid || newId(), part:partId || "", text:texts.join("\n\n"), src:used, model:m.id, usd:usd, at:Date.now(), note:note }); });
         if(!now) return "";
-        synOf(now).drafts.push({ id:newId(), gid:gid || newId(), part:partId || "", text:texts.join("\n\n"), src:used, model:m.id, usd:usd, at:Date.now(), note:note });
-        await putOne("rooms", now);
         return err ? "途中までの下書きができました" : "下書きができました";
       } }));
   }
@@ -3907,10 +3970,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
           if(jobs.length > 1) say("目次を書いています（" + (i + 1) + "／" + jobs.length + "「" + j.name + "」）");
           const log = j.log.length <= cap ? j.log : j.log.slice(0, cap / 2) + "\n\n（中略）\n\n" + j.log.slice(-cap / 2);
           const r = await askOnce(m, persona, "＜過去の会話「" + j.name + "」＞\n\n" + log + "\n\n＜ここまで＞\n\n上の会話に、あとで見つけるための短い目次を付けてください。思い出す手がかりになる言葉を入れて、いつもの言い方で、1〜2文で書いてください。目次の文だけを書いてください。", signal);
-          const t = await getOne("threads", j.id);
-          if(!t) continue;
-          t.digestDraft = { text:r.text.replace(/\s+/g, " ").trim().slice(0, 300), n:j.n };
-          await putOne("threads", t);
+          await upd("threads", j.id, t => { t.digestDraft = { text:r.text.replace(/\s+/g, " ").trim().slice(0, 300), n:j.n }; });
         }
         return "目次の下書きができました";
       } }));
@@ -3920,9 +3980,9 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     const f = el("details", "field fold");
     f.open = digOpen; f.addEventListener("toggle", () => { digOpen = f.open; });
     f.appendChild(el("summary", "", "会話の目次（" + rows.filter(r => r.t.digest).length + "／" + rows.length + "）" + (rows.some(r => r.t.digestDraft) ? " ・ 下書きあり" : "")));
-    f.appendChild(el("p", "", "会話ごとの、短い「どんな話だったか」です。別の会話で話しているとき、名前といっしょに毎回伝えます。⛵️ " + room.name + " が気になったら、自分から読み返したいと言います（開く前に、かならず聞きます）。"));
+    f.appendChild(el("p", "", "会話ごとの、短い「どんな話だったか」です。別の会話で話しているとき、名前といっしょに毎回伝えます。⛵️ " + room.name + " が気になったら、会話の中で「読み返してもいい？」と聞くように頼んであります。"));
     if(sideJob && sideJob.kind === "digest" && sideJob.roomId === room.id) f.appendChild(sideJob.el);
-    const put = async (id, fn) => { const t = await getOne("threads", id); if(t){ fn(t); await putOne("threads", t); } };
+    const put = (id, fn) => upd("threads", id, t => { fn(t); });
     const accept = t => { t.digest = t.digestDraft.text; t.digestN = t.digestDraft.n; delete t.digestDraft; };
     const none = rows.filter(r => r.n && !r.t.digest && !r.t.digestDraft), drafts = rows.filter(r => r.t.digestDraft);
     const top = el("div", "bar");
@@ -3955,7 +4015,9 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
 
   // 日記のお願いの文（ふつうの部屋と、集まりの部屋で、同じものを使う）
   // 日記のお願い（版 3.6）。使う人の文面。決まりは増やさない。気持ちや書き方は、ペルソナにまかせる。
-  const diaryReq = (name, mark) => "ここまでの会話を、いつもの口調で日記に書きとめてください。心に残った出来事、思ったこと、言えなかったことも含めて書いていいです。"
+  // 版 3.21：印を付けた思考があるときだけ、HEART_REQ が付く。
+  const diaryReq = (name, mark, kept) => "ここまでの会話を、いつもの口調で日記に書きとめてください。心に残った出来事、思ったこと、言えなかったことも含めて書いていいです。"
+    + (kept ? HEART_REQ : "")
     + (mark ? "前の日記に書いたことは、くり返さないでください。" : "")
     + "日記の本文だけを書いてください。";
   const writeDiary = () => sideWrite({ kind:"diary", field:"diaryDraft", label:"日記を書いています",
@@ -3967,29 +4029,18 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       let q = "会話「" + th.name + "」から、日記を書いてもらいますか？\n\n・使うモデル：" + model.name + "\n・返事1回分くらいの料金がかかります。\n・書いたものは、下書きとして出ます。「保存」を押すまでは残りません。";
       if(fresh.length < 10) q += "\n\n（" + (mark ? "前の日記のあとの会話" : "この会話") + "は、まだ " + fresh.length + " 件です。少ないと、書くことがあまりないかもしれません）";
       if(fresh.length > SEND_COUNT) q += "\n\n（会話が " + fresh.length + " 件たまっています。AIに渡せるのは新しい " + SEND_COUNT + " 件までなので、それより前のことは日記に入りません）";
+      const kept = keptFor(msgs.slice(-SEND_COUNT), mark, m => m.role === "ai");
+      if(kept.size) q += "\n\n🩵 印を付けた思考 " + kept.size + "つも、一緒に渡します。";
       if(room.diaryDraft) q += "\n\n（いまの下書きは、新しいものに置きかわります）";
-      return { q:q, req:diaryReq(room.name, mark) };
+      return { q:q, req:diaryReq(room.name, mark, kept.size > 0), kept:kept };
     } });
-  const writeSum = () => sideWrite({ kind:"sum", field:"sumDraft", label:"あらすじを書いています",
-    redraw:async () => { if(!memoryPanel.hidden) await drawMemory(); },
-    plan:async (room, th, msgs, model) => {
-      if(!msgs.length){ await tell("この会話には、まだ発言がありません。"); return null; }
-      let q = "会話「" + th.name + "」から、あらすじの下書きを作ってもらいますか？\n\n・使うモデル：" + model.name + "\n・返事1回分くらいの料金がかかります。\n・下書きとして出ます。入れる項目を選んで保存するまでは、記憶に入りません。";
-      if(msgs.length > SEND_COUNT) q += "\n\n（会話が " + msgs.length + " 件あります。AIに渡せるのは新しい " + SEND_COUNT + " 件までなので、それより前のことは、あらすじに入りません）";
-      if(room.sumDraft) q += "\n\n（いまの下書きは、新しいものに置きかわります）";
-      const req = "【ここからは、会話の外からのお願いです】\nここまでの会話のあらすじを、短くまとめてください。あとであなた（" + room.name + "）自身が読み返して、思い出すためのメモです。\n"
-        + "・何を話したか、何があったかを、ざっくりと書く。\n"
-        + "・5〜8文くらい。\n"
-        + "・会話に出てこなかったことは書かない。\n"
-        + "・あなたの立場から、ふだんの話し方のままで書く。相手のことは、会話で呼んでいる呼び名で書く。\n"
-        + "・あらすじの本文だけを書く。あいさつ、見出し、日付、かっこ書きの説明は付けない。";
-      return { q:q, req:req };
-    } });
+  const wrote = d => " ・ 書いたモデル：" + (d.model ? modelName(d.model) : "記録がありません");     // 版 3.21
   async function drawDiary(){
     const room = await getRoom(current.roomId);
     if(!room) return;
     if(!Array.isArray(room.diaries)) room.diaries = [];
-    const save = () => putOne("rooms", room);
+    const save = fn => upd("rooms", room.id, r => { if(!Array.isArray(r.diaries)) r.diaries = []; return fn(r); });
+    const saveD = (x, fn) => save(r => { const q = r.diaries.find(y => y.id === x.id); if(q) fn(q); });
     document.getElementById("diaryTitle").textContent = "⛵️ " + room.name + " の日記";
     diaryBody.textContent = "";
     const f = el("div", "field");
@@ -4003,27 +4054,33 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     diaryBody.appendChild(f);
     const d0 = room.diaryDraft;
     if(d0){
+      const same = r => !!r.diaryDraft && r.diaryDraft.createdAt === d0.createdAt;     // 開いている間に、新しい下書きに変わっていないか
       const c = el("div", "pcard main");
       const h = el("h4", "", "下書き");
       h.appendChild(el("span", "off", "まだ保存していません"));
       c.appendChild(h);
-      c.appendChild(el("p", "", dayTime(d0.createdAt) + (d0.threadName ? " ・ 会話：" + d0.threadName : "")));
+      c.appendChild(el("p", "", dayTime(d0.createdAt) + (d0.threadName ? " ・ 会話：" + d0.threadName : "") + wrote(d0)));
       c.appendChild(el("p", "dtext", d0.text));
       const bar = el("div", "bar");
       bar.appendChild(btn("small", "保存", async () => {
-        room.diaries.push({ id:newId(), text:d0.text, createdAt:d0.createdAt, threadId:d0.threadId, threadName:d0.threadName, model:d0.model, lastMsgAt:d0.lastMsgAt });
-        delete room.diaryDraft; await save();
+        await save(r => {
+          if(!same(r)) return false;
+          r.diaries.push({ id:newId(), text:d0.text, createdAt:d0.createdAt, threadId:d0.threadId, threadName:d0.threadName, model:d0.model, lastMsgAt:d0.lastMsgAt });
+          delete r.diaryDraft;
+        });
         await drawDiary(); showDiaryBtn(false); toast("日記を保存しました");
       }));
       bar.appendChild(btn("small", "直す", async () => {
         const r = await dialog({ text:"日記の下書き", area:true, value:d0.text, yes:"直す" });
         if(!r || !r.text.trim()) return;
-        d0.text = r.text.trim(); await save(); await drawDiary();
+        let hit = false;
+        await save(x => { if(!same(x)) return false; hit = true; x.diaryDraft.text = r.text.trim(); });
+        if(!hit) await tell("開いている間に、新しい下書きに変わっていました。\n直した分は、入っていません。"); await drawDiary();
       }));
       bar.appendChild(btn("small", "もう一度書いてもらう", writeDiary));
       bar.appendChild(btn("small danger", "やめる", async () => {
         if(!await dialog({ text:"この下書きを消しますか？\n元に戻せません。", yes:"消す", no:"のこす" })) return;
-        delete room.diaryDraft; await save(); await drawDiary();
+        await save(r => { if(same(r)) delete r.diaryDraft; }); await drawDiary();
       }));
       c.appendChild(bar);
       diaryBody.appendChild(c);
@@ -4038,26 +4095,26 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       const h = el("h4", "", dayTime(d.createdAt));
       h.appendChild(el("span", shown.has(d.id) ? "" : "off", d.hide ? "見せない" : shown.has(d.id) ? "毎回AIに伝える" : "必要なときにAIが開く"));
       c.appendChild(h);
-      if(d.threadName) c.appendChild(el("p", "", "会話：" + d.threadName));
+      c.appendChild(el("p", "", (d.threadName ? "会話：" + d.threadName : "") + (d.threadName ? wrote(d) : wrote(d).slice(3))));
       c.appendChild(el("p", "dtext", d.text));
       const bar = el("div", "bar");
       bar.appendChild(btn("small", "編集", async () => {
         const r = await dialog({ text:dayTime(d.createdAt) + " の日記", area:true, value:d.text, yes:"保存する" });
         if(!r || !r.text.trim()) return;
-        d.text = r.text.trim(); await save(); await drawDiary(); toast("日記を保存しました");
+        await saveD(d, q => { q.text = r.text.trim(); }); await drawDiary(); toast("日記を保存しました");
       }));
       bar.appendChild(btn("small", "見せ方を変える", () => {
         const box2 = openPick(dayTime(d.createdAt) + " の日記の見せ方", "");
         [[false, "見せる", "新しい " + DIARY_SHOW + " 回分に入っている間は、毎回AIに伝える。古くなったら、AIが必要なときに開く"], [true, "見せない", "AIには伝えない。取っておくだけ"]].forEach(o => {
           box2.appendChild(choice(o[1], o[2], !!d.hide === o[0], async () => {
-            if(o[0]) d.hide = true; else delete d.hide;
-            await save(); closePick(); await drawDiary();
+            await saveD(d, q => { if(o[0]) q.hide = true; else delete q.hide; });
+            closePick(); await drawDiary();
           }));
         });
       }));
       bar.appendChild(btn("small danger", "削除", async () => {
         if(!await dialog({ text:dayTime(d.createdAt) + " の日記を削除しますか？\n元に戻せません。", yes:"削除する" })) return;
-        room.diaries = room.diaries.filter(x => x.id !== d.id); await save(); await drawDiary(); showDiaryBtn(false);
+        await save(r => { r.diaries = r.diaries.filter(x => x.id !== d.id); }); await drawDiary(); showDiaryBtn(false);
       }));
       c.appendChild(bar);
       g.appendChild(c);
@@ -4118,8 +4175,7 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     if(next === ALL && ms.length < 2) next = ms[0].room.id;
     whoRow.appendChild(el("span", "wl", "次に返事する人"));
     const set = async v => {
-      const t = await getOne("threads", current.threadId);
-      t.next = v; await putOne("threads", t);
+      await upd("threads", current.threadId, t => { t.next = v; });
       await showWho();
     };
     ms.forEach(x => whoRow.appendChild(btn("pill" + (next === x.room.id ? " on" : ""), (next === x.room.id ? "✓ " : "") + x.room.name, () => set(x.room.id))));
@@ -4138,9 +4194,9 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
   async function renameGroup(id, name){
     const g = await getRoom(id);
     if(!g) return;
-    g.name = name; await putOne("rooms", g);
-    for(const t of await threadsOf(id)){ t.name = name; await putOne("threads", t); }
-    if(grp && grp.id === id) grp = g;
+    const g2 = await upd("rooms", id, r => { r.name = name; });
+    for(const t of await threadsOf(id)) await upd("threads", t.id, x => { x.name = name; });
+    if(g2 && grp && grp.id === id) grp = g2;
   }
   /* 版 2.1 までは「集まれる場所」が1つで、その中に部屋をいくつも作る形だった。
      版 2.2 からは、Room が一覧に別々に並び、1つの Room に会話は1つ。古い形のものは、部屋ごとに Room に分ける（1回だけ。会話は消さない）。
@@ -4189,10 +4245,10 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     const members = (th.members || []).filter(x => rooms.some(r => r.id === x.roomId));
     const box2 = openPick("呼ぶ", "「" + g.name + "」に来るペルソナを選びます。モデルは、ここでの分を、ペルソナごとに選べます。");
     const save = async list2 => {
-      const t = await getOne("threads", th.id);
-      t.members = list2;
-      if(t.next && t.next !== ALL && !list2.some(x => x.roomId === t.next)) t.next = "";
-      await putOne("threads", t);
+      await upd("threads", th.id, t => {
+        t.members = list2;
+        if(t.next && t.next !== ALL && !list2.some(x => x.roomId === t.next)) t.next = "";
+      });
       if(current.threadId === th.id) await showWho();
     };
     rooms.forEach(room => {
@@ -4226,8 +4282,8 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     box2.appendChild(btn("small", "わたしの呼び名：" + meOf(g), async () => {
       const v = await dialog({ text:"わたしの呼び名\n（ペルソナたちには、あなたの発言が「この名前：」を付けて届きます）", input:true, value:(g.me || ""), yes:"決める" });
       if(!v) return;
-      const g2 = await getRoom(g.id);
-      g2.me = v; await putOne("rooms", g2); grp = g2;
+      const g2 = await upd("rooms", g.id, r => { r.me = v; });
+      if(g2) grp = g2;
       await openCall();
     }));
   }
@@ -4260,25 +4316,18 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     while(turns.length && turns[0].role !== "user") turns.shift();
     return turns;
   }
-  // 前置き：Pのプロンプト＋Pの記憶＋Pの日記（ふつうの部屋と同じ）＋場の説明＋書庫
+  // 前置き：Pのプロンプト＋場の説明＋Pの手元にあるもの（メモ・思い出・日記など。ふつうの部屋と同じ）＋書庫
   function groupSystem(P, th, g, names, canOpen, logs){
-    let out = systemFor(P, mainOf(P), canOpen, logs);
-    out += (out.trim() ? "\n\n" : "") + "【この場所について】\nここは、みんなが集まって話す部屋「" + g.name + "」です。" + meOf(g) + "と、" + names.join("、") + "が、いっしょにいます。\n"
-      + "・あなたは " + P.name + " です。\n"
-      + "・ほかの人の発言は、頭に「名前：」が付いて届きます。\n"
-      + "・あなた自身の発言だけを書いてください。ほかの人の台詞は書かないでください。\n"
-      + "・自分の発言の頭に、名前は付けないでください。";
-    const al = shownMemories(g);
-    if(al.length){
-      out += "\n\n【書庫】\n（この部屋に来ている、みんなが読めるものです）";
-      al.forEach(m => { out += "\n\n■ " + m.title + "\n" + m.text.trim(); });
+    const place = "【この場所について】\nここは、みんなが集まって話す部屋「" + g.name + "」です。" + meOf(g) + "と、" + names.join("、") + "が一緒にいます。\n"
+      + "あなたは" + P.name + "です。ほかの人の言葉には、頭に「名前：」が付いて届きます。あなたは自分の言葉だけを、頭に名前を付けずに返してください。ほかの人の分は書かなくて大丈夫です。";
+    const al = shownMemories(g), nd = canOpen ? needMemories(g) : [];
+    let lib = "";
+    if(al.length || nd.length){
+      lib = "【書庫】\nこの部屋にいる、みんなが読めるものです。";
+      al.forEach(m => { lib += "\n\n■ " + m.title + "\n" + m.text.trim(); });
+      if(nd.length) lib += (al.length ? "\n\n" : "\n") + "タイトルだけ置いてあります。必要だと思ったら、開いてから返事をしてください。" + nd.map(m => "\n・" + LIB + m.title).join("");
     }
-    const nd = canOpen ? needMemories(g) : [];
-    if(nd.length){
-      out += "\n\n【書庫（必要なときに開けるもの）】\n（名前だけを伝えています。会話に関係がありそうなときは、" + MEM_TOOL + " で中身を読んでから、返事をしてください）";
-      nd.forEach(m => { out += "\n・" + LIB + m.title; });
-    }
-    return out;
+    return systemFor(P, mainOf(P), canOpen, logs, place, lib);
   }
   const escRe = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   // 返事の頭に、自分の名前を付けてしまったときは、取る
@@ -4469,7 +4518,10 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     const key = keys[model.by];
     if(!key){ await tell(COMPANY[model.by] + "のAPIキーがまだ入っていません。\n「設定」から入れてください。"); return false; }
     const use = (await loadThread(threadId)).slice(-SEND_COUNT);
-    const turns = groupTurns(use.concat([{ role:"me", text:o.req, plain:true }]), o.pid, null, g);
+    // 日記のときだけ（o.mark があるとき）、本人が印を付けてもらった思考を渡す。ほかの人の思考は渡さない
+    const kept = typeof o.mark === "number" ? keptFor(use, o.mark, m => m.role === "ai" && m.speaker === o.pid) : new Set();
+    const req = typeof o.req === "function" ? o.req(kept.size > 0) : o.req;
+    const turns = groupTurns(heartOn(use, kept).concat([{ role:"me", text:req, plain:true }]), o.pid, null, g);
     const ctl = new AbortController();
     const wrap = el("div", "note");
     const line = el("span", "", "");
@@ -4521,17 +4573,16 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
     const cost = can.reduce((a, x) => a + estUsd(x, msgs), 0);
     let q = can.map(x => x.room.name).join("、") + " に、日記を書いてもらいますか？\n\n・1人につき、返事1回分くらいの料金がかかります（合わせて " + yen(cost) + " くらいが目安）。\n・書いたものは、下書きとして出ます。「保存」を押すまでは、だれの日記にも残りません。";
     if(can.length < ms.length) q += "\n\n（" + ms.filter(x => !can.includes(x)).map(x => x.room.name).join("、") + " は、前の日記のあと、まだ話していないので、書きません）";
+    const hearts = can.map(x => [x.room.name, keptFor(msgs.slice(-SEND_COUNT), diaryMark(x.room, th.id), m => m.role === "ai" && m.speaker === x.room.id).size]).filter(x => x[1]);
+    if(hearts.length) q += "\n\n🩵 印を付けた思考も、本人にだけ一緒に渡します（" + hearts.map(x => x[0] + " " + x[1] + "つ").join("、") + "）。";
     if(!await dialog({ text:q, yes:"書いてもらう" })) return;
     for(const x of can){
       const mark = diaryMark(x.room, th.id);
       const ok = await groupSide({ pid:x.room.id, kind:"gdiary", label:"⛵️ " + x.room.name + " が、日記を書いています",
-        req:diaryReq(x.room.name, mark),
+        mark:mark, req:kept => diaryReq(x.room.name, mark, kept),
         redraw:async () => { if(!diaryPanel.hidden) await drawGroupDiary(); },
         done:async (text, i) => {
-          const t = await getOne("threads", th.id);
-          if(!t) return;
-          t.gDrafts = (t.gDrafts || []).filter(d => d.roomId !== i.P.id).concat([{ roomId:i.P.id, name:i.P.name, text:text, createdAt:Date.now(), model:i.model.id, usd:i.usd, lastMsgAt:i.lastMsgAt }]);
-          await putOne("threads", t);
+          await upd("threads", th.id, t => { t.gDrafts = (t.gDrafts || []).filter(d => d.roomId !== i.P.id).concat([{ roomId:i.P.id, name:i.P.name, text:text, createdAt:Date.now(), model:i.model.id, usd:i.usd, lastMsgAt:i.lastMsgAt }]); });
         } });
       if(!ok) return;
     }
@@ -4567,25 +4618,22 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       f.appendChild(go);
     }
     diaryBody.appendChild(f);
-    const saveDrafts = async fn => {
-      const t = await getOne("threads", th.id);
-      t.gDrafts = fn(t.gDrafts || []);
-      await putOne("threads", t);
-    };
+    const saveDrafts = fn => upd("threads", th.id, t => { t.gDrafts = fn(t.gDrafts || []); });
     (th.gDrafts || []).forEach(d => {
       const c = el("div", "pcard main");
       const h = el("h4", "", "⛵️ " + d.name + " の下書き");
       h.appendChild(el("span", "off", "まだ保存していません"));
       c.appendChild(h);
-      c.appendChild(el("p", "", dayTime(d.createdAt) + " ・ 会話：" + th.name));
+      c.appendChild(el("p", "", dayTime(d.createdAt) + " ・ 会話：" + th.name + wrote(d)));
       c.appendChild(el("p", "dtext", d.text));
       const bar = el("div", "bar");
       bar.appendChild(btn("small", "保存", async () => {
-        const P = await getRoom(d.roomId);
-        if(!P || isGroup(P)){ await tell("このペルソナは、もういません。"); return; }
-        if(!Array.isArray(P.diaries)) P.diaries = [];
-        P.diaries.push({ id:newId(), text:d.text, createdAt:d.createdAt, threadId:th.id, threadName:th.name, model:d.model, lastMsgAt:d.lastMsgAt });
-        await putOne("rooms", P);
+        const P0 = await getRoom(d.roomId);
+        const P = P0 && !isGroup(P0) ? await upd("rooms", d.roomId, r => {
+          if(!Array.isArray(r.diaries)) r.diaries = [];
+          r.diaries.push({ id:newId(), text:d.text, createdAt:d.createdAt, threadId:th.id, threadName:th.name, model:d.model, lastMsgAt:d.lastMsgAt });
+        }) : null;
+        if(!P){ await tell("このペルソナは、もういません。"); return; }
         await saveDrafts(a => a.filter(x => x.roomId !== d.roomId));
         await drawGroupDiary(); toast("⛵️ " + P.name + " の日記に、保存しました");
       }));
@@ -4625,18 +4673,13 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
         if(g.sumDraft) q += "\n\n（いまの下書きは、新しいものに置きかわります）";
         if(!await dialog({ text:q, yes:"書いてもらう" })) return;
         await groupSide({ pid:x.room.id, kind:"sum", label:"⛵️ " + x.room.name + " が、まとめを書いています",
-          req:"【ここからは、会話の外からのお願いです】\nここまでの、みんなの会話を、短くまとめてください。この部屋の書庫に置いて、あとでみんなが読み返すためのものです。\n"
-            + "・何を話したかを、ざっくりと書く。決まったことがあれば、それも書く。\n"
-            + "・5〜8文くらい。\n"
-            + "・会話に出てこなかったことは書かない。\n"
-            + "・だれが言ったかが大事なところは、名前を書く。\n"
-            + "・まとめの本文だけを書く。あいさつ、見出し、日付、かっこ書きの説明は付けない。",
+          req:"【ここからは、会話の外からのお願いです】\nここまでの、みんなの会話を短くまとめてください。この部屋の書庫に置いて、あとでみんなが読み返すためのものです。\n"
+            + "話した内容や、決まったことを5〜8文くらいで書いてください。だれが言ったかが大事なところは、名前も入れてください。会話になかったことは書かず、本文だけにしてください。",
           redraw:async () => { if(!memoryPanel.hidden) await drawMemory(); },
           done:async (text, i) => {
-            const g2 = await getRoom(g.id);
+            const g2 = await upd("rooms", g.id, r => { r.sumDraft = { text:text, createdAt:Date.now(), threadId:i.th.id, threadName:i.th.name, model:i.model.id, usd:i.usd, by:i.P.name }; });
             if(!g2) return;
-            g2.sumDraft = { text:text, createdAt:Date.now(), threadId:i.th.id, threadName:i.th.name, model:i.model.id, usd:i.usd, by:i.P.name };
-            await putOne("rooms", g2); grp = g2;
+            if(grp && grp.id === g2.id) grp = g2;
             toast("下書きができました");
           } });
       }));
@@ -4657,11 +4700,13 @@ header #menuPanel .plain.on, header #menuPanel .plain.due{ background:#dce7ea; b
       if(text.length > TEXT_MAX){ await tell("このファイルは長すぎます（約" + text.length.toLocaleString() + "文字）。\n取り込めるのは、" + TEXT_MAX.toLocaleString() + "文字までです。"); return; }
       const title = await dialog({ text:"書庫に入れる、項目の名前\n（約" + text.length.toLocaleString() + "文字）", input:true, value:name.replace(/\.[A-Za-z0-9]+$/, "").slice(0, 60), yes:"取り込む" });
       if(!title) return;
-      const g = await getRoom(grp.id);
-      if(!Array.isArray(g.memories)) g.memories = [];
       const now = Date.now(), mode = text.length > 2000 ? "need" : "always";
-      g.memories.push({ id:newId(), title:title, text:text, show:mode === "always", mode:mode, createdAt:now, updatedAt:now });
-      await putOne("rooms", g); grp = g;
+      const g = await upd("rooms", grp.id, r => {
+        if(!Array.isArray(r.memories)) r.memories = [];
+        r.memories.push({ id:newId(), title:title, text:text, show:mode === "always", mode:mode, createdAt:now, updatedAt:now });
+      });
+      if(!g) return;
+      grp = g;
       if(!memoryPanel.hidden) await drawMemory();
       toast("書庫に「" + title + "」を入れました（見せ方：" + MODE_NAME[mode] + "）");
     }catch(e){ await tell("このファイルは読めませんでした。\n（" + (f.name || "名前なし") + "）"); }
